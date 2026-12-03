@@ -364,6 +364,7 @@ async function openWith(key, access) {
   $("lock").hidden = true; $("app").hidden = false;
   resetForm(); await restoreDraft();
   await loadEntries();
+  if (location.hash === "#verlauf") { history.replaceState(null, "", location.pathname + location.search); go("trend"); }   // Link aus dem Dashboard
 }
 $("lockform").addEventListener("submit", async (ev) => {
   ev.preventDefault();
