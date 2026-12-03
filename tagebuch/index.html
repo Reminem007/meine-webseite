@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,341 +8,280 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tagebuch">
-<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1220" media="(prefers-color-scheme: dark)">
 <title>Tagebuch</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b5bd2'/%3E%3Cpath d='M20 16h20a6 6 0 0 1 6 6v26H24a4 4 0 0 1-4-4z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M27 26h12M27 34h8' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%236b5bd2'/%3E%3Cpath d='M20 16h20a6 6 0 0 1 6 6v26H24a4 4 0 0 1-4-4z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M27 26h12M27 34h8' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; connect-src 'self' https://api.github.com; img-src 'self' data:">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a2238'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23f2c96b'/%3E%3Cpath d='M18 30h20M18 39h28M18 48h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a2238'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23f2c96b'/%3E%3Cpath d='M18 30h20M18 39h28M18 48h14' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+/* Tagebuch
+   STIMME   ruhig, privat, wenig Worte
+   IDEE     ein Abreisskalender: pro Tag ein Blatt, die Stimmung färbt den Himmel darüber
+   BILD     die grosse Tageszahl und das Himmelsband, das die gewählte Stimmung annimmt
+   FARBE    Papierweiss, blauschwarze Tinte; Farbe nur für die Stimmung (Nacht, Dämmerung, Grau, Morgen, Sonne)
+   SCHRIFT  Archivo Black nur für Zahlen und Daten, sonst die Systemschrift des Geräts
+   LAYOUT   eine Spalte, links ausgerichtet, schwebende Navigation unten */
+@font-face { font-family: "Kalender"; src: url(data:font/woff;base64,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) format("woff"); font-display: swap; }
 :root {
   color-scheme: light;
-  --page: #f3f2ee; --surface: #fcfcfb; --surface-2: #efeee9; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
-  --grid: #e5e4dd; --axis: #c3c2b7; --ring: rgba(11,11,11,0.07); --track: #e9e8e2;
-  --shadow: 0 1px 2px rgba(20,20,10,.04), 0 6px 20px rgba(20,20,10,.04);
-  --accent: #6b5bd2; --good: #0ca30c; --critical: #d03b3b; --warning: #fab219;
-  --m1: #d9435f; --m2: #ec8a4b; --m3: #c9a227; --m4: #5fb36a; --m5: #1baf7a;
-  --c-mood: #6b5bd2; --c-energy: #eb6834; --c-tension: #2a9bb5;
+  --bg: #ffffff; --ink: #1a2238; --ink-2: #545c72; --mute: #8a91a3; --line: #e7e9ef; --field: #f3f4f8; --veil: rgba(255,255,255,.82);
+  --m1: #39456b; --m2: #7c6fa8; --m3: #a2abbd; --m4: #f0c564; --m5: #f39c33;
+  --c-energy: #e4a43c; --c-tension: #7c6fa8; --bad: #c2413b; --warn: #a66a00;
+  --shadow: 0 1px 2px rgba(26,34,56,.06), 0 10px 30px rgba(26,34,56,.10);
+  --sky: transparent;
+  --num: "Kalender", system-ui, sans-serif;
+  --ui: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     color-scheme: dark;
-    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232322; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #8f8d86;
-    --grid: #2c2c2a; --axis: #3b3b38; --ring: rgba(255,255,255,0.07); --track: #2b2b29; --shadow: none;
-    --accent: #8b7df0; --m1: #e5566f; --m2: #e0884d; --m3: #c9a227; --m4: #5fb36a; --m5: #22b884;
-    --c-mood: #8b7df0; --c-energy: #e0703c; --c-tension: #45b3cc;
+    --bg: #0e1220; --ink: #e9ecf4; --ink-2: #b3b9c9; --mute: #7d8599; --line: #222839; --field: #171c2c; --veil: rgba(14,18,32,.8);
+    --m1: #56658f; --m2: #9688cc; --m3: #8e98ad; --m4: #f0c564; --m5: #f6a645;
+    --c-energy: #f0b14d; --c-tension: #9688cc; --bad: #f07a72; --warn: #f0b14d;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
   }
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-button, input, textarea, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--ui); overflow-x: clip; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
 [hidden] { display: none !important; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 14px 16px calc(96px + env(safe-area-inset-bottom)); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 600px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom)); position: relative; }
+h1 { font-size: 30px; line-height: 1.1; margin: 8px 0 18px; letter-spacing: -.01em; }
 
 /* Sperre */
-#lock { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
-#lock form { background: var(--surface); border: 1px solid var(--ring); border-radius: 22px; padding: 28px; width: 100%; max-width: 380px; box-shadow: var(--shadow); }
-#lock .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
-#lock h1 { margin: 0 0 4px; font-size: 24px; }
-.sub { color: var(--muted); font-size: 13.5px; }
-#lock input[type=password] { width: 100%; padding: 12px; border: 1px solid var(--axis); border-radius: 12px; background: var(--page); margin: 16px 0 12px; font-size: 17px; }
-.primary { border: 0; border-radius: 12px; background: var(--ink); color: var(--page); font-weight: 600; padding: 12px 16px; }
-.primary:disabled { opacity: .5; cursor: default; }
-#lock .primary { width: 100%; }
-.err { color: var(--critical); font-size: 14px; min-height: 20px; margin-top: 8px; }
-label.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); }
+#lock { min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px; }
+#lockform { width: 100%; max-width: 340px; }
+.mark { width: 52px; height: 52px; border-radius: 15px; background: var(--ink); position: relative; margin-bottom: 22px; }
+.mark::after { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--m4); top: 10px; right: 10px; }
+#lockform h1 { margin: 0 0 6px; }
+.fine { color: var(--mute); font-size: 14.5px; line-height: 1.45; margin: 0; }
+#pw { width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--field); margin: 24px 0 12px; font-size: 17px; }
+.check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--ink-2); margin-bottom: 18px; }
+.check input { width: 18px; height: 18px; accent-color: var(--ink); }
+.btn { display: block; width: 100%; height: 52px; border-radius: 14px; background: var(--ink); color: var(--bg); font-weight: 650; font-size: 16.5px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.err { color: var(--bad); font-size: 14.5px; min-height: 22px; margin-top: 10px; }
 
-/* Kopf */
-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-header h1 { margin: 0; font-size: 24px; flex: 1; }
-.pill { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
-.pill.warn { background: color-mix(in srgb, var(--warning) 25%, var(--surface)); }
-.pill.bad { background: color-mix(in srgb, var(--critical) 18%, var(--surface)); color: var(--critical); }
-.ghost { border: 1px solid var(--ring); background: var(--surface); padding: 6px 12px; border-radius: 10px; font-size: 14px; }
-.link { border: 0; background: none; padding: 0; color: var(--ink-2); text-decoration: underline; font-size: 14px; }
+/* Kopf: Status und Menü */
+.top { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 12px; display: flex; align-items: center; gap: 6px; z-index: 5; }
+.status { font-size: 13px; color: var(--ink-2); background: var(--field); padding: 4px 10px; border-radius: 99px; }
+.status:empty { display: none; }
+.status.warn { color: var(--warn); }
+.status.bad { color: var(--bad); }
+.iconbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-2); }
+.iconbtn:hover { background: var(--field); }
 
-/* Karten */
-.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
-.card h2 { margin: 0 0 4px; font-size: 18px; }
-.card h3 { margin: 0 0 10px; font-size: 15px; }
-.q { margin: 16px 0 6px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
-.q span { color: var(--muted); font-weight: 400; font-size: 13px; }
-.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.scale button { border: 1px solid var(--ring); background: var(--surface-2); border-radius: 12px; height: 46px; font-weight: 700; font-size: 17px; color: var(--ink-2); transition: transform .1s; }
-.scale button[aria-pressed="true"] { background: var(--sc); border-color: var(--sc); color: #fff; transform: scale(1.04); }
-.ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips button { border: 1px solid var(--ring); background: var(--surface-2); border-radius: 99px; padding: 5px 12px; font-size: 14px; }
-.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.addtag { display: flex; gap: 6px; margin-top: 8px; }
-.addtag input { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--axis); background: var(--page); font-size: 15px; }
-textarea { width: 100%; min-height: 160px; resize: vertical; padding: 12px; border-radius: 14px; border: 1px solid var(--axis); background: var(--page); font-size: 16px; line-height: 1.55; }
-.prompts { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
-.prompts button { flex: none; border: 1px dashed var(--axis); background: transparent; border-radius: 99px; padding: 5px 12px; font-size: 13.5px; color: var(--ink-2); }
-.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.row .grow { flex: 1; }
-input[type=date], input[type=time] { padding: 6px 8px; border-radius: 10px; border: 1px solid var(--axis); background: var(--page); }
-.savebar { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
-.savebar .primary { flex: 1; font-size: 17px; padding: 14px; }
-.help { border-radius: 16px; padding: 12px 14px; font-size: 13.5px; color: var(--ink-2); background: var(--surface-2); line-height: 1.45; }
-.help b { color: var(--ink); }
-.help.soft { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
-.toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--page); padding: 9px 16px; border-radius: 12px; font-size: 14px; z-index: 50; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+/* Himmel über dem Blatt */
+.sky { position: absolute; inset: 0 0 auto; height: 340px; background: var(--sky); opacity: .22; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 0%, transparent 100%); mask-image: linear-gradient(#000 0%, transparent 100%);
+  transition: background-color .6s ease; }
+body:not([data-tab="write"]) .sky { display: none; }
+@media (prefers-color-scheme: dark) { .sky { opacity: .13; } }
 
-/* Liste */
-.search { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--axis); background: var(--surface); margin-bottom: 12px; font-size: 16px; }
-.month { font-size: 13px; color: var(--muted); font-weight: 600; margin: 18px 4px 8px; text-transform: uppercase; letter-spacing: .04em; }
-.entry { background: var(--surface); border: 1px solid var(--ring); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
-.entry .top { display: flex; gap: 10px; align-items: center; }
-.entry .date { font-weight: 600; font-size: 15px; flex: 1; }
-.entry .date span { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
-.dots { display: flex; gap: 4px; }
-.dot { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
-.entry .txt { color: var(--ink-2); font-size: 14.5px; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.entry .txt.clip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.entry .tags { margin-top: 6px; display: flex; gap: 4px; flex-wrap: wrap; }
-.tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); }
-.entry .acts { display: flex; gap: 14px; margin-top: 10px; }
-.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-.empty { color: var(--muted); text-align: center; padding: 30px 0; font-size: 14px; }
+/* Schreiben */
+.date { display: flex; align-items: flex-end; gap: 14px; text-align: left; margin: 6px 0 28px; padding: 0; position: relative; }
+.date .day { font: 400 96px/.8 var(--num); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.date .dm { display: grid; gap: 2px; padding-bottom: 4px; }
+.date .dm b { font: 400 21px/1.1 var(--num); letter-spacing: -.005em; }
+.date .dm span { color: var(--ink-2); font-size: 15px; }
+.when { display: flex; gap: 10px; margin: -14px 0 24px; }
+.when input { height: 44px; border: 0; border-radius: 12px; background: var(--field); padding: 0 12px; font-size: 16px; flex: 1; }
+.editing { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -10px 0 22px; font-size: 15px; color: var(--ink-2); }
+.txtbtn { color: var(--ink-2); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.q { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 650; font-size: 18px; margin-bottom: 12px; }
+.val { color: var(--ink-2); font-weight: 400; font-size: 15px; }
+.mood { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.mood button { aspect-ratio: 1; width: min(100%, 60px); border-radius: 50%; background: var(--field); color: var(--mute); font: 400 19px/1 var(--num);
+  display: grid; place-items: center; justify-self: center; transition: background-color .2s, color .2s, transform .2s; }
+.mood button[aria-pressed="true"] { background: var(--c); color: #fff; transform: scale(1.06); }
+.mood button:hover:not([aria-pressed="true"]) { color: var(--ink); }
+.mini { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.mini .lbl { display: grid; font-size: 15.5px; color: var(--ink-2); line-height: 1.25; }
+.mini .lbl .val { font-size: 13.5px; color: var(--mute); min-height: 17px; }
+.dots { display: flex; }
+.dots button { width: 40px; height: 40px; display: grid; place-items: center; }
+.dots button::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color .15s; }
+.dots button.on::before { background: var(--ink); box-shadow: none; }
+textarea#fText { display: block; width: 100%; min-height: 180px; margin: 26px 0 0; padding: 18px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: transparent; resize: none; font-size: 18px; line-height: 1.6; overflow: hidden; }
+textarea#fText:focus-visible { outline: 0; border-color: var(--ink-2); border-radius: 0; }
+textarea::placeholder, input::placeholder { color: var(--mute); }
+.tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips:empty { display: none; }
+.chip { min-height: 36px; padding: 0 14px; border-radius: 99px; background: var(--field); color: var(--ink-2); font-size: 15px; }
+.chip.on, .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tray { padding: 4px 0 8px; }
+.tray input { margin-top: 10px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: var(--field); padding: 0 14px; font-size: 16px; }
+.save { margin-top: 26px; }
+
+/* Einträge */
+.search { width: 100%; height: 46px; border: 0; border-radius: 14px; background: var(--field); padding: 0 16px; font-size: 16px; margin-bottom: 6px; }
+.month { position: sticky; top: 0; z-index: 2; margin: 0 -20px; padding: 18px 20px 8px; background: var(--veil); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: 15px; font-weight: 650; color: var(--ink-2); }
+.entry { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.entry:last-child { border-bottom: 0; }
+.entry .d { display: grid; justify-items: start; align-content: start; gap: 4px; }
+.entry .d b { font: 400 30px/.9 var(--num); letter-spacing: -.02em; }
+.entry .d span { font-size: 13px; color: var(--mute); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: var(--mute); min-height: 20px; }
+.md { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
+.meta .warn { color: var(--warn); }
+.txt { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.txt.none { color: var(--mute); font-size: 15px; }
+.entry.open { cursor: default; }
+.entry.open .txt { display: block; -webkit-line-clamp: unset; }
+.entry.open .txt:not(.none) { font-size: 17.5px; line-height: 1.6; }
+.scales { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.scales dt { display: inline; color: var(--mute); }
+.scales dd { display: inline; margin: 0 0 0 6px; }
+.etags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.etags span { font-size: 13.5px; padding: 3px 11px; border-radius: 99px; background: var(--field); color: var(--ink-2); }
+.add { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--line); }
+.add + .add { margin-top: 10px; }
+.add small { display: block; font-size: 13px; color: var(--mute); }
+.add p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.acts { display: flex; gap: 22px; margin-top: 8px; }
+.acts .del { color: var(--bad); }
+.empty { color: var(--mute); padding: 32px 0; font-size: 15.5px; }
 
 /* Verlauf */
-.seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; }
-.seg button { border: 0; background: transparent; padding: 5px 10px; border-radius: 8px; font-size: 13px; color: var(--ink-2); }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
-.stat { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; }
-.stat .l { font-size: 12px; color: var(--ink-2); }
-.stat .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.chart { height: 200px; position: relative; }
-.chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.tick { fill: var(--muted); font-size: 11px; }
-.gl { stroke: var(--grid); }
-.tbar { display: grid; grid-template-columns: 110px 1fr 70px; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 6px; }
-.tbar .b { height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
-.tbar .b div { height: 100%; border-radius: 5px; }
-.tbar .v { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 13px; }
+.seg { display: inline-flex; background: var(--field); border-radius: 12px; padding: 3px; margin-bottom: 22px; }
+.seg button { padding: 0 14px; height: 36px; border-radius: 9px; font-size: 14.5px; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+.cal { overflow-x: auto; padding-bottom: 4px; }
+.cal .g { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--cell)); grid-auto-columns: var(--cell); gap: var(--gap); }
+.cal i { border-radius: calc(var(--cell) / 3.2); background: var(--field); }
+.cal i.m { background: var(--c); }
+.cal i.n { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.cal i.x { visibility: hidden; }
+.cal i.t { outline: 1.5px solid var(--ink-2); outline-offset: 1px; }
+.cal .month-g { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(7, var(--cell)); grid-auto-rows: var(--cell); }
+.cal .month-g span { font-size: 12.5px; color: var(--mute); text-align: center; align-self: end; line-height: 1; }
+.cal .month-g i { border-radius: 30%; }
+.scale-key { display: flex; align-items: center; gap: 5px; margin: 12px 0 0; font-size: 13px; color: var(--mute); }
+.scale-key i { width: 12px; height: 12px; border-radius: 4px; }
+.scale-key span:first-child { margin-right: 4px; } .scale-key span:last-child { margin-left: 4px; }
+.avgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 30px 0 6px; }
+.avgs b { display: block; font: 400 30px/1 var(--num); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.avgs span { font-size: 13px; color: var(--mute); }
+.chart { position: relative; height: 200px; margin-top: 18px; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart .gl { stroke: var(--line); stroke-width: 1; }
+.chart .tick { fill: var(--mute); font-size: 11.5px; font-family: var(--ui); }
+.lkey { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+.lkey i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+h2.sec { font-size: 18px; margin: 36px 0 12px; }
+.tbar { display: grid; grid-template-columns: minmax(0, 7.5em) 1fr auto; gap: 12px; align-items: center; font-size: 15px; padding: 5px 0; }
+.tbar span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbar .b { height: 8px; border-radius: 99px; background: var(--field); overflow: hidden; }
+.tbar .b i { display: block; height: 100%; border-radius: 99px; }
+.tbar .v { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
 
-/* Begleiter, Briefwechsel */
-.reply { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; }
-.reply .rh, .me .rh { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; margin-bottom: 4px; white-space: normal; }
-.reply.wait { background: transparent; border-style: dashed; color: var(--muted); font-size: 13px; }
-.rh span { font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 6px; }
-.me { margin-top: 10px; margin-left: 22px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.thread .help { margin-top: 10px; }
-.modebar { display: flex; justify-content: center; margin: 2px 0 12px; }
-.modebar .seg button { padding: 7px 18px; font-size: 14.5px; }
-.sitzung-hinweis { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px; color: var(--ink-2); }
-.replybox .row .ghost { padding: 9px 12px; }
-.sessionend { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
-.replybox { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-.replybox textarea { min-height: 84px; font-size: 15.5px; }
-.replybox .row { align-items: center; }
-.replybox .primary { padding: 9px 16px; }
-.akte textarea { min-height: 220px; font-size: 14.5px; line-height: 1.5; margin-top: 6px; }
-.akte .row { margin-top: 8px; align-items: center; flex-wrap: wrap; }
-.akte .primary { padding: 8px 14px; font-size: 14.5px; }
-.akte h4 { margin: 16px 0 2px; font-size: 15px; }
-.ged { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; }
-.ged b { font-size: 13px; color: var(--muted); font-weight: 600; }
-.ged p { margin: 2px 0 0; font-size: 14px; line-height: 1.45; }
-.ged small { color: var(--muted); font-size: 12.5px; }
-.ged.aus p { color: var(--muted); text-decoration: line-through; }
-.note { white-space: pre-wrap; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink); margin-top: 4px; }
-.rtag { font-size: 11.5px; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-weight: 600; }
-.aiopt { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
-.aiopt input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
-.aiopt small { display: block; color: var(--muted); font-size: 12.5px; }
-/* Info */
-.info dl { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; }
-.info dt { font-weight: 700; font-size: 14.5px; }
-.info dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
-.info code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
-.info a.ghost { color: var(--ink); }
-.toplink { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 14px; text-decoration: none; }
-.toplink:hover { color: var(--ink); text-decoration: underline; }
-/* Navigation */
-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 4px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--ring); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
-nav button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; color: var(--muted); padding: 4px 12px; border-radius: 12px; min-width: 64px; }
-nav button svg { width: 24px; height: 24px; }
-nav button[aria-current="page"] { color: var(--accent); font-weight: 600; }
-.badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--critical); color: #fff; font-size: 11px; display: inline-grid; place-items: center; }
+/* Navigation: schwebende Leiste */
+#nav { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10;
+  display: flex; gap: 2px; padding: 5px; border-radius: 22px; background: var(--veil); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--shadow); border: 1px solid var(--line); }
+#nav button { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; border-radius: 17px; color: var(--mute); font-size: 15px; font-weight: 600; }
+#nav button svg { width: 21px; height: 21px; flex: none; }
+#nav button[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 440px) { #nav button { padding: 0 13px; } #nav button:not([aria-current="page"]) span { display: none; } }
+
+/* Menü */
+dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: 100vw; }
+dialog::backdrop { background: rgba(10,14,26,.32); }
+.sheet { width: min(420px, calc(100vw - 24px)); background: var(--bg); border-radius: 22px; padding: 10px 20px 18px; box-shadow: var(--shadow); }
+.sheet .row { display: flex; align-items: center; width: 100%; min-height: 54px; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.sheet .fine { margin-top: 14px; }
+.sheet .txtbtn { margin-top: 6px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; background: var(--ink); color: var(--bg);
+  padding: 11px 18px; border-radius: 14px; font-size: 15px; box-shadow: var(--shadow); max-width: calc(100vw - 32px); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
-<body>
+<body data-tab="write">
 
 <div id="lock">
   <form id="lockform" autocomplete="on">
-    <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h9a3 3 0 0 1 3 3v13H9a2 2 0 0 1-2-2z"/><path d="M11 9h5M11 13h3"/></svg></div>
+    <div class="mark" aria-hidden="true"></div>
     <h1>Tagebuch</h1>
-    <div class="sub" id="lockSub">Privat und verschlüsselt. Zum Öffnen Tagebuch-Passwort eingeben.</div>
+    <p class="fine" id="lockSub">Privat und verschlüsselt.</p>
     <input type="text" name="username" value="tagebuch" autocomplete="username" hidden>
-    <input id="pw" type="password" autocomplete="current-password" placeholder="Tagebuch-Passwort" required>
-    <label class="check" style="margin-bottom:14px"><input id="remember" type="checkbox" checked> Auf diesem Gerät merken</label>
-    <button class="primary" type="submit" id="unlockbtn">Öffnen</button>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Passwort" required aria-label="Tagebuch-Passwort">
+    <label class="check"><input id="remember" type="checkbox" checked> Auf diesem Gerät merken</label>
+    <button class="btn" type="submit" id="unlockbtn">Öffnen</button>
     <div class="err" id="err" role="alert"></div>
-    <div style="margin-top:14px;text-align:center"><a class="toplink" href="../dashboard/">← Zum Dashboard</a></div>
   </form>
 </div>
 
 <div id="app" hidden>
-  <div class="wrap">
-    <header>
-      <a class="toplink" href="../dashboard/" title="Zum Dashboard" aria-label="Zum Dashboard"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
-      <h1 id="title">Schreiben</h1>
-      <span class="pill" id="status">bereit</span>
-      <button class="ghost" id="lockBtn">Sperren</button>
-    </header>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="top"><span class="status" id="status" role="status"></span><button class="iconbtn" id="menuBtn" type="button" aria-label="Menü" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
 
-    <!-- Schreiben -->
-    <section data-tab="write">
-      <div class="modebar"><div class="seg" id="modeSeg"><button type="button" data-mode="eintrag" aria-pressed="true">Eintrag</button><button type="button" data-mode="sitzung" aria-pressed="false">Sitzung</button></div></div>
-      <div class="card" id="sitzungCard" hidden>
-        <h2>Kleine Sitzung</h2><div class="sub">Etwa 10 Minuten, wenn du gerade Zeit hast. Der Begleiter führt wie in einer Therapiestunde: kurzer Check-in, ein Thema, ein Schritt nach dem anderen, zum Schluss eine kleine Übung.</div>
-        <div class="q">Stimmung <span id="lSsMood"></span></div>
-        <div class="scale" id="ssMood"></div>
-        <div class="ends"><span>sehr schlecht</span><span>sehr gut</span></div>
-        <div class="q">Anspannung <span id="lSsTension"></span></div>
-        <div class="scale" id="ssTension"></div>
-        <div class="ends"><span>entspannt</span><span>sehr angespannt</span></div>
-        <div class="q">Worum soll es gehen? <span>freiwillig</span></div>
-        <textarea id="ssTopic" style="min-height:84px" placeholder="Zum Beispiel: der Druck bei der Arbeit. Leer lassen, wenn du schauen willst, was kommt."></textarea>
-        <div class="sitzung-hinweis">Antworten kommen meist nach ein bis drei Minuten, solange dein Laptop läuft. Er kennt deine Akte und dein ganzes Tagebuch. Es bleibt ein Werkzeug, keine Therapie.</div>
-        <div class="savebar"><button class="primary" id="ssStart" type="button">Sitzung starten</button></div>
-      </div>
-      <div class="card" id="eintragCard">
-        <h2 id="formTitle">Wie geht es dir?</h2><div class="sub" id="formSub">Kurzer Check-in, der Text ist freiwillig.</div>
-        <div class="row" style="margin-top:10px"><input type="date" id="fDate" aria-label="Datum"><input type="time" id="fTime" aria-label="Uhrzeit"></div>
+    <section data-tab="write" aria-label="Schreiben">
+      <button class="date" id="dateBtn" type="button" aria-expanded="false" aria-controls="when" title="Datum und Zeit ändern">
+        <span class="day" id="dDay"></span><span class="dm"><b id="dMonth"></b><span id="dWeek"></span></span>
+      </button>
+      <div class="when" id="when" hidden><input type="date" id="fDate" aria-label="Datum"><input type="time" id="fTime" aria-label="Uhrzeit"></div>
+      <div class="editing" id="editing" hidden><span>Du bearbeitest einen Eintrag.</span><button class="txtbtn" id="cancelEdit" type="button">Abbrechen</button></div>
 
-        <div class="q">Stimmung <span id="lMood"></span></div>
-        <div class="scale" id="sMood"></div>
-        <div class="ends"><span>sehr schlecht</span><span>sehr gut</span></div>
+      <div class="q"><span>Wie geht's dir?</span><span class="val" id="lMood"></span></div>
+      <div class="mood" id="sMood" role="group" aria-label="Stimmung"></div>
+      <div class="mini"><span class="lbl">Energie<span class="val" id="lEnergy"></span></span><div class="dots" id="sEnergy" role="group" aria-label="Energie"></div></div>
+      <div class="mini"><span class="lbl">Anspannung<span class="val" id="lTension"></span></span><div class="dots" id="sTension" role="group" aria-label="Anspannung"></div></div>
 
-        <div class="q">Energie <span id="lEnergy"></span></div>
-        <div class="scale" id="sEnergy"></div>
-        <div class="ends"><span>leer</span><span>voller Energie</span></div>
-
-        <div class="q">Anspannung <span id="lTension"></span></div>
-        <div class="scale" id="sTension"></div>
-        <div class="ends"><span>entspannt</span><span>sehr angespannt</span></div>
-
-        <div class="q">Was hat den Tag geprägt? <span>mehrere möglich</span></div>
-        <div class="chips" id="tagChips"></div>
-        <div class="addtag"><input id="newTag" placeholder="Eigenes Stichwort" maxlength="30"><button class="ghost" id="addTagBtn" type="button">+</button></div>
-
-        <div class="q">Gedanken <span>freiwillig</span></div>
-        <div class="prompts" id="prompts"></div>
-        <textarea id="fText" placeholder="Was beschäftigt dich? Was war gut, was schwer?"></textarea>
-        <label class="aiopt"><input type="checkbox" id="fAi" checked><span>Antwort vom Begleiter<small>Läuft nur auf deinem Laptop (lokale KI). Die Antwort steht meist nach wenigen Minuten unter „Einträge“, solange der Laptop an ist. Dort kannst du zurückschreiben.</small></span></label>
-
-        <div class="savebar">
-          <button class="ghost" id="cancelEdit" hidden>Abbrechen</button>
-          <button class="primary" id="saveBtn">Speichern</button>
-        </div>
-      </div>
+      <textarea id="fText" aria-label="Text"></textarea>
+      <div class="tagline"><div class="chips" id="tagSel"></div><button class="txtbtn" id="tagToggle" type="button" aria-expanded="false" aria-controls="tray">Stichwort hinzufügen</button></div>
+      <div class="tray" id="tray" hidden><div class="chips" id="tagChips"></div><input id="newTag" placeholder="Eigenes Stichwort, mit Enter hinzufügen" maxlength="30" aria-label="Eigenes Stichwort"></div>
+      <button class="btn save" id="saveBtn" type="button">Speichern</button>
     </section>
 
-    <!-- Einträge -->
-    <section data-tab="list" hidden>
-      <input class="search" id="search" type="search" placeholder="Suchen in Text und Stichworten">
+    <section data-tab="list" aria-label="Einträge" hidden>
+      <h1>Einträge</h1>
+      <input class="search" id="search" type="search" placeholder="Suchen" aria-label="In Einträgen suchen">
       <div id="entries"></div>
     </section>
 
-    <!-- Verlauf -->
-    <section data-tab="trend" hidden>
-      <div class="card">
-        <div class="row"><h3 class="grow" style="margin:0">Verlauf</h3>
-          <div class="seg" id="tRange"><button data-d="30" aria-pressed="true">30 T.</button><button data-d="90">90 T.</button><button data-d="365">1 J.</button><button data-d="0">Alles</button></div></div>
-        <div class="stats" id="stats"></div>
-        <div class="chart" id="chart"></div>
-        <div class="legend"><span><i style="background:var(--c-mood)"></i>Stimmung</span><span><i style="background:var(--c-energy)"></i>Energie</span><span><i style="background:var(--c-tension)"></i>Anspannung</span></div>
-      </div>
-      <div class="card"><h3>Stichworte und Stimmung</h3><div class="sub" style="margin:-6px 0 10px">Ø Stimmung an Tagen mit diesem Stichwort</div><div id="tagStats"></div></div>
-      <div class="card"><h3>Wochentage</h3><div id="wdStats"></div></div>
+    <section data-tab="trend" aria-label="Verlauf" hidden>
+      <h1>Verlauf</h1>
+      <div class="seg" id="tRange" role="group" aria-label="Zeitraum"><button data-d="30" aria-pressed="true">30 Tage</button><button data-d="90" aria-pressed="false">90 Tage</button><button data-d="365" aria-pressed="false">Jahr</button></div>
+      <div class="cal" id="cal"></div>
+      <div class="scale-key" aria-label="Farben der Stimmung"><span>schlecht</span><i style="background:var(--m1)"></i><i style="background:var(--m2)"></i><i style="background:var(--m3)"></i><i style="background:var(--m4)"></i><i style="background:var(--m5)"></i><span>gut</span></div>
+      <div class="avgs" id="stats"></div>
+      <p class="fine">Durchschnitt auf der Skala 1 bis 5 und Tage mit Eintrag im Zeitraum.</p>
+      <div class="chart" id="chart"></div>
+      <div class="lkey"><span><i style="background:var(--ink)"></i>Stimmung</span><span><i style="background:var(--c-energy)"></i>Energie</span><span><i style="background:var(--c-tension)"></i>Anspannung</span></div>
+      <h2 class="sec">Stichworte</h2>
+      <div id="tagStats"></div>
     </section>
-
-    <!-- Info -->
-    <section data-tab="info" hidden>
-      <div class="card info">
-        <h3>Der Begleiter</h3>
-        <dl>
-          <dt>Was er ist</dt>
-          <dd>Ein Gesprächsbegleiter nach kognitiver Verhaltenstherapie (KVT), ergänzt durch Achtsamkeit und Akzeptanz. Er spiegelt, stellt eine Frage pro Brief, schlägt höchstens eine kleine Übung vor und hilft, Gedanken zu prüfen, statt dir einfach recht zu geben. Er ist kein Therapeut, stellt keine Diagnosen und ersetzt keine Behandlung.</dd>
-          <dt>So läuft der Briefwechsel</dt>
-          <dd>Du schreibst einen Eintrag, der Begleiter antwortet. Unter seiner Antwort kannst du zurückschreiben, er sieht dann den ganzen Verlauf. Wenn du Zeit hast, startest du beim Schreiben eine <b>Sitzung</b>: etwa 10 Minuten, aufgebaut wie eine kleine Therapiestunde, mit einer Übung zum Schluss. Vor jeder Antwort überlegt er sich zuerst, was los ist und was hilft, und schaut in deine früheren Einträge. Die Antworten kommen nach ein paar Minuten, nie sofort; oben in der Antwortbox siehst du, ob er gerade schreibt oder der Laptop aus ist.</dd>
-          <dt>Grenzen</dt>
-          <dd>Ein kleines Modell auf dem Laptop: Es kann sich irren, Dinge missverstehen oder sich wiederholen. Halten Beschwerden länger an, ist eine Fachperson der richtige Ort, zum Beispiel über die Hausärztin oder den Hausarzt.</dd>
-        </dl>
-      </div>
-      <div class="card info akte">
-        <h3>Die Akte des Begleiters</h3>
-        <div class="sub">Was er bei jeder Antwort über dich weiss. Verschlüsselt wie deine Einträge.</div>
-        <h4>Über mich <span class="sub" style="font-weight:400">schreibst du</span></h4>
-        <div class="sub">Was ein Therapeut im ersten Gespräch fragen würde. Gilt für jede Antwort, auch was Ton und Wünsche betrifft.</div>
-        <textarea id="aboutText" aria-label="Über mich" placeholder="Noch leer. Mit „Leitfragen einfügen“ geht es leichter."></textarea>
-        <div class="row"><span class="sub grow" id="aboutState" style="font-size:12.5px"></span><button class="link" id="aboutTpl" type="button">Leitfragen einfügen</button><button class="primary" id="aboutSave" type="button">Speichern</button></div>
-        <h4>Fallverständnis <span class="sub" style="font-weight:400">führt der Begleiter</span></h4>
-        <div class="sub">Anliegen, Muster, Stärken und welche Übungen was gebracht haben. Steht etwas Falsches drin, korrigier es direkt.</div>
-        <textarea id="noteText" aria-label="Fallverständnis" placeholder="Noch leer. Entsteht nach der ersten Antwort."></textarea>
-        <div class="row"><span class="sub grow" id="noteState" style="font-size:12.5px"></span><button class="link" id="noteDel" type="button" style="color:var(--critical)">Löschen</button><button class="primary" id="noteSave" type="button">Korrektur speichern</button></div>
-      </div>
-      <div class="card info akte">
-        <h3>Mein Plan für schwere Momente</h3>
-        <div class="sub">Dein eigener Plan, wie ihn Therapeuten mit ihren Klienten erarbeiten: was du an dir bemerkst, was dir hilft, wen du anrufen kannst. Der Begleiter kennt ihn und erinnert dich daran, wenn es passt.</div>
-        <textarea id="planText" aria-label="Plan für schwere Momente" placeholder="Noch leer. Mit „Leitfragen einfügen“ geht es leichter."></textarea>
-        <div class="row"><span class="sub grow" id="planState" style="font-size:12.5px"></span><button class="link" id="planTpl" type="button">Leitfragen einfügen</button><button class="primary" id="planSave" type="button">Speichern</button></div>
-      </div>
-      <div class="card info akte">
-        <h3>Sein Gedächtnis</h3>
-        <div class="sub">Was er sich zu deinen Einträgen gemerkt hat. Einträge, die er nie verwenden soll, schliesst du hier aus.</div>
-        <div class="row"><span class="sub grow" id="gedState" style="font-size:12.5px"></span><button class="ghost" id="gedShow" type="button">Anzeigen</button></div>
-        <div id="gedList"></div>
-      </div>
-      <div class="card info">
-        <h3>Wo liegen meine Tagebuch-Daten?</h3>
-        <dl>
-          <dt>Einträge und Briefwechsel</dt>
-          <dd>Im <b>privaten</b> GitHub-Repository <code>Reminem007/tagebuch</code>, jeder Eintrag und jede deiner Antworten als eigene Datei in <code>eintraege/</code>, die Antworten des Begleiters in <code>antworten/</code>, seine Akte in <code>begleiter/</code>. Alles verschlüsselt, schon auf diesem Gerät, bevor es gesendet wird. GitHub sieht nur Zeichensalat.</dd>
-          <dt>Sicherheitskopie</dt>
-          <dd>Auf deinem Laptop, bei jedem Abgleich (alle 15 Min., solange er läuft): <code>C:\Users\remyn\AppData\Local\Automatisierung\speediance2garmin\tagebuch_kopie\</code>. Ebenfalls verschlüsselt. Gelöschte Einträge landen dort in <code>_geloescht\</code>. Dieselbe verschlüsselte Kopie liegt zusätzlich im Drive unter <code>96_daten_exporte\Tagebuch Sicherung (verschluesselt)\</code> und kommt so mit auf kDrive und die SSD. Dort liegt auch <code>Tagebuch_lesen.html</code>: liest die Sicherung offline, ohne GitHub.</dd>
-          <dt>Begleiter</dt>
-          <dd>Schreibt das Modell <code>Gemma 3 12B</code> in LM Studio, auf deinem Laptop (solange es fehlt: <code>qwen3-8b</code>). Dein Text geht an keinen Cloud-Dienst. Solange der Laptop läuft, schaut er etwa jede Minute nach neuen Briefen (Aufgabe „Tagebuch-Begleiter“). Er kennt deine Akte und erschliesst dein ganzes Tagebuch für sein Gedächtnis, auch die alten Einträge. Ausschalten pro Eintrag mit dem Häkchen beim Schreiben.</dd>
-          <dt>Im Dashboard</dt>
-          <dd>Nur die Zahlen: Stimmung, Energie und Anspannung pro Tag. Nie dein Text, nie deine Stichworte.</dd>
-          <dt>Auf diesem Gerät</dt>
-          <dd>Mit „Auf diesem Gerät merken“ bleibt der Schlüssel im Browser gespeichert, dazu verschlüsselte Einträge als Zwischenspeicher und ein verschlüsselter Entwurf. „Sperren“ löscht Schlüssel und Entwurf.</dd>
-          <dt>Passwort</dt>
-          <dd>Nur in deinem Kopf und im Windows-Tresor des Laptops. Vergessen heisst: Die Einträge sind verloren. Es gibt bewusst keine Hintertür.</dd>
-          <dt>Einrichtung und Token</dt>
-          <dd>Mit <code>Tagebuch_einrichten.bat</code> im Ordner <code>03_resources\skripte\speediance2garmin</code>. Das Token läuft nach einem Jahr ab, dann dort erneuern.</dd>
-        </dl>
-      </div>
-      <div class="card info">
-        <h3>Gut zu wissen</h3>
-        <dl>
-          <dt>Ohne Internet</dt><dd>Einträge werden gespeichert und automatisch gesendet, sobald wieder Internet da ist.</dd>
-          <dt>Kein Therapeut</dt><dd>Das Tagebuch und der Begleiter helfen beim Sortieren von Gedanken. Wenn es dir schlecht geht, rede mit einem Menschen: <b>Die Dargebotene Hand 143</b> (rund um die Uhr, auch Chat auf 143.ch), im Notfall <b>144</b>.</dd>
-        </dl>
-        <div class="row" style="margin-top:14px"><a class="ghost" href="../dashboard/" style="text-decoration:none">Zum Dashboard</a><a class="ghost" href="../dashboard/#help" style="text-decoration:none">Handbuch</a></div>
-      </div>
-    </section>
-  </div>
+  </main>
 
   <nav id="nav" aria-label="Bereiche">
-    <button data-tab="write" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Schreiben</button>
-    <button data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h9a3 3 0 0 1 3 3v13H9a2 2 0 0 1-2-2z"/><path d="M11 9h5M11 13h3"/></svg>Einträge</button>
-    <button data-tab="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg>Verlauf</button>
-    <button data-tab="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Info</button>
+    <button data-tab="write" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Schreiben</span></button>
+    <button data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>Einträge</span></button>
+    <button data-tab="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/></svg><span>Verlauf</span></button>
   </nav>
+
+  <dialog id="menu" aria-label="Menü">
+    <div class="sheet">
+      <button class="row" id="lockBtn" type="button">Sperren</button>
+      <a class="row" href="../dashboard/">Zum Dashboard</a>
+      <p class="fine">Jeder Eintrag wird schon auf diesem Gerät verschlüsselt und liegt im privaten Repository; dein Laptop hält eine verschlüsselte Kopie. Ohne Internet wird gespeichert und später gesendet.</p>
+      <p class="fine">Wenn es dir nicht gut geht: Die Dargebotene Hand 143 (auch Chat auf 143.ch), Notfall 144.</p>
+      <button class="txtbtn" id="menuClose" type="button">Schliessen</button>
+    </div>
+  </dialog>
 </div>
 
 <script>
 "use strict";
+{
 const $ = (id) => document.getElementById(id);
 const ls = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -350,13 +289,12 @@ const ls = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
 const K_KEY = "tb_key_v1", K_CACHE = "tb_cache_v1", K_QUEUE = "tb_queue_v1", K_DRAFT = "tb_draft_v1";
-let KEY = null, CFG = null, ENTRIES = new Map(), ANSWERS = new Map(), EDIT = null, NOTE = null, ABOUT = null, PLAN = null, STATUS = null, AUS = null, GED_REF = null;
-const REPLY_DRAFT = new Map();   // angefangene Antworten pro Verlauf (nur im Speicher)
-const newId = () => b64(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "x", "/": "y", "=": "" }[c]));
+let KEY = null, CFG = null, ENTRIES = new Map(), EDIT = null, TAB = "write", openId = null, WHEN_TOUCHED = false;
 
-// ============================================================ Krypto (kompatibel mit tagebuch.py)
+// ------------------------------------------------------------ Krypto (kompatibel mit tagebuch.py)
 const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const newId = () => b64(crypto.getRandomValues(new Uint8Array(9))).replace(/[+/=]/g, c => ({ "+": "x", "/": "y", "=": "" }[c]));
 async function deriveKey(pw, salt, iter) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
@@ -371,7 +309,7 @@ async function dec(o, key = KEY) {
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-// ============================================================ GitHub
+// ------------------------------------------------------------ GitHub
 async function gh(method, path, body) {
   const r = await fetch(`https://api.github.com/repos/${CFG.repo}${path}`, {
     method, cache: "no-store",
@@ -384,12 +322,12 @@ async function gh(method, path, body) {
 async function listRemote() {
   const r = await gh("GET", `/git/trees/${CFG.branch}?recursive=1`);
   if (r.status === 404 || r.status === 409) return [];
-  if (!r.ok) throw new Error("GitHub antwortet nicht (" + r.status + ")");
-  return (await r.json()).tree.filter(x => x.type === "blob" && /^(eintraege|antworten|begleiter)\//.test(x.path) && x.path.endsWith(".json"));
+  if (!r.ok) throw new Error(`GitHub antwortet nicht (${r.status}).`);
+  return (await r.json()).tree.filter(x => x.type === "blob" && /^eintraege\/[^/]+\.json$/.test(x.path));
 }
 async function blob(sha) {
   const r = await gh("GET", `/git/blobs/${sha}`);
-  if (!r.ok) throw new Error("Eintrag nicht lesbar (" + r.status + ")");
+  if (!r.ok) throw new Error(`Eintrag nicht lesbar (${r.status}).`);
   const j = await r.json();
   return JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g, ""))));
 }
@@ -397,30 +335,34 @@ async function putFile(path, encObj, sha) {
   const body = { message: "Eintrag", content: btoa(JSON.stringify(encObj)), branch: CFG.branch };
   if (sha) body.sha = sha;
   let r = await gh("PUT", `/contents/${path}`, body);
-  if (r.status === 409 || r.status === 422) {          // sha veraltet -> aktuellen holen und nochmals
+  if (r.status === 409 || r.status === 422) {          // sha veraltet: aktuelle holen, nochmals
     const cur = await gh("GET", `/contents/${path}?ref=${CFG.branch}`);
     if (cur.ok) { body.sha = (await cur.json()).sha; r = await gh("PUT", `/contents/${path}`, body); }
   }
-  if (!r.ok) throw new Error("Speichern fehlgeschlagen (" + r.status + ")");
+  if (!r.ok) throw new Error(`Speichern fehlgeschlagen (${r.status}).`);
   return (await r.json()).content.sha;
 }
 async function delFile(path, sha) {
   const r = await gh("DELETE", `/contents/${path}`, { message: "Eintrag entfernt", sha, branch: CFG.branch });
-  if (!r.ok && r.status !== 404) throw new Error("Löschen fehlgeschlagen (" + r.status + ")");
+  if (!r.ok && r.status !== 404) throw new Error(`Löschen fehlgeschlagen (${r.status}).`);
+}
+async function delOldAnswer(id) {        // frühere KI-Antwort zum Eintrag gleich mit entfernen, falls es eine gibt
+  const r = await gh("GET", `/contents/antworten/${encodeURIComponent(id)}.json?ref=${CFG.branch}`);
+  if (r.ok) await delFile(`antworten/${encodeURIComponent(id)}.json`, (await r.json()).sha);
 }
 
-// ============================================================ Entsperren
+// ------------------------------------------------------------ Entsperren
 async function fetchAccess() {
   const r = await fetch("zugang.enc.json?" + Date.now(), { cache: "no-store" });
   if (r.status === 404) throw new Error("Noch nicht eingerichtet: auf dem Laptop Tagebuch_einrichten.bat starten.");
-  if (!r.ok) throw new Error("Zugang nicht ladbar (" + r.status + ")");
+  if (!r.ok) throw new Error(`Zugang nicht ladbar (${r.status}).`);
   return r.json();
 }
 async function openWith(key, access) {
   CFG = await dec(access, key);
   KEY = key;
   $("lock").hidden = true; $("app").hidden = false;
-  initForm();
+  resetForm(); await restoreDraft();
   await loadEntries();
 }
 $("lockform").addEventListener("submit", async (ev) => {
@@ -433,7 +375,7 @@ $("lockform").addEventListener("submit", async (ev) => {
     if ($("remember").checked) ls.set(K_KEY, b64(new Uint8Array(await crypto.subtle.exportKey("raw", key))));
     $("pw").value = "";
   } catch (e) {
-    $("err").textContent = e.name === "OperationError" ? "Passwort falsch." : (e.message || "Fehler beim Öffnen.");
+    $("err").textContent = e.name === "OperationError" ? "Das Passwort stimmt nicht." : (e.message || "Öffnen fehlgeschlagen.");
   } finally { $("unlockbtn").disabled = false; $("unlockbtn").textContent = "Öffnen"; }
 });
 async function autoUnlock() {
@@ -447,52 +389,41 @@ async function autoUnlock() {
     else if (!KEY) $("err").textContent = e.message || "";
   }
 }
-$("lockBtn").addEventListener("click", () => { ls.del(K_KEY); ls.del(K_DRAFT); location.reload(); });
 
-// ============================================================ Laden, Cache, Warteschlange
-// Im Browser-Cache liegen nur VERSCHLÜSSELTE Einträge (spart Datenvolumen).
+// ------------------------------------------------------------ Laden, Cache, Warteschlange
+// Im Browser liegen nur VERSCHLÜSSELTE Einträge als Zwischenspeicher.
 function readJSON(k, d) { try { return JSON.parse(ls.get(k) || "null") ?? d; } catch (e) { return d; } }
-function setStatus(txt, cls = "") { const s = $("status"); s.textContent = txt; s.className = "pill " + cls; }
+function setStatus(txt, cls = "") { const s = $("status"); s.textContent = txt; s.className = "status " + cls; }
+const queueLen = () => readJSON(K_QUEUE, []).length;
 async function loadEntries() {
-  setStatus("lädt …");
+  setStatus("lädt");
   const cache = readJSON(K_CACHE, {});
   try {
-    let remote = await listRemote();
-    const keep = {};
-    GED_REF = remote.find(x => x.path === "begleiter/gedaechtnis.json") || null;   // gross, nur bei Bedarf laden
-    remote = remote.filter(x => x !== GED_REF);
+    const remote = await listRemote();
     const todo = remote.filter(x => !cache[x.sha]);
     let i = 0;
     const worker = async () => { while (i < todo.length) { const x = todo[i++]; cache[x.sha] = await blob(x.sha); } };
     await Promise.all(Array.from({ length: 6 }, worker));
-    ENTRIES = new Map(); ANSWERS = new Map(); NOTE = null; ABOUT = null; PLAN = null; STATUS = null; AUS = null;
+    const keep = {};
+    ENTRIES = new Map();
     for (const x of remote) {
       keep[x.sha] = cache[x.sha];
-      try {
-        const e = await dec(cache[x.sha]); e.path = x.path; e.sha = x.sha;
-        if (x.path.startsWith("antworten/")) ANSWERS.set(e.id, e);
-        else if (x.path === "begleiter/ueber_mich.json") ABOUT = e;
-        else if (x.path === "begleiter/notiz.json") NOTE = e;
-        else if (x.path === "begleiter/krisenplan.json") PLAN = e;
-        else if (x.path === "begleiter/status.json") STATUS = e;
-        else if (x.path === "begleiter/ausschluss.json") AUS = e;
-        else if (x.path.startsWith("begleiter/")) continue;
-        else ENTRIES.set(e.id, e);
-      } catch (err) { /* fremde Datei */ }
+      try { const e = await dec(cache[x.sha]); e.path = x.path; e.sha = x.sha; ENTRIES.set(e.id, e); } catch (err) { /* fremde Datei */ }
     }
     ls.set(K_CACHE, JSON.stringify(keep));
     await flushQueue();
-    setStatus(queueLen() ? `${queueLen()} wartet` : "gespeichert", queueLen() ? "warn" : "");
+    setStatus(queueLen() ? `${queueLen()} wartet` : "", queueLen() ? "warn" : "");
   } catch (e) {
-    // offline: aus dem Cache anzeigen
-    for (const o of Object.values(cache)) { try { const x = await dec(o); if (x.gedaechtnis || x.status) continue; if (x.krisenplan) { PLAN = x; continue; } if (x.ausschluss) { AUS = x; continue; } if (x.ueber_mich) ABOUT = x; else if (x.notiz) NOTE = x; else if (x.for) ANSWERS.set(x.id, x); else if (!ENTRIES.has(x.id)) ENTRIES.set(x.id, x); } catch (err) {} }
+    for (const o of Object.values(cache)) { try { const x = await dec(o); if (x && x.id && x.d && !ENTRIES.has(x.id)) ENTRIES.set(x.id, x); } catch (err) {} }
     setStatus(navigator.onLine ? "Fehler" : "offline", navigator.onLine ? "bad" : "warn");
     if (navigator.onLine) toast(e.message);
   }
-  for (const q of readJSON(K_QUEUE, [])) { try { const x = await dec(q.enc); x.pending = true; ENTRIES.set(x.id, x); } catch (e) {} }
+  for (const q of readJSON(K_QUEUE, [])) {
+    if (q.del) { ENTRIES.delete(q.id); continue; }
+    try { const x = await dec(q.enc); x.pending = true; x.path = q.path; ENTRIES.set(x.id, x); } catch (e) {}
+  }
   renderAll();
 }
-const queueLen = () => readJSON(K_QUEUE, []).length;
 async function flushQueue() {
   let q = readJSON(K_QUEUE, []);
   while (q.length) {
@@ -506,123 +437,99 @@ async function flushQueue() {
         const cache = readJSON(K_CACHE, {}); cache[sha] = it.enc; ls.set(K_CACHE, JSON.stringify(cache));
       }
       q.shift(); ls.set(K_QUEUE, JSON.stringify(q));
-    } catch (e) { if (e instanceof TypeError) break; throw e; }   // TypeError = kein Netz
+    } catch (e) { if (e instanceof TypeError) break; throw e; }    // TypeError: kein Netz
   }
 }
-addEventListener("online", async () => { if (!KEY) return; try { await flushQueue(); setStatus("gespeichert"); renderAll(); } catch (e) {} });
+addEventListener("online", async () => { if (!KEY) return; try { await flushQueue(); setStatus(queueLen() ? `${queueLen()} wartet` : "", queueLen() ? "warn" : ""); renderAll(); } catch (e) {} });
 addEventListener("offline", () => KEY && setStatus("offline", "warn"));
 
-// ============================================================ Formular
+// ------------------------------------------------------------ Schreiben
 const SCALES = {
   mood: ["sehr schlecht", "eher schlecht", "okay", "gut", "sehr gut"],
   energy: ["leer", "müde", "mittel", "gut", "voller Energie"],
   tension: ["entspannt", "eher ruhig", "mittel", "angespannt", "sehr angespannt"],
 };
-const MCOL = ["--m1", "--m2", "--m3", "--m4", "--m5"];
-const scaleColor = (k, v) => `var(${MCOL[(k === "tension" ? 6 - v : v) - 1]})`;
-const BASE_TAGS = ["Arbeit", "Schule", "Studium", "Sport", "Familie", "Freunde", "Partnerschaft", "Gesundheit", "Schlaf", "Stress", "Natur", "Erfolg", "Erholung", "Alleinzeit"];
-const PROMPTS = [
-  ["Drei gute Dinge", "Drei gute Dinge heute:\n1. \n2. \n3. \n"],
-  ["Gedanken sortieren", "Situation: \nMein Gedanke dazu: \nGefühl (0–10): \nWas spricht dafür / dagegen: \nEine andere Sichtweise: \n"],
-  ["Was war wichtig?", "Was war mir heute wichtig – und habe ich danach gehandelt?\n"],
-  ["Energie", "Was hat mir heute Energie gegeben?\n\nWas hat Energie gekostet?\n"],
-  ["Dankbar", "Wofür bin ich heute dankbar?\n"],
-  ["Morgen", "Was nehme ich mir für morgen vor? (eine kleine Sache)\n"],
-  ["Sorge", "Was macht mir gerade Sorgen?\n\nWas davon kann ich beeinflussen?\n\nWas ist ein kleiner nächster Schritt?\n"],
-];
+const BASE_TAGS = ["Arbeit", "Schule", "Studium", "Sport", "Familie", "Freunde", "Partnerschaft", "Gesundheit", "Schlaf", "Stress", "Natur", "Erholung"];
+const PROMPTS = ["Was beschäftigt dich?", "Was war heute gut?", "Was hat dir Energie gegeben, was hat sie gekostet?", "Wofür bist du heute dankbar?",
+  "Was war dir heute wichtig?", "Was nimmst du dir für morgen vor?", "Was macht dir Sorgen, und was davon kannst du beeinflussen?"];
+const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const WD = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 let FORM = { mood: null, energy: null, tension: null, tags: new Set() };
 const pad2 = (n) => String(n).padStart(2, "0");
 const isoLocal = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-function drawScale(k) {
-  const box = $("s" + k[0].toUpperCase() + k.slice(1));
-  box.innerHTML = [1, 2, 3, 4, 5].map(v => `<button type="button" data-v="${v}" style="--sc:${scaleColor(k, v)}" aria-pressed="${FORM[k] === v}" aria-label="${SCALES[k][v - 1]}">${v}</button>`).join("");
-  $("l" + k[0].toUpperCase() + k.slice(1)).textContent = FORM[k] ? SCALES[k][FORM[k] - 1] : "";
-  box.onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; const v = +b.dataset.v; FORM[k] = FORM[k] === v ? null : v; drawScale(k); saveDraft(); };
+const hhmm = (d) => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const parseD = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function drawDate() {
+  const iso = $("fDate").value || isoLocal(new Date()), d = parseD(iso);
+  $("dDay").textContent = d.getDate();
+  $("dMonth").textContent = MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+  $("dWeek").textContent = `${iso === isoLocal(new Date()) ? "Heute" : WD[d.getDay()]}, ${$("fTime").value || hhmm(new Date())}`;
+}
+function drawMood() {
+  $("sMood").innerHTML = [1, 2, 3, 4, 5].map(v => `<button type="button" data-v="${v}" style="--c:var(--m${v})" aria-pressed="${FORM.mood === v}" aria-label="${SCALES.mood[v - 1]}">${v}</button>`).join("");
+  $("lMood").textContent = FORM.mood ? SCALES.mood[FORM.mood - 1] : "";
+  document.documentElement.style.setProperty("--sky", FORM.mood ? `var(--m${FORM.mood})` : "transparent");
+}
+function drawDots(k) {
+  const v = FORM[k], box = k === "energy" ? $("sEnergy") : $("sTension");
+  box.innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" class="${v && i <= v ? "on" : ""}" aria-pressed="${v === i}" aria-label="${SCALES[k][i - 1]}"></button>`).join("");
+  (k === "energy" ? $("lEnergy") : $("lTension")).textContent = v ? SCALES[k][v - 1] : "";
 }
 function allTags() {
   const used = new Map();
   for (const e of ENTRIES.values()) for (const t of e.tags || []) used.set(t, (used.get(t) || 0) + 1);
-  const extra = [...used.entries()].filter(([t]) => !BASE_TAGS.includes(t)).sort((a, b) => b[1] - a[1]).map(([t]) => t);
-  return [...BASE_TAGS, ...extra, ...[...FORM.tags].filter(t => !BASE_TAGS.includes(t) && !extra.includes(t))];
+  const byUse = [...used.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  return [...new Set([...byUse, ...BASE_TAGS, ...FORM.tags])];
 }
 function drawTags() {
-  $("tagChips").innerHTML = allTags().map(t => `<button type="button" aria-pressed="${FORM.tags.has(t)}">${esc(t)}</button>`).join("");
+  if ($("tray").hidden) $("tagToggle").textContent = FORM.tags.size ? "Stichworte ändern" : "Stichwort hinzufügen";
+  $("tagSel").innerHTML = [...FORM.tags].map(t => `<button type="button" class="chip on" data-t="${esc(t)}" aria-label="${esc(t)} entfernen">${esc(t)}</button>`).join("");
+  if (!$("tray").hidden) $("tagChips").innerHTML = allTags().map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${FORM.tags.has(t)}">${esc(t)}</button>`).join("");
 }
-$("tagChips").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; const t = b.textContent; FORM.tags.has(t) ? FORM.tags.delete(t) : FORM.tags.add(t); drawTags(); saveDraft(); });
-function addTag() { const t = $("newTag").value.trim().replace(/\s+/g, " "); if (!t) return; FORM.tags.add(t); $("newTag").value = ""; drawTags(); saveDraft(); }
-$("addTagBtn").addEventListener("click", addTag);
-$("newTag").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); addTag(); } });
-$("prompts").innerHTML = PROMPTS.map(([n], i) => `<button type="button" data-i="${i}">+ ${n}</button>`).join("");
-$("prompts").addEventListener("click", (ev) => {
-  const b = ev.target.closest("button"); if (!b) return;
-  const ta = $("fText"); const add = PROMPTS[+b.dataset.i][1];
-  ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, "\n\n") + add : add;
-  ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; saveDraft();
-});
-$("fText").addEventListener("input", () => saveDraft());
+function growText() { const ta = $("fText"); ta.style.height = "auto"; ta.style.height = Math.max(180, ta.scrollHeight + 2) + "px"; }
 function resetForm(e) {
   const now = new Date();
-  EDIT = e || null;
+  EDIT = e || null; WHEN_TOUCHED = !!e;
   FORM = { mood: e?.mood ?? null, energy: e?.energy ?? null, tension: e?.tension ?? null, tags: new Set(e?.tags || []) };
   $("fDate").value = e?.d || isoLocal(now);
-  $("fTime").value = e?.t || `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+  $("fTime").value = e?.t || hhmm(now);
   $("fText").value = e?.text || "";
-  $("fAi").checked = e ? e.ai !== false : true;
-  $("formTitle").textContent = e ? "Eintrag bearbeiten" : "Wie geht es dir?";
-  $("formSub").textContent = e ? "Änderungen werden verschlüsselt gespeichert." : "Kurzer Check-in, der Text ist freiwillig.";
-  $("cancelEdit").hidden = !e;
-  ["mood", "energy", "tension"].forEach(drawScale); drawTags();
+  const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+  $("fText").placeholder = PROMPTS[doy % PROMPTS.length];
+  $("editing").hidden = !e;
+  $("saveBtn").textContent = e ? "Änderung speichern" : "Speichern";
+  $("when").hidden = true; $("dateBtn").setAttribute("aria-expanded", "false");
+  $("tray").hidden = true; $("tagSel").hidden = false; $("tagToggle").setAttribute("aria-expanded", "false");
+  drawDate(); drawMood(); drawDots("energy"); drawDots("tension"); drawTags(); growText();
 }
-function initForm() {
-  resetForm();
-  restoreDraft();
-}
-// ============================================================ Sitzung
-const SS = { mood: null, tension: null };
-function drawSsScale(k) {
-  const id = "ss" + k[0].toUpperCase() + k.slice(1), box = $(id);
-  box.innerHTML = [1, 2, 3, 4, 5].map(v => `<button type="button" data-v="${v}" style="--sc:${scaleColor(k, v)}" aria-pressed="${SS[k] === v}" aria-label="${SCALES[k][v - 1]}">${v}</button>`).join("");
-  $("lSs" + k[0].toUpperCase() + k.slice(1)).textContent = SS[k] ? SCALES[k][SS[k] - 1] : "";
-  box.onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; const v = +b.dataset.v; SS[k] = SS[k] === v ? null : v; drawSsScale(k); };
-}
-drawSsScale("mood"); drawSsScale("tension");
-function setMode(m) {
-  for (const b of $("modeSeg").children) b.setAttribute("aria-pressed", String(b.dataset.mode === m));
-  $("sitzungCard").hidden = m !== "sitzung"; $("eintragCard").hidden = m === "sitzung";
-}
-$("modeSeg").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) setMode(b.dataset.mode); });
-$("ssStart").addEventListener("click", async () => {
-  const now = new Date(), nowIso = now.toISOString(), id = newId();
-  const text = $("ssTopic").value.trim();
-  const entry = { v: 1, id, art: "sitzung", d: isoLocal(now), t: `${pad2(now.getHours())}:${pad2(now.getMinutes())}`,
-    mood: SS.mood, energy: null, tension: SS.tension, tags: [], text, ai: true, created: nowIso, updated: nowIso };
-  $("ssStart").disabled = true;
-  let res;
-  try { res = await storeEntry(entry, `eintraege/${id}.json`); } finally { $("ssStart").disabled = false; }
-  if (!res) return;
-  $("ssTopic").value = ""; SS.mood = SS.tension = null; drawSsScale("mood"); drawSsScale("tension"); setMode("eintrag");
-  openId = id; go("list");
+$("dateBtn").addEventListener("click", () => {
+  const open = $("when").hidden;
+  $("when").hidden = !open; $("dateBtn").setAttribute("aria-expanded", String(open));
 });
-const sessionEnded = (root, th) => th.some(x => x.ende);
-function statusText() {
-  if (!STATUS?.ts) return "Der Begleiter antwortet, sobald dein Laptop läuft.";
-  const alt = (Date.now() - new Date(STATUS.ts).getTime()) / 60000;
-  if (STATUS.zustand === "schreibt" && alt < 10) return "Der Begleiter schreibt gerade …";
-  if (alt < 20) return "Dein Laptop läuft, die Antwort kommt in wenigen Minuten.";
-  return `Dein Laptop ist offline (zuletzt ${fmtWhen(STATUS.ts)}). Die Antwort kommt, sobald er läuft.`;
-}
-function waitingAny() {
-  const recent = Date.now() - 3 * 3600e3;
-  return [...ENTRIES.values()].some(e => e.ai !== false && !ANSWERS.has(e.id) && !hasChild(e) && new Date(e.created || 0).getTime() > recent
-    && (e.art === "sitzung" || e.ende || (e.text || "").trim().length >= (e.reply_to ? 2 : 15)));
-}
-// Während auf eine Antwort gewartet wird: alle 30 Sek. nachladen (nicht während du tippst)
-setInterval(async () => {
-  if (!KEY || document.visibilityState !== "visible" || TAB !== "list" || !waitingAny()) return;
-  if (document.activeElement?.classList?.contains("rtext") && document.activeElement.value.trim()) return;
-  try { await loadEntries(); } catch (e) {}
-}, 30000);
-document.addEventListener("visibilitychange", () => { if (KEY && document.visibilityState === "visible" && waitingAny()) loadEntries().catch(() => {}); });
+for (const id of ["fDate", "fTime"]) $(id).addEventListener("input", () => { WHEN_TOUCHED = true; drawDate(); });
+$("sMood").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; const v = +b.dataset.v; FORM.mood = FORM.mood === v ? null : v; drawMood(); saveDraft(); });
+for (const k of ["energy", "tension"]) (k === "energy" ? $("sEnergy") : $("sTension")).addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return; const v = +b.dataset.v; FORM[k] = FORM[k] === v ? null : v; drawDots(k); saveDraft();
+});
+$("tagToggle").addEventListener("click", () => {
+  const open = $("tray").hidden;
+  $("tray").hidden = !open; $("tagSel").hidden = open;
+  $("tagToggle").setAttribute("aria-expanded", String(open)); $("tagToggle").textContent = open ? "Fertig" : (FORM.tags.size ? "Stichworte ändern" : "Stichwort hinzufügen");
+  drawTags();
+});
+const toggleTag = (t) => { FORM.tags.has(t) ? FORM.tags.delete(t) : FORM.tags.add(t); drawTags(); saveDraft(); };
+$("tagSel").addEventListener("click", (ev) => { const b = ev.target.closest("[data-t]"); if (b) toggleTag(b.dataset.t); });
+$("tagChips").addEventListener("click", (ev) => { const b = ev.target.closest("[data-t]"); if (b) toggleTag(b.dataset.t); });
+$("newTag").addEventListener("keydown", (ev) => {
+  if (ev.key !== "Enter") return;
+  ev.preventDefault();
+  const t = $("newTag").value.trim().replace(/\s+/g, " ");
+  if (t) { FORM.tags.add(t); $("newTag").value = ""; drawTags(); saveDraft(); }
+});
+$("fText").addEventListener("input", () => { growText(); saveDraft(); });
+$("cancelEdit").addEventListener("click", async () => { resetForm(); await restoreDraft(); go("list"); });
 
 // Entwurf (verschlüsselt) im Browser, falls die Seite zugeht
 let draftT;
@@ -641,26 +548,24 @@ async function restoreDraft() {
     const d = await dec(raw);
     FORM.mood = d.mood; FORM.energy = d.energy; FORM.tension = d.tension; FORM.tags = new Set(d.tags || []);
     $("fText").value = d.text || "";
-    ["mood", "energy", "tension"].forEach(drawScale); drawTags();
+    drawMood(); drawDots("energy"); drawDots("tension"); drawTags(); growText();
   } catch (e) { ls.del(K_DRAFT); }
 }
-$("cancelEdit").addEventListener("click", () => { resetForm(); restoreDraft(); });
-async function storeEntry(entry, path, sha) {
-  // -> "ok" | "queued" | null (Fehler)
+async function storeEntry(entry, path, sha) {     // -> "ok" | "queued" | null
   const encObj = await enc(entry);
   try {
     const newSha = await putFile(path, encObj, sha);
     const cache = readJSON(K_CACHE, {}); cache[newSha] = encObj; ls.set(K_CACHE, JSON.stringify(cache));
     ENTRIES.set(entry.id, { ...entry, path, sha: newSha });
-    setStatus("gespeichert");
+    setStatus(queueLen() ? `${queueLen()} wartet` : "", queueLen() ? "warn" : "");
     return "ok";
   } catch (e) {
-    if (e instanceof TypeError) {    // offline -> später senden
+    if (e instanceof TypeError) {      // offline: später senden
       const q = readJSON(K_QUEUE, []).filter(x => x.id !== entry.id);
       q.push({ id: entry.id, path, enc: encObj, sha });
       ls.set(K_QUEUE, JSON.stringify(q));
       ENTRIES.set(entry.id, { ...entry, path, pending: true });
-      setStatus(`${q.length} wartet`, "warn"); toast("Offline: wird gesendet, sobald Internet da ist.");
+      setStatus(`${q.length} wartet`, "warn");
       return "queued";
     }
     toast(e.message); return null;
@@ -668,247 +573,101 @@ async function storeEntry(entry, path, sha) {
 }
 $("saveBtn").addEventListener("click", async () => {
   const text = $("fText").value.trim();
-  if (!FORM.mood && !FORM.energy && !FORM.tension && !text && !FORM.tags.size) { toast("Bitte mindestens etwas ausfüllen."); return; }
-  const nowIso = new Date().toISOString();
+  if (!FORM.mood && !FORM.energy && !FORM.tension && !text && !FORM.tags.size) { toast("Wähl deine Stimmung oder schreib etwas."); return; }
+  const now = new Date(), nowIso = now.toISOString();
+  if (!WHEN_TOUCHED) { $("fDate").value = isoLocal(now); $("fTime").value = hhmm(now); }
   const id = EDIT ? EDIT.id : newId();
-  const entry = { v: 1, id, d: $("fDate").value, t: $("fTime").value, mood: FORM.mood, energy: FORM.energy, tension: FORM.tension,
-    tags: [...FORM.tags], text, ai: $("fAi").checked, created: EDIT ? EDIT.created : nowIso, updated: nowIso };
-  if (EDIT && EDIT.reply_to) entry.reply_to = EDIT.reply_to;
-  for (const k of ["art", "ende", "quelle"]) if (EDIT && EDIT[k] !== undefined) entry[k] = EDIT[k];
-  const path = EDIT ? EDIT.path || `eintraege/${id}.json` : `eintraege/${id}.json`;
+  const base = EDIT ? { ...EDIT } : {};
+  delete base.path; delete base.sha; delete base.pending;
+  const entry = { ...base, v: 1, id, d: $("fDate").value, t: $("fTime").value, mood: FORM.mood, energy: FORM.energy, tension: FORM.tension,
+    tags: [...FORM.tags], text, created: base.created || nowIso, updated: nowIso };
+  const path = EDIT?.path || `eintraege/${id}.json`;
+  const wasEdit = !!EDIT;
   $("saveBtn").disabled = true;
   let res;
-  try { res = await storeEntry(entry, path, EDIT && !EDIT.pending ? EDIT.sha : EDIT?.sha); }
+  try { res = await storeEntry(entry, path, EDIT && !EDIT.pending ? EDIT.sha : undefined); }
   finally { $("saveBtn").disabled = false; }
   if (!res) return;
-  if (res === "ok") toast(entry.ai && text.length >= 15 ? "Gespeichert ✓ Der Begleiter antwortet, sobald der Laptop läuft." : "Gespeichert und verschlüsselt ✓");
-  ls.del(K_DRAFT);
+  toast(res === "queued" ? "Gespeichert, wird gesendet, sobald Internet da ist" : wasEdit ? "Änderung gespeichert" : "Gespeichert");
+  if (!wasEdit) ls.del(K_DRAFT);
   resetForm();
-  renderAll();
+  if (wasEdit) { await restoreDraft(); openId = id; go("list"); } else renderAll();
 });
 
-// ============================================================ Einträge
-function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-const WD = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-const parseD = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+// ------------------------------------------------------------ Einträge
+// Nachträge: frühere Antworten im Briefwechsel (Feld reply_to) stehen unter ihrem Eintrag.
 const sorted = () => [...ENTRIES.values()].sort((a, b) => (b.d + (b.t || "")).localeCompare(a.d + (a.t || "")));
-const dotHtml = (k, v, label) => v ? `<span class="dot" title="${label}: ${SCALES[k][v - 1]}" style="background:${scaleColor(k, v)}">${v}</span>` : "";
-let openId = null;
-// Briefwechsel: eine Antwort ist ein Eintrag mit reply_to = id des beantworteten Eintrags.
 const isRoot = (e) => !e.reply_to || !ENTRIES.has(e.reply_to);
 function rootOf(e) { let x = e; const seen = new Set(); while (x.reply_to && ENTRIES.has(x.reply_to) && !seen.has(x.id)) { seen.add(x.id); x = ENTRIES.get(x.reply_to); } return x; }
-const threadOf = (root) => [...ENTRIES.values()].filter(e => e.reply_to && e.id !== root.id && rootOf(e).id === root.id).sort((a, b) => (a.created || "").localeCompare(b.created || ""));
-const hasChild = (e) => [...ENTRIES.values()].some(x => x.reply_to === e.id);
-const fmtWhen = (iso) => iso ? new Date(iso).toLocaleString("de-CH", { dateStyle: "short", timeStyle: "short" }) : "";
+const addendaOf = (root) => [...ENTRIES.values()].filter(e => e.reply_to && e.id !== root.id && rootOf(e).id === root.id).sort((a, b) => (a.created || "").localeCompare(b.created || ""));
+const fmtShort = (iso) => { const d = parseD(iso); return `${d.getDate()}. ${MONTHS[d.getMonth()]}`; };
+function detailHtml(e, add) {
+  const sc = [["Stimmung", "mood"], ["Energie", "energy"], ["Anspannung", "tension"]].filter(([, k]) => e[k])
+    .map(([l, k]) => `<div><dt>${l}</dt><dd>${SCALES[k][e[k] - 1]}</dd></div>`).join("");
+  return (sc ? `<dl class="scales">${sc}</dl>` : "")
+    + ((e.tags || []).length ? `<div class="etags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : "")
+    + add.map(a => `<div class="add"><small>Nachtrag, ${esc(fmtShort(a.d))}${a.t ? `, ${esc(a.t)}` : ""}</small>${a.text ? `<p>${esc(a.text)}</p>` : ""}</div>`).join("")
+    + `<div class="acts"><button class="txtbtn" type="button" data-act="edit">Bearbeiten</button><button class="txtbtn del" type="button" data-act="del">Löschen</button></div>`;
+}
 function renderList() {
   const q = $("search").value.trim().toLowerCase();
   const hit = (e) => (e.text || "").toLowerCase().includes(q) || (e.tags || []).some(t => t.toLowerCase().includes(q));
-  const list = sorted().filter(isRoot).filter(e => !q || hit(e) || threadOf(e).some(hit));
-  if (!list.length) { $("entries").innerHTML = `<div class="empty">${ENTRIES.size ? "Nichts gefunden." : "Noch keine Einträge. Der erste ist der schwierigste, fang einfach an."}</div>`; return; }
+  const list = sorted().filter(isRoot).filter(e => !q || hit(e) || addendaOf(e).some(hit));
+  if (!list.length) {
+    $("entries").innerHTML = `<p class="empty">${ENTRIES.size ? "Nichts gefunden." : "Noch keine Einträge. Dein erster entsteht unter «Schreiben»."}</p>`;
+    return;
+  }
   let html = "", lastM = "";
   for (const e of list) {
-    const m = e.d.slice(0, 7);
-    if (m !== lastM) { html += `<div class="month">${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}</div>`; lastM = m; }
-    const d = parseD(e.d), open = openId === e.id, th = threadOf(e);
-    const badge = e.art === "sitzung" ? (sessionEnded(e, th) ? "Sitzung" : "Sitzung läuft") : th.length ? `Briefwechsel (${th.length + 1})` : ANSWERS.has(e.id) ? "Begleiter" : e.quelle ? e.quelle : "";
-    html += `<div class="entry" data-id="${esc(e.id)}"><div class="top"><div class="date">${WD[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}<span>${esc(e.t || "")}${e.pending ? ", wartet auf Internet" : ""}</span></div>
-      <div class="dots">${dotHtml("mood", e.mood, "Stimmung")}${dotHtml("energy", e.energy, "Energie")}${dotHtml("tension", e.tension, "Anspannung")}</div></div>
-      ${e.text ? `<div class="txt ${open ? "" : "clip"}">${esc(e.text)}</div>` : ""}
-      ${(e.tags || []).length || (badge && (!open || e.art === "sitzung")) ? `<div class="tags">${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${badge && (!open || e.art === "sitzung") ? `<span class="rtag">${esc(badge)}</span>` : ""}</div>` : ""}
-      ${open ? threadHtml(e, th) : ""}
-      ${open ? `<div class="acts"><button class="link" data-act="edit">Bearbeiten</button><button class="link" data-act="del" style="color:var(--critical)">Löschen</button></div>` : ""}</div>`;
+    const m = (e.d || "").slice(0, 7);
+    if (m !== lastM) { html += `<h2 class="month">${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}</h2>`; lastM = m; }
+    const d = parseD(e.d), open = openId === e.id, add = addendaOf(e);
+    html += `<article class="entry${open ? " open" : ""}" data-id="${esc(e.id)}">
+      <div class="d" aria-hidden="true"><b>${d.getDate()}</b><span>${WD[d.getDay()].slice(0, 2)}</span></div>
+      <div class="body">
+        <div class="meta">${e.mood ? `<i class="md" style="--c:var(--m${e.mood})" title="Stimmung: ${SCALES.mood[e.mood - 1]}"></i>` : ""}<span>${esc(e.t || "")}</span>${e.pending ? `<span class="warn">wartet auf Internet</span>` : ""}${add.length && !open ? `<span>${add.length === 1 ? "1 Nachtrag" : add.length + " Nachträge"}</span>` : ""}</div>
+        ${e.text ? `<p class="txt">${esc(e.text)}</p>` : `<p class="txt none">Nur Check-in</p>`}
+        ${open ? detailHtml(e, add) : ""}
+      </div>
+    </article>`;
   }
-  $("entries").innerHTML = `<div class="legend" style="margin:0 4px 4px">Zahlen: Stimmung, Energie, Anspannung (1 bis 5). Antippen zum Öffnen.</div>` + html;
+  $("entries").innerHTML = html;
 }
-function replyHtml(e) {
-  const a = ANSWERS.get(e.id), child = hasChild(e);
-  if (a) {
-    const stale = !child && e.updated && a.created && new Date(e.updated) > new Date(a.created);
-    return `<div class="reply"><div class="rh">Begleiter<span>${fmtWhen(a.created)}${stale ? ", zu einer früheren Fassung, neue folgt" : ""}</span></div>${esc(a.text)}</div>`;
+async function deleteEntry(e) {
+  const add = addendaOf(e);
+  if (!confirm(`Diesen Eintrag${add.length ? ` mit ${add.length === 1 ? "seinem Nachtrag" : "seinen " + add.length + " Nachträgen"}` : ""} löschen? Auf dem Laptop bleibt eine verschlüsselte Kopie.`)) return;
+  for (const x of [...add, e]) {
+    try {
+      if (!x.pending) await delFile(x.path, x.sha);
+      await delOldAnswer(x.id);
+    } catch (err) {
+      if (!(err instanceof TypeError)) { toast(err.message); renderAll(); return; }
+      const q = readJSON(K_QUEUE, []); q.push({ id: x.id, path: x.path, sha: x.sha, del: true }); ls.set(K_QUEUE, JSON.stringify(q));
+    }
+    ls.set(K_QUEUE, JSON.stringify(readJSON(K_QUEUE, []).filter(y => !(y.id === x.id && !y.del))));
+    ENTRIES.delete(x.id);
   }
-  if (child) return "";            // schon weitergeschrieben: der Begleiter antwortet auf beides zusammen
-  if (e.ai !== false && (e.art === "sitzung" || e.ende || (e.text || "").trim().length >= (e.reply_to ? 2 : 15)))
-    return `<div class="reply wait">${esc(statusText())} Die Seite lädt seine Antwort von selbst.</div>`;
-  return "";
-}
-function threadHtml(root, th) {
-  let h = replyHtml(root);
-  for (const r of th) h += `<div class="me"><div class="rh">Du<span>${fmtWhen(r.created)}${r.pending ? ", wartet auf Internet" : ""}</span></div>${esc(r.text)}</div>` + replyHtml(r);
-  const last = th.length ? th[th.length - 1] : root;
-  const sitzung = root.art === "sitzung";
-  if (sitzung && sessionEnded(root, th)) {
-    h += `<div class="sessionend">Sitzung abgeschlossen. Die vereinbarte Übung steht in seinem Abschluss und in der Akte.</div>`;
-  } else if (root.ai !== false && (sitzung || (root.text || "").trim().length >= 15)) {
-    const answered = ANSWERS.has(last.id);
-    const ph = answered ? (sitzung ? "Antworten …  (Beim Beenden gern: Was war heute hilfreich, was nicht?)" : "Dem Begleiter antworten …") : "Noch etwas ergänzen …";
-    h += `<div class="replybox" data-root="${esc(root.id)}" data-last="${esc(last.id)}">
-      <textarea class="rtext" aria-label="Antwort an den Begleiter" placeholder="${ph}">${esc(REPLY_DRAFT.get(root.id) || "")}</textarea>
-      <div class="row"><span class="sub grow" style="font-size:12.5px">Verschlüsselt. Antwort meist nach wenigen Minuten, solange der Laptop läuft.</span>${sitzung ? `<button class="ghost" data-act="endsession">Sitzung beenden</button>` : ""}<button class="primary" data-act="reply">Senden</button></div></div>`;
-  }
-  return `<div class="thread">${h}</div>`;
-}
-async function sendReply(box, ende = false) {
-  const root = ENTRIES.get(box.dataset.root), last = ENTRIES.get(box.dataset.last) || root;
-  let text = box.querySelector("textarea").value.trim();
-  if (ende && !text) text = "Ich möchte die Sitzung hier beenden.";
-  if (!text) { toast("Bitte zuerst etwas schreiben."); return; }
-  const now = new Date(), nowIso = now.toISOString(), id = newId();
-  const entry = { v: 1, id, reply_to: last.id, d: isoLocal(now), t: `${pad2(now.getHours())}:${pad2(now.getMinutes())}`,
-    mood: null, energy: null, tension: null, tags: [], text, ai: true, created: nowIso, updated: nowIso };
-  if (ende) entry.ende = true;
-  const btn = box.querySelector(ende ? "[data-act=endsession]" : "[data-act=reply]"); btn.disabled = true;
-  let res;
-  try { res = await storeEntry(entry, `eintraege/${id}.json`); } finally { btn.disabled = false; }
-  if (!res) return;
-  REPLY_DRAFT.delete(root.id);
-  if (res === "ok") toast("Gesendet ✓ " + statusText());
-  renderList();
+  openId = null; toast("Gelöscht"); renderAll();
 }
 $("search").addEventListener("input", renderList);
-$("entries").addEventListener("input", (ev) => {
-  const box = ev.target.closest(".replybox"); if (box) REPLY_DRAFT.set(box.dataset.root, ev.target.value);
-});
-$("entries").addEventListener("click", async (ev) => {
+$("entries").addEventListener("click", (ev) => {
   const card = ev.target.closest(".entry"); if (!card) return;
-  const e = ENTRIES.get(card.dataset.id);
+  const e = ENTRIES.get(card.dataset.id); if (!e) return;
   const act = ev.target.closest("[data-act]")?.dataset.act;
-  if (act === "reply") { await sendReply(ev.target.closest(".replybox")); return; }
-  if (act === "endsession") { await sendReply(ev.target.closest(".replybox"), true); return; }
-  if (ev.target.closest(".replybox, .reply, .me")) return;    // in den Briefwechsel tippen klappt die Karte nicht zu
-  if (act === "edit") { resetForm(e); setMode("eintrag"); go("write"); return; }
-  if (act === "del") {
-    const th = threadOf(e);
-    if (!confirm(th.length ? `Diesen Eintrag mit dem ganzen Briefwechsel (${th.length + 1} Briefe) löschen? Auf dem Laptop bleibt eine verschlüsselte Kopie im Ordner _geloescht.`
-      : "Diesen Eintrag wirklich löschen? Auf dem Laptop bleibt eine verschlüsselte Kopie im Ordner _geloescht.")) return;
-    for (const x of [...th.reverse(), e]) {
-      try {
-        if (!x.pending) await delFile(x.path, x.sha);
-        const a = ANSWERS.get(x.id); if (a && a.path) { await delFile(a.path, a.sha); ANSWERS.delete(x.id); }
-      }
-      catch (err) {
-        if (!(err instanceof TypeError)) { toast(err.message); renderAll(); return; }
-        const q = readJSON(K_QUEUE, []); q.push({ id: x.id, path: x.path, sha: x.sha, del: true }); ls.set(K_QUEUE, JSON.stringify(q));
-      }
-      const q2 = readJSON(K_QUEUE, []).filter(y => !(y.id === x.id && !y.del)); ls.set(K_QUEUE, JSON.stringify(q2));
-      ENTRIES.delete(x.id);
-    }
-    toast("Gelöscht"); renderAll(); return;
-  }
+  if (act === "edit") { resetForm(e); go("write"); return; }
+  if (act === "del") { deleteEntry(e); return; }
+  if (card.classList.contains("open") && (window.getSelection()?.toString() || ev.target.closest(".add, .scales, .etags"))) return;
   openId = openId === e.id ? null : e.id; renderList();
 });
 
-// ============================================================ Akte des Begleiters (Info)
-const LEITFRAGEN = `Meine Lebenssituation (Arbeit, Studium, Beziehung, Familie, Wohnen):
-
-Was mich typischerweise stresst:
-
-Was mir guttut und Kraft gibt:
-
-Wofür ich den Begleiter nutzen will:
-
-Woran ich merken würde, dass es mir besser geht:
-
-Wie der Begleiter mit mir reden soll (Ton, Art):
-
-Was ich nicht will:
-`;
-const DIRTY = { about: false, note: false };
-function renderInfo() {
-  renderPlan(); renderGed();
-  if (!DIRTY.about) $("aboutText").value = ABOUT?.text || "";
-  $("aboutState").textContent = DIRTY.about ? "nicht gespeichert" : ABOUT?.updated ? `gespeichert ${fmtWhen(ABOUT.updated)}` : "";
-  $("aboutTpl").hidden = !!$("aboutText").value.trim();
-  if (!DIRTY.note) $("noteText").value = NOTE?.text || "";
-  $("noteText").disabled = !NOTE;
-  $("noteSave").hidden = $("noteDel").hidden = !NOTE;
-  $("noteState").textContent = DIRTY.note ? "nicht gespeichert" : NOTE ? `Stand ${fmtWhen(NOTE.updated)}${NOTE.korrigiert ? ", von dir korrigiert" : `, ${NOTE.nr || 1}× nachgeführt`}` : "";
-}
-$("aboutText").addEventListener("input", () => { DIRTY.about = true; $("aboutState").textContent = "nicht gespeichert"; });
-$("noteText").addEventListener("input", () => { DIRTY.note = true; $("noteState").textContent = "nicht gespeichert"; });
-$("aboutTpl").addEventListener("click", () => { const ta = $("aboutText"); ta.value = LEITFRAGEN; DIRTY.about = true; $("aboutTpl").hidden = true; ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.indexOf("\n") + 1; });
-async function saveAkte(path, obj, old, btn) {
-  btn.disabled = true;
-  try { const sha = await putFile(path, await enc(obj), old?.sha); return { ...obj, path, sha }; }
-  catch (e) { toast(e instanceof TypeError ? "Dafür braucht es Internet." : e.message); return null; }
-  finally { btn.disabled = false; }
-}
-$("aboutSave").addEventListener("click", async () => {
-  const text = $("aboutText").value.trim();
-  const r = await saveAkte("begleiter/ueber_mich.json", { v: 1, id: "ueber_mich", ueber_mich: true, text, updated: new Date().toISOString() }, ABOUT, $("aboutSave"));
-  if (r) { ABOUT = r; DIRTY.about = false; toast("Gespeichert ✓ Gilt ab der nächsten Antwort."); renderInfo(); }
-});
-$("noteSave").addEventListener("click", async () => {
-  if (!NOTE) return;
-  const r = await saveAkte("begleiter/notiz.json", { ...NOTE, path: undefined, sha: undefined, text: $("noteText").value.trim(), korrigiert: true, updated: new Date().toISOString() }, NOTE, $("noteSave"));
-  if (r) { NOTE = r; DIRTY.note = false; toast("Korrektur gespeichert ✓"); renderInfo(); }
-});
-$("noteDel").addEventListener("click", async () => {
-  if (!NOTE || !confirm("Fallverständnis löschen? Der Begleiter beginnt dann ohne Vorwissen (dein „Über mich“ bleibt). Auf dem Laptop bleibt eine verschlüsselte Kopie in _geloescht.")) return;
-  try { await delFile(NOTE.path, NOTE.sha); NOTE = null; DIRTY.note = false; toast("Gelöscht"); renderInfo(); }
-  catch (e) { toast(e instanceof TypeError ? "Dafür braucht es Internet." : e.message); }
-});
-
-// ---------- Plan für schwere Momente
-const PLAN_FRAGEN = `Woran ich merke, dass es mir schlechter geht (Gedanken, Gefühle, Verhalten):
-
-Was ich selbst tun kann, um mich zu beruhigen oder abzulenken:
-
-Menschen und Orte, die mir guttun:
-
-Wen ich anrufen oder um Hilfe bitten kann (Name, Nummer):
-
-Fachpersonen, die ich erreichen kann (Hausarzt, Therapeutin …):
-
-Wie ich meine Umgebung sicherer mache:
-
-Wofür es sich für mich lohnt:
-`;
-let PLAN_DIRTY = false;
-function renderPlan() {
-  if (!PLAN_DIRTY) $("planText").value = PLAN?.text || "";
-  $("planState").textContent = PLAN_DIRTY ? "nicht gespeichert" : PLAN?.updated ? `gespeichert ${fmtWhen(PLAN.updated)}` : "";
-  $("planTpl").hidden = !!$("planText").value.trim();
-}
-$("planText").addEventListener("input", () => { PLAN_DIRTY = true; $("planState").textContent = "nicht gespeichert"; });
-$("planTpl").addEventListener("click", () => { const ta = $("planText"); ta.value = PLAN_FRAGEN; PLAN_DIRTY = true; $("planTpl").hidden = true; ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.indexOf("\n") + 1; });
-$("planSave").addEventListener("click", async () => {
-  const r = await saveAkte("begleiter/krisenplan.json", { v: 1, id: "krisenplan", krisenplan: true, text: $("planText").value.trim(), updated: new Date().toISOString() }, PLAN, $("planSave"));
-  if (r) { PLAN = r; PLAN_DIRTY = false; toast("Gespeichert ✓"); renderPlan(); }
-});
-
-// ---------- Gedächtnis anzeigen, Einträge ausschliessen
-let GED = null;
-const ausSet = () => new Set(AUS?.ids || []);
-function renderGed() {
-  const aus = ausSet();
-  $("gedState").textContent = GED ? `${Object.keys(GED.items || {}).length} Einträge erschlossen, ${(GED.sitzungen || []).length} Sitzungsabschlüsse${aus.size ? `, ${aus.size} ausgeschlossen` : ""}`
-    : GED_REF ? (aus.size ? `${aus.size} Einträge ausgeschlossen` : "") : "Noch leer. Füllt sich, sobald der Laptop läuft.";
-  $("gedShow").hidden = !GED_REF || !!GED;
-  if (!GED) { $("gedList").innerHTML = ""; return; }
-  const rows = Object.entries(GED.items || {}).map(([id, i]) => ({ id, d: i.d || "", kurz: i.kurz || "", extra: [...(i.themen || []), ...(i.gefuehle || [])].join(", ") }));
-  for (const id of aus) if (!GED.items?.[id]) { const e = ENTRIES.get(id); rows.push({ id, d: e?.d || "", kurz: (e?.text || "(gelöscht)").replace(/\s+/g, " ").slice(0, 120), extra: "" }); }
-  rows.sort((a, b) => b.d.localeCompare(a.d));
-  $("gedList").innerHTML = rows.map(r => `<div class="ged${aus.has(r.id) ? " aus" : ""}"><div><b>${esc(r.d ? parseD(r.d).toLocaleDateString("de-CH") : "")}</b><p>${esc(r.kurz)}</p>${r.extra ? `<small>${esc(r.extra)}</small>` : ""}</div><button class="link" type="button" data-ged="${esc(r.id)}">${aus.has(r.id) ? "wieder aufnehmen" : "ausschliessen"}</button></div>`).join("");
-}
-$("gedShow").addEventListener("click", async () => {
-  if (!GED_REF) return;
-  $("gedShow").disabled = true;
-  try { GED = await dec(await blob(GED_REF.sha)); renderGed(); }
-  catch (e) { toast(e instanceof TypeError ? "Dafür braucht es Internet." : e.message); }
-  finally { $("gedShow").disabled = false; }
-});
-$("gedList").addEventListener("click", async (ev) => {
-  const b = ev.target.closest("[data-ged]"); if (!b) return;
-  const aus = ausSet(), id = b.dataset.ged;
-  aus.has(id) ? aus.delete(id) : aus.add(id);
-  const r = await saveAkte("begleiter/ausschluss.json", { v: 1, id: "ausschluss", ausschluss: true, ids: [...aus], updated: new Date().toISOString() }, AUS, b);
-  if (r) { AUS = r; toast(aus.has(id) ? "Ausgeschlossen ✓ Er verwendet diesen Eintrag nicht mehr." : "Wieder aufgenommen ✓"); renderGed(); }
-});
-
-// ============================================================ Verlauf
+// ------------------------------------------------------------ Verlauf
 let tDays = 30;
-$("tRange").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; tDays = +b.dataset.d; for (const x of $("tRange").children) x.setAttribute("aria-pressed", x === b); renderTrend(); });
+$("tRange").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  tDays = +b.dataset.d;
+  for (const x of $("tRange").children) x.setAttribute("aria-pressed", String(x === b));
+  renderTrend();
+});
 const avg = (a) => { const v = a.filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
 const f1 = (n) => n == null ? "–" : n.toLocaleString("de-CH", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 function daily(list) {
@@ -917,61 +676,95 @@ function daily(list) {
   return [...m.entries()].sort().map(([d, es]) => ({ d, mood: avg(es.map(e => e.mood)), energy: avg(es.map(e => e.energy)), tension: avg(es.map(e => e.tension)), tags: new Set(es.flatMap(e => e.tags || [])) }));
 }
 function renderTrend() {
-  const from = tDays ? isoLocal(new Date(Date.now() - (tDays - 1) * 864e5)) : "0000";
+  const today = new Date(), from = isoLocal(new Date(today.getTime() - (tDays - 1) * 864e5));
   const days = daily([...ENTRIES.values()].filter(e => !e.reply_to && e.d >= from));
-  $("stats").innerHTML = [["Ø Stimmung", "mood"], ["Ø Energie", "energy"], ["Ø Anspannung", "tension"]]
-    .map(([l, k]) => `<div class="stat"><div class="l">${l}</div><div class="v">${f1(avg(days.map(x => x[k])))}</div></div>`).join("");
+  drawCal(days, from);
+  $("stats").innerHTML = [["Stimmung", "mood"], ["Energie", "energy"], ["Anspannung", "tension"]]
+    .map(([l, k]) => `<div><b>${f1(avg(days.map(x => x[k])))}</b><span>${l}</span></div>`).join("")
+    + `<div><b>${days.length}</b><span>Tage</span></div>`;
   drawChart(days);
-  // Stichworte
-  const all = avg(days.map(x => x.mood)), tm = new Map();
+  const tm = new Map();
   for (const x of days) for (const t of x.tags) { if (x.mood == null) continue; if (!tm.has(t)) tm.set(t, []); tm.get(t).push(x.mood); }
-  const rows = [...tm.entries()].filter(([, v]) => v.length >= 2).map(([t, v]) => [t, avg(v), v.length]).sort((a, b) => b[1] - a[1]);
-  $("tagStats").innerHTML = rows.length ? rows.slice(0, 12).map(([t, v, n]) => `<div class="tbar"><span>${esc(t)}</span><div class="b"><div style="width:${v / 5 * 100}%;background:var(${MCOL[Math.round(v) - 1]})"></div></div><span class="v">${f1(v)} · ${n}×</span></div>`).join("")
-    + (all != null ? `<div class="sub" style="margin-top:8px">Zum Vergleich: Ø an allen Tagen ${f1(all)}. Erscheint ab 2 Tagen pro Stichwort.</div>` : "")
-    : `<div class="empty">Sobald ein Stichwort an mindestens 2 Tagen vorkommt, erscheint es hier.</div>`;
-  // Wochentage
-  const wd = [1, 2, 3, 4, 5, 6, 0].map(w => [WD[w].slice(0, 2), avg(days.filter(x => parseD(x.d).getDay() === w).map(x => x.mood))]);
-  $("wdStats").innerHTML = wd.some(x => x[1] != null) ? wd.map(([n, v]) => `<div class="tbar"><span>${n}</span><div class="b"><div style="width:${(v || 0) / 5 * 100}%;background:var(--c-mood)"></div></div><span class="v">${f1(v)}</span></div>`).join("") : `<div class="empty">Noch zu wenig Einträge.</div>`;
+  const rows = [...tm.entries()].filter(([, v]) => v.length >= 2).map(([t, v]) => [t, avg(v), v.length]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  $("tagStats").innerHTML = rows.length
+    ? rows.map(([t, v, n]) => `<div class="tbar"><span>${esc(t)}</span><div class="b"><i style="width:${v / 5 * 100}%;background:var(--m${Math.round(v)})"></i></div><span class="v">${f1(v)} an ${n} Tagen</span></div>`).join("")
+    : `<p class="empty">Erscheint, sobald ein Stichwort an mindestens zwei Tagen mit Stimmung vorkommt.</p>`;
+}
+function drawCal(days, from) {
+  const box = $("cal"), byDay = new Map(days.map(x => [x.d, x])), todayIso = isoLocal(new Date());
+  const start = parseD(from), end = parseD(todayIso);
+  const gStart = new Date(start); gStart.setDate(gStart.getDate() - ((gStart.getDay() + 6) % 7));   // ab Montag
+  const cells = [];
+  for (let d = new Date(gStart); d <= end || cells.length % 7; d.setDate(d.getDate() + 1)) {
+    const iso = isoLocal(d), x = byDay.get(iso);
+    if (d < start || d > end) { cells.push(`<i class="x"></i>`); continue; }
+    const title = `${d.getDate()}. ${MONTHS[d.getMonth()]}`, t = iso === todayIso ? " t" : "";
+    if (x && x.mood != null) { const r = Math.round(x.mood); cells.push(`<i class="m${t}" style="--c:var(--m${r})" title="${title}: ${SCALES.mood[r - 1]}"></i>`); }
+    else if (x) cells.push(`<i class="n${t}" title="${title}: Eintrag ohne Stimmung"></i>`);
+    else cells.push(`<i class="${t.trim()}" title="${title}"></i>`);
+  }
+  const W = box.clientWidth || 340;
+  if (tDays <= 31) {            // Monatsblatt: Wochen als Zeilen, Mo bis So als Spalten
+    const gap = 6, cell = Math.min(48, Math.floor((W - gap * 6) / 7));
+    const head = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(n => `<span>${n}</span>`).join("");
+    box.innerHTML = `<div class="g month-g" style="--cell:${cell}px;--gap:${gap}px" role="img" aria-label="Stimmung pro Tag">${head}${cells.join("")}</div>`;
+  } else {                      // Wochen als Spalten
+    const cols = Math.ceil(cells.length / 7), gap = cols > 30 ? 2 : 4;
+    const cell = Math.max(6, Math.min(30, Math.floor((W - gap * (cols - 1)) / cols)));
+    box.innerHTML = `<div class="g" style="--cell:${cell}px;--gap:${gap}px" role="img" aria-label="Stimmung pro Tag, Wochen als Spalten">${cells.join("")}</div>`;
+  }
+}
+function weekly(days) {             // Wochenmittel, damit lange Zeiträume lesbar bleiben
+  const m = new Map();
+  for (const x of days) { const d = parseD(x.d); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const k = isoLocal(d); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
+  return [...m.entries()].sort().map(([d, xs]) => ({ d, mood: avg(xs.map(x => x.mood)), energy: avg(xs.map(x => x.energy)), tension: avg(xs.map(x => x.tension)) }));
 }
 function drawChart(days) {
   const box = $("chart");
-  if (days.length < 2) { box.innerHTML = `<div class="empty">Ab zwei Tagen mit Einträgen erscheint hier dein Verlauf.</div>`; return; }
-  const W = box.clientWidth || 320, H = box.clientHeight || 200, L = 22, R = 6, T = 8, B = 20;
-  const t0 = parseD(days[0].d).getTime(), t1 = parseD(days[days.length - 1].d).getTime();
-  const x = (d) => L + (W - L - R) * ((parseD(d).getTime() - t0) / ((t1 - t0) || 1));
+  let pts = days.filter(x => x.mood != null || x.energy != null || x.tension != null);
+  if (pts.length < 2) { box.innerHTML = `<p class="empty">Ab zwei Tagen mit Check-in erscheint hier die Kurve.</p>`; return; }
+  const wk = tDays > 45;
+  if (wk) pts = weekly(pts);
+  const W = box.clientWidth || 320, H = box.clientHeight || 200, L = 18, R = 6, T = 8, B = 22;
+  const t0 = parseD(isoLocal(new Date(Date.now() - (tDays - 1) * 864e5))).getTime(), t1 = parseD(isoLocal(new Date())).getTime();
+  const x = (d) => L + (W - L - R) * Math.max(0, (parseD(d).getTime() - t0) / ((t1 - t0) || 1));
   const y = (v) => T + (H - T - B) * (1 - (v - 1) / 4);
-  let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  for (let v = 1; v <= 5; v++) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="tick">${v}</text>`;
-  const fmtD = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`;
-  s += `<text x="${L}" y="${H - 4}" class="tick">${fmtD(days[0].d)}</text><text x="${W - R}" y="${H - 4}" text-anchor="end" class="tick">${fmtD(days[days.length - 1].d)}</text>`;
-  for (const [k, c] of [["tension", "--c-tension"], ["energy", "--c-energy"], ["mood", "--c-mood"]]) {
-    const pts = days.filter(p => p[k] != null);
-    if (!pts.length) continue;
-    s += `<path d="${pts.map((p, i) => `${i ? "L" : "M"}${x(p.d)},${y(p[k])}`).join("")}" fill="none" stroke="var(${c})" stroke-width="${k === "mood" ? 2.6 : 1.6}" stroke-linejoin="round" stroke-linecap="round" opacity="${k === "mood" ? 1 : .8}"/>`;
-    if (pts.length <= 60) s += pts.map(p => `<circle cx="${x(p.d)}" cy="${y(p[k])}" r="${k === "mood" ? 3.2 : 2.2}" fill="var(${c})"/>`).join("");
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf von Stimmung, Energie und Anspannung${wk ? ", Wochenmittel" : ""}">`;
+  for (const v of [1, 3, 5]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="tick">${v}</text>`;
+  const fmtT = (t) => { const d = new Date(t); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+  s += `<text x="${L}" y="${H - 4}" class="tick">${fmtT(t0)}</text><text x="${W - R}" y="${H - 4}" text-anchor="end" class="tick">${wk ? "Wochenmittel, " : ""}${fmtT(t1)}</text>`;
+  for (const [k, c, w] of [["tension", "var(--c-tension)", 1.6], ["energy", "var(--c-energy)", 1.6], ["mood", "var(--ink)", 2.4]]) {
+    const ps = pts.filter(p => p[k] != null);
+    if (!ps.length) continue;
+    s += `<path d="${ps.map((p, i) => `${i ? "L" : "M"}${x(p.d).toFixed(1)},${y(p[k]).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${k === "mood" ? 1 : .85}"/>`;
+    if (k === "mood" && ps.length <= 45) s += ps.map(p => `<circle cx="${x(p.d).toFixed(1)}" cy="${y(p[k]).toFixed(1)}" r="3.4" fill="var(--m${Math.round(p[k])})" stroke="var(--bg)" stroke-width="1.5"/>`).join("");
   }
   box.innerHTML = s + "</svg>";
 }
 
-// ============================================================ Navigation
-const TITLES = { write: "Schreiben", list: "Einträge", trend: "Verlauf", info: "Info" };
-let TAB = "write";
+// ------------------------------------------------------------ Navigation, Menü, Meldungen
 function go(t) {
-  TAB = t;
-  for (const s of document.querySelectorAll("section")) s.hidden = s.dataset.tab !== t;
+  TAB = t; document.body.dataset.tab = t;
+  for (const s of document.querySelectorAll("main section")) s.hidden = s.dataset.tab !== t;
   for (const b of $("nav").children) b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
-  $("title").textContent = TITLES[t];
   renderAll(); scrollTo(0, 0);
 }
 $("nav").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) go(b.dataset.tab); });
-function renderAll() { if (TAB === "list") renderList(); if (TAB === "trend") renderTrend(); if (TAB === "write") drawTags(); if (TAB === "info") renderInfo(); }
+function renderAll() { if (TAB === "list") renderList(); if (TAB === "trend") renderTrend(); if (TAB === "write") { drawTags(); growText(); } }
+$("menuBtn").addEventListener("click", () => { const m = $("menu"); if (m.showModal) m.showModal(); else m.setAttribute("open", ""); });
+$("menuClose").addEventListener("click", () => $("menu").close());
+$("menu").addEventListener("click", (ev) => { if (ev.target === $("menu")) $("menu").close(); });
+$("lockBtn").addEventListener("click", () => { ls.del(K_KEY); ls.del(K_DRAFT); location.reload(); });
 let toastT;
 function toast(msg) {
-  let t = document.querySelector(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
-  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600);
+  let t = document.querySelector(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
 }
-addEventListener("resize", () => TAB === "trend" && renderTrend());
+let rz;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (TAB === "trend") renderTrend(); growText(); }, 120); });
 autoUnlock();
+}
 </script>
 </body>
 </html>
