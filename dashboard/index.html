@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meine Daten">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1220" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../app.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <title>Meine Daten</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src data:; worker-src 'self'; manifest-src 'self'">
 <style>
 /* Meine Daten
    STIMME   ruhig und knapp, sagt in einem Satz, was auffällt
@@ -214,7 +220,10 @@ dl.facts dd .warn { color: var(--warn); } dl.facts dd .bad { color: var(--bad); 
 #nav button { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; border-radius: 17px; color: var(--mute); font-size: 15px; font-weight: 600; white-space: nowrap; }
 #nav button svg { width: 21px; height: 21px; flex: none; }
 #nav button[aria-current="page"] { background: var(--ink); color: var(--bg); }
-@media (max-width: 560px) { #nav button { padding: 0 13px; } #nav button:not([aria-current="page"]) span { display: none; } }
+#nav .x { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 17px; color: var(--mute); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; margin-left: 4px; position: relative; }
+#nav .x::before { content: ""; position: absolute; left: -3px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
+#nav .x svg { width: 21px; height: 21px; flex: none; }
+@media (max-width: 560px) { #nav button, #nav .x { padding: 0 12px; } #nav button:not([aria-current="page"]) span, #nav .x span { display: none; } }
 
 /* Menü */
 dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: 100vw; }
@@ -258,6 +267,7 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
     <button data-tab="kraft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Training</span></button>
     <button data-tab="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Gesundheit</span></button>
     <button data-tab="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Arbeit</span></button>
+    <a class="x" href="../tagebuch/" id="navTb" aria-label="Zum Tagebuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg><span>Tagebuch</span></a>
   </nav>
 
   <dialog id="menu" aria-label="Menü">
@@ -759,7 +769,7 @@ function splitTraining() {
 function show() {
   splitTraining();
   $("lock").hidden = true; $("app").hidden = false;
-  $("tbRow").hidden = !(DATA.tagebuch || (DATA.mood || []).length);
+  $("tbRow").hidden = $("navTb").hidden = !(DATA.tagebuch || (DATA.mood || []).length);
   go(TAB, true);
 }
 function go(t, keepScroll) {
@@ -1137,6 +1147,8 @@ let resizeT, lastW = innerWidth;
 addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(resizeT); resizeT = setTimeout(() => { if (DATA && TAB !== "help") render(); }, 150); });
 
 unlockWithStoredKey();
+// Als App installierbar: Offline-Speicher anmelden (liegt eine Ebene höher, gilt für Dashboard und Tagebuch)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});
 </script>
 </body>
 </html>
