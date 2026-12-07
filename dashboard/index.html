@@ -27,9 +27,9 @@
   color-scheme: light;
   --bg: #ffffff; --ink: #1a2238; --ink-2: #545c72; --mute: #8a91a3; --line: #e7e9ef; --field: #f3f4f8; --veil: rgba(255,255,255,.82);
   --m1: #39456b; --m2: #7c6fa8; --m3: #a2abbd; --m4: #f0c564; --m5: #f39c33;
-  --good: #2f8a5b; --warn: #d1890f; --info: #39456b; --bad: #c2413b;
+  --good: #2f8a5b; --warn: #d1890f; --info: #39456b; --bad: #c2413b; --norm: #4d6bd1; --seg: #dfe2e9;
   --c-sleep: #7c6fa8; --c-move: #f39c33; --c-train: #39456b; --c-heart: #39456b; --c-energy: #e4a43c; --c-work: #8d97ad;
-  --c-weight: #39456b; --c-musc: #7c6fa8; --c-fat: #e4a43c;
+  --c-weight: #39456b; --c-musc: #2f9e94; --c-fat: #8a76c4;
   --h1: #f8e3b8; --h2: #f5c26a; --h3: #f39c33; --h4: #cf6516; --idle: #dde1ea;
   --shadow: 0 1px 2px rgba(26,34,56,.06), 0 10px 30px rgba(26,34,56,.10);
   --num: "Kalender", system-ui, sans-serif;
@@ -40,9 +40,9 @@
     color-scheme: dark;
     --bg: #0e1220; --ink: #e9ecf4; --ink-2: #b3b9c9; --mute: #7d8599; --line: #222839; --field: #171c2c; --veil: rgba(14,18,32,.8);
     --m1: #56658f; --m2: #9688cc; --m3: #8e98ad; --m4: #f0c564; --m5: #f6a645;
-    --good: #5cc08a; --warn: #f0b14d; --info: #8d9bc4; --bad: #f07a72;
+    --good: #5cc08a; --warn: #f0b14d; --info: #8d9bc4; --bad: #f07a72; --norm: #8aa0f0; --seg: #2a3146;
     --c-sleep: #9688cc; --c-move: #f6a645; --c-train: #8d9bc4; --c-heart: #8d9bc4; --c-energy: #f0b14d; --c-work: #7d879e;
-    --c-weight: #8d9bc4; --c-musc: #9688cc; --c-fat: #f0b14d;
+    --c-weight: #8d9bc4; --c-musc: #4cc2b6; --c-fat: #a593e0;
     --h1: #5a4526; --h2: #9a6a26; --h3: #e08a2a; --h4: #f6a645; --idle: #2e364c;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
   }
@@ -109,18 +109,41 @@ h2.sec { font-size: 18px; margin: 40px 0 14px; }
 
 /* Kassenbuch (Übersicht) */
 .ledger { margin-top: 10px; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(96px, auto); align-items: center; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .row:last-child { border-bottom: 0; }
-.row .l b { display: block; font-weight: 650; font-size: 16.5px; line-height: 1.3; }
-.row .l span { display: block; font-size: 13.5px; color: var(--mute); line-height: 1.4; margin-top: 2px; }
-.row .v { font: 400 30px/1 var(--num); letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .lab { display: block; font-size: 15px; color: var(--ink-2); line-height: 1.3; }
+.row .sub { display: block; margin-top: 3px; line-height: 1.3; }
+.row .vd { font-weight: 700; font-size: 17.5px; }
+.row .dl { font-size: 13.5px; color: var(--mute); margin-left: 8px; white-space: nowrap; }
+.row .sub .dl:first-child { margin-left: 0; white-space: normal; }
+.row .r { display: grid; justify-items: end; }
+.row .v { font: 400 28px/1 var(--num); letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .row .v small { font: 600 14px/1 var(--ui); letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
-@media (hover: hover) { .row:hover .l b { text-decoration: underline; text-underline-offset: 3px; } }
-.spark { width: 72px; height: 28px; overflow: visible; display: block; }
-.spark polyline { fill: none; stroke: var(--mute); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.spark rect { fill: var(--line); }
-.spark rect.last, .spark circle { fill: var(--ink); }
-@media (prefers-color-scheme: dark) { .spark rect { fill: #2c3449; } }
+.row.sm .v { font-size: 22px; }
+@media (hover: hover) { a.row:hover .lab { text-decoration: underline; text-underline-offset: 3px; } }
+/* Bewertungsbalken wie bei Withings: gleich breite Segmente, das zutreffende farbig, Dreieck an der Stelle des Werts */
+.rbar { position: relative; display: flex; gap: 4px; width: 112px; height: 7px; margin-top: 12px; }
+.rbar i { flex: 1; border-radius: 99px; background: var(--seg); }
+.rbar b { position: absolute; top: -8px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--ink); transform: translateX(-50%); }
+.lnote { font-size: 13.5px; color: var(--mute); margin: 12px 0 0; }
+/* Körper: zwei Karten wie bei Withings (Veränderung mit Pfeil, Wert, Bewertung, Verlauf) */
+.bcards { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0 6px; }
+.bcard { padding: 4px 16px 4px 0; }
+.bcard + .bcard { padding: 4px 0 4px 16px; border-left: 1px solid var(--line); }
+.bh { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 15.5px; }
+.bh i { width: 12px; height: 12px; border-radius: 3px; background: var(--mc); }
+.bd { display: flex; align-items: center; gap: 9px; margin-top: 14px; }
+.bd b { font: 400 26px/1 var(--num); letter-spacing: -.02em; white-space: nowrap; }
+.bd b small { font: 600 13px/1 var(--ui); color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
+.badge { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--tc); color: #fff; }
+.badge svg { width: 15px; height: 15px; }
+.bv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13.5px; font-weight: 650; color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 15%, transparent); }
+.hbars { display: flex; align-items: flex-end; gap: 3px; height: 46px; margin-top: 14px; }
+.hbars i { flex: 1; border-radius: 99px; background: var(--mc); opacity: .28; min-height: 4px; }
+.hbars i.now { opacity: 1; }
+.bcap { display: block; font-size: 12.5px; color: var(--mute); margin-top: 6px; }
 
 /* Kennzahlen */
 .avgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 8px; }
@@ -232,7 +255,7 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
 .sheet .mrow { display: flex; align-items: center; width: 100%; min-height: 54px; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); text-align: left; }
 .sheet .fine { margin-top: 14px; }
 .sheet .txtbtn { margin-top: 6px; }
-@media (max-width: 400px) { h1 { padding-right: 130px; font-size: 28px; } .row { grid-template-columns: minmax(0, 1fr) 60px minmax(88px, auto); gap: 12px; } .spark { width: 60px; } .row .v { font-size: 27px; } .avgs b { font-size: 24px; } }
+@media (max-width: 400px) { h1 { padding-right: 130px; font-size: 28px; } .row { gap: 12px; } .row .v { font-size: 26px; } .rbar { width: 100px; } .bd b { font-size: 23px; } .avgs b { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -452,19 +475,46 @@ function chart(id, spec) {
   // Maus: Wert verschwindet beim Verlassen. Finger: Wert bleibt stehen, bis man woanders tippt.
   svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType && ev.pointerType !== "mouse") return; hair.setAttribute("visibility", "hidden"); rd.textContent = spec.def || ""; });
 }
-// Kleine Verlaufslinie für die Übersicht
-function spark(v, type = "line", lo = null, hi = null) {
-  const w = 72, h = 28, n = v.length, ok = v.filter(x => x != null);
-  if (!ok.length) return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"></svg>`;
-  if (type === "bar") {
-    const mx = Math.max(...ok, 0) || 1, bw = Math.max(1.5, w / n * .64); let lastI = -1; v.forEach((x, i) => { if (x) lastI = i; });
-    return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${v.map((x, i) => x ? `<rect${i === lastI ? ' class="last"' : ""} x="${(i * w / n + (w / n - bw) / 2).toFixed(1)}" y="${(h - Math.max(2, x / mx * h)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, x / mx * h).toFixed(1)}" rx="1.5"/>` : "").join("")}</svg>`;
-  }
-  const mn = lo ?? Math.min(...ok), mx = hi ?? Math.max(...ok), rg = (mx - mn) || 1;
-  const pts = v.map((x, i) => x == null ? null : [n <= 1 ? w / 2 : i * w / (n - 1), h - 3 - (x - mn) / rg * (h - 6)]).filter(Boolean);
-  const last = pts[pts.length - 1];
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6"/></svg>`;
+
+// ================================================================ Bewertungen (Withings-Art)
+// segs: [Obergrenze, Ton, Wort], aufsteigend, die letzte Obergrenze ist Infinity; min/max: was der Balken zeigt.
+// „+ .05“ bzw. „.05“: veröffentlichte Bereiche schliessen die Obergrenze ein (Fett 8 bis 20 %: 20,0 ist normal).
+// Quellen stehen in der Übersicht unter „Woher die Bewertungen kommen“.
+const AGE = 34 + (new Date().getFullYear() - 2026);           // Alter laut Profil (Oktober 2026: 34), für die Altersgruppen von Withings
+const ageG = (a, b, c) => AGE < 40 ? a : AGE < 60 ? b : c;
+const RW = {
+  sleep: { min: 4, max: 11, segs: [[6, "--bad", "Zu wenig"], [7, "--warn", "Knapp"], [9.05, "--good", "Gut"], [Infinity, "--norm", "Viel"]] },
+  steps: { min: 2000, max: 14000, segs: [[5000, "--warn", "Wenig"], [7500, "--norm", "Mässig"], [10000, "--good", "Gut"], [Infinity, "--good", "Sehr gut"]] },
+  kraft: { min: 0, max: 5, segs: [[1, "--warn", "Wenig"], [2, "--norm", "Knapp"], [Infinity, "--good", "Gut"]] },                       // pro Woche
+  intens: { min: 0, max: 450, segs: [[75, "--warn", "Wenig"], [150, "--norm", "Knapp"], [300, "--good", "Gut"], [Infinity, "--good", "Sehr gut"]] }, // Minuten pro Woche
+  work: { min: 20, max: 55, segs: [[42.05, "--norm", "Normal"], [45.05, "--warn", "Voll"], [Infinity, "--bad", "Viel"]] },                      // Stunden pro Woche
+  mood: { min: 1, max: 5, segs: [[2.5, "--warn", ""], [3.5, "--norm", ""], [Infinity, "--good", ""]] },
+  bmi: { min: 15, max: 35, segs: [[18.5, "--warn", "Untergewicht"], [25, "--good", "Normal"], [30, "--warn", "Übergewicht"], [Infinity, "--bad", "Adipositas"]] },
+  fat: { min: ageG(3, 6, 8), max: ageG(28, 30, 33), segs: [[ageG(8, 11, 13), "--norm", "Niedrig"], [ageG(20, 22, 25) + .05, "--good", "Normal"], [Infinity, "--warn", "Hoch"]] },
+  musc: { min: ageG(68, 66, 63), max: ageG(95, 92, 90), segs: [[ageG(75, 73, 70), "--warn", "Niedrig"], [ageG(89, 86, 84) + .05, "--good", "Normal"], [Infinity, "--norm", "Hoch"]] },
+  water: { min: 42, max: 72, segs: [[50, "--warn", "Niedrig"], [65.05, "--good", "Normal"], [Infinity, "--norm", "Hoch"]] },
+  bone: { min: 2, max: 6, segs: [[3, "--warn", "Niedrig"], [5.05, "--good", "Normal"], [Infinity, "--norm", "Hoch"]] },
+  visc: { min: 0, max: 20, segs: [[5.05, "--good", "Normal"], [Infinity, "--warn", "Hoch"]] },
+};
+function rate(v, sc) { if (v == null || isNaN(v)) return null; const k = sc.segs.findIndex(s => v < s[0]); return { i: k < 0 ? sc.segs.length - 1 : k, seg: sc.segs[k < 0 ? sc.segs.length - 1 : k] }; }
+function rangeBar(v, sc) {
+  const r = rate(v, sc); if (!r) return "";
+  const n = sc.segs.length, lo = r.i === 0 ? sc.min : sc.segs[r.i - 1][0], hi = isFinite(r.seg[0]) ? r.seg[0] : sc.max;
+  const pos = (r.i + Math.max(.04, Math.min(.96, (v - lo) / ((hi - lo) || 1)))) / n * 100;
+  return `<div class="rbar" aria-hidden="true">${sc.segs.map((s, k) => `<i${k === r.i ? ` style="background:var(${s[1]})"` : ""}></i>`).join("")}<b style="left:${pos.toFixed(1)}%"></b></div>`;
 }
+const ARROW = { up: '<path d="M7 17L17 7M9 7h8v8"/>', flat: '<path d="M5 12h14M13 6l6 6-6 6"/>', down: '<path d="M7 7l10 10M17 9v8H9"/>' };
+// Pfeil im Kreis wie bei Withings: grün = gute Richtung, blau = gleich oder ohne Wertung, orange = ungünstige Richtung
+function badge(d, eps, goodDir) {
+  const r = d == null ? null : Math.round(d * 10) / 10;                 // so wie angezeigt (eine Nachkommastelle)
+  const dir = r == null || Math.abs(r) < eps ? "flat" : r > 0 ? "up" : "down";
+  const tone = dir === "flat" || !goodDir ? "--norm" : (dir === "up") === (goodDir > 0) ? "--good" : "--warn";
+  return `<span class="badge" style="--tc:var(${tone})" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ARROW[dir]}</svg></span>`;
+}
+const signed = (d, f, eps = 0) => d == null || isNaN(d) ? "" : Math.abs(d) <= eps ? "wie davor" : `${d > 0 ? "+" : "−"}${f(Math.abs(d))}`;
+const cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
+const MOOD_WORDS = ["sehr schlecht", "eher schlecht", "okay", "gut", "sehr gut"];   // wie im Tagebuch
+const heightM = () => { const b = (DATA.body || []).filter(x => x.h); return b.length ? b[b.length - 1].h : null; };
 
 // ================================================================ Muskelkarte
 const MUSCLES = {
@@ -810,48 +860,61 @@ const ACT = { running: "Laufen", trail_running: "Trailrun", treadmill_running: "
   strength_training: "Kraft", indoor_rowing: "Rudern", rowing: "Rudern", indoor_skiing: "Skistock", cardio_training: "Cardio", cardio: "Cardio", elliptical: "Crosstrainer",
   stair_climbing: "Treppen", yoga: "Yoga", pilates: "Pilates", flexibility_training: "Mobilität" };
 const cardioActs = () => (DATA.activities || []).filter(a => CARDIO.has(a.type));
-function row(goto, label, val, unit, sub, sp, href) {
-  const h = href ? `href="${href}"` : `href="#${goto}" data-goto="${goto}"`;
-  return `<a class="row" ${h}><div class="l"><b>${esc(label)}</b><span>${sub}</span></div>${sp}<div class="v">${val}${unit ? `<small>${unit}</small>` : ""}</div></a>`;
+// Eine Zeile: links Name und Bewertung (fett) mit Veränderung, rechts der Wert und darunter der Balken
+function mrow(o) {
+  const r = o.scale && o.v != null ? rate(o.v, o.scale) : null, word = o.word ?? (r ? r.seg[2] : "");
+  const tag = o.href || o.goto ? "a" : "div", h = o.href ? ` href="${o.href}"` : o.goto ? ` href="#${o.goto}" data-goto="${o.goto}"` : "";
+  const sub = word ? `<b class="vd">${esc(word)}</b>${o.delta ? `<span class="dl">${esc(o.delta)}</span>` : ""}` : `<span class="dl">${esc(o.sub || "keine Daten")}</span>`;
+  return `<${tag} class="row${o.sm ? " sm" : ""}"${h}><div class="l"><span class="lab">${esc(o.label)}</span><span class="sub">${sub}</span></div>
+    <div class="r"><div class="v">${o.val}${o.unit && o.val !== "–" ? `<small>${o.unit}</small>` : ""}</div>${r ? rangeBar(o.v, o.scale) : ""}</div></${tag}>`;
 }
 function renderOverview() {
-  const D = DATA, w = win(), S = sec("ov"), rows = [];
-  const per = (arr, f) => buckets(arr, w).map(b => b.rows.length ? f(b.rows) : null);
-  const was = (txt) => txt ? `, davor ${txt}` : "";
+  const D = DATA, w = win(), S = sec("ov"), rows = [], weeks = w.n / 7;
   if ((D.health || []).length) {
     const hW = inW(D.health, w), hP = inP(D.health, w);
     const s = avg(hW.map(x => x.sleepH)), sp = avg(hP.map(x => x.sleepH));
-    rows.push(row("health", "Schlaf", s != null ? hmTxt(s * 60) : "–", s != null ? "h" : "", `Ø pro Nacht${was(sp != null ? hmTxt(sp * 60) + " h" : "")}`, spark(per(D.health, r => avg(r.map(x => x.sleepH))))));
+    rows.push(mrow({ goto: "health", label: "Schlaf pro Nacht", val: s != null ? hmTxt(s * 60) : "–", unit: "h", v: s, scale: RW.sleep,
+      delta: s != null && sp != null ? signed((s - sp) * 60, m => `${Math.round(m)} Min.`, 2.5) : "" }));
     const st = avg(hW.map(x => x.steps)), stp = avg(hP.map(x => x.steps));
-    rows.push(row("health", "Schritte", fmt(st), "", `Ø pro Tag${was(stp != null ? fmt(stp) : "")}`, spark(per(D.health, r => avg(r.map(x => x.steps))), "bar")));
+    rows.push(mrow({ goto: "health", label: "Schritte pro Tag", val: fmt(st), v: st, scale: RW.steps, delta: st != null && stp != null ? signed(st - stp, v => fmt(v), 50) : "" }));
+    const iw = (a) => a.length ? sum(a.map(x => (x.imM || 0) + 2 * (x.imV || 0))) / a.length * 7 : null, im = iw(hW), imp = iw(hP);
+    rows.push(mrow({ goto: "health", label: "Intensitätsminuten", val: fmt(im), unit: "pro Woche", v: im, scale: RW.intens, delta: im != null && imp != null ? signed(im - imp, v => fmt(v), 5) : "" }));
   }
   if ((D.training || []).length) {
-    const kW = inW(D.training, w), kP = inP(D.training, w), vol = sum(kW.map(x => x.vol));
-    rows.push(row("kraft", "Krafttraining", fmt(kW.length), "", `${kW.length ? `${fmt1(vol / 1000)} t bewegt` : "kein Training"}${was(String(kP.length))}`, spark(per(D.training, r => sum(r.map(x => x.vol))), "bar")));
-  }
-  const ca = cardioActs();
-  if (ca.length) {
-    const cW = inW(ca, w), cP = inP(ca, w), m = sum(cW.map(a => a.min)), mp = sum(cP.map(a => a.min));
-    rows.push(row("kraft", "Ausdauer", fmt(m), "Min.", `${cW.length ? `${cW.length} Einheit${cW.length > 1 ? "en" : ""}` : "keine Einheit"}${was(fmt(mp) + " Min.")}`, spark(per(ca, r => sum(r.map(a => a.min))), "bar")));
+    const kW = inW(D.training, w), kP = inP(D.training, w);
+    rows.push(mrow({ goto: "kraft", label: "Krafttraining", val: fmt(kW.length), unit: kW.length === 1 ? "Mal" : "Mal", v: kW.length / weeks, scale: RW.kraft,
+      delta: signed(kW.length - kP.length, v => String(v)) }));
   }
   if ((D.body || []).length) {
-    const B = D.body.filter(x => x.d <= w.to), last = B[B.length - 1];
+    const B = D.body.filter(x => x.d <= w.to), last = B[B.length - 1], hm = heightM();
     if (last) {
-      const ref = [...B].reverse().find(x => x.d < w.from && x !== last);
-      const BW = inW(D.body, w).length >= 2 ? inW(D.body, w) : B.filter(x => x.d >= addDays(last.d, -90));
-      rows.push(row("health", "Gewicht", fmt(last.w, 1), "kg", `Messung ${ddShort(last.d)}${ref ? was(fmt(ref.w, 1)) : ""}`, spark(BW.map(x => x.w))));
+      const bmi = hm ? last.w / (hm * hm) : null;
+      rows.push(mrow({ goto: "health", label: "Gewicht", val: fmt(last.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null,
+        delta: bmi ? `BMI ${fmt(bmi, 1)}` : "", sub: `Messung ${ddShort(last.d)}` }));
     }
   }
   if ((D.work || []).length) {
     const h = sum(inW(D.work, w).map(x => x.h)), hp = sum(inP(D.work, w).map(x => x.h));
-    rows.push(row("work", "Arbeit", fmt1(h), "h", `im Zeitraum${was(fmt1(hp) + " h")}`, spark(per(D.work, r => sum(r.map(x => x.h))), "bar")));
+    rows.push(mrow({ goto: "work", label: "Arbeit", val: fmt1(h), unit: "h", v: h / weeks, scale: RW.work, delta: signed(h - hp, v => `${fmt1(v)} h`, 0.25) }));
   }
   if (D.tagebuch || (D.mood || []).length) {
-    const mW = inW(D.mood, w), mv = avg(mW.map(x => x.m)), mp = avg(inP(D.mood, w).map(x => x.m));
-    rows.push(row("", "Stimmung", mv != null ? fmt(mv, 1) : "–", mv != null ? "von 5" : "", `${mW.length ? "aus dem Tagebuch" : "keine Einträge"}${was(mp != null ? fmt(mp, 1) : "")}`, spark(per(D.mood, r => avg(r.map(x => x.m))), "line", 1, 5), "../tagebuch/#verlauf"));
+    const mv = avg(inW(D.mood, w).map(x => x.m)), mp = avg(inP(D.mood, w).map(x => x.m));
+    rows.push(mrow({ href: "../tagebuch/#verlauf", label: "Stimmung", val: mv != null ? fmt(mv, 1) : "–", unit: "von 5", v: mv, scale: RW.mood,
+      word: mv != null ? cap(MOOD_WORDS[Math.min(4, Math.max(0, Math.round(mv) - 1))]) : undefined, sub: "keine Einträge",
+      delta: mv != null && mp != null ? signed(mv - mp, v => fmt(v, 1), 0.05) : "" }));
   }
   S.innerHTML = `<h1>Übersicht</h1>${tipsBlock(null, 3)}${rangeHtml()}
-    <div class="ledger">${rows.join("") || '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>'}</div>`;
+    <div class="ledger">${rows.join("") || '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>'}</div>
+    ${rows.length ? `<p class="lnote">Plus und Minus: verglichen mit dem Zeitraum davor.</p>
+    <details class="more"><summary>Woher die Bewertungen kommen</summary><div class="md">
+      <p><b>Schlaf:</b> National Sleep Foundation (2015), für Erwachsene 7 bis 9 Stunden; unter 6 Stunden nicht empfohlen.</p>
+      <p><b>Schritte:</b> Tudor-Locke und Bassett (2004): unter 5000 bewegungsarm, bis 7499 wenig aktiv, bis 9999 etwas aktiv, ab 10 000 aktiv.</p>
+      <p><b>Intensitätsminuten und Krafttraining:</b> Empfehlung der WHO (2020): 150 bis 300 Minuten mässige Bewegung pro Woche (intensive zählen doppelt, so rechnet auch Garmin) und Krafttraining an mindestens 2 Tagen pro Woche.</p>
+      <p><b>Gewicht:</b> BMI nach WHO, 18,5 bis 24,9 normal. Die Grösse kommt von der Withings-Waage.</p>
+      <p><b>Arbeit:</b> deine Grenzen aus den Hinweisen, pro Woche gerechnet: über 42 Stunden voll, über 45 viel.</p>
+      <p><b>Stimmung:</b> die Wörter deiner Skala im Tagebuch.</p>
+      <p><b>Körper (Gesundheit):</b> Normalbereiche von Withings für Männer ${AGE < 40 ? "von 20 bis 39" : AGE < 60 ? "von 40 bis 59" : "ab 60"}: Fett ${ageG("8 bis 20", "11 bis 22", "13 bis 25")} %, Muskeln ${ageG("75 bis 89", "73 bis 86", "70 bis 84")} %, Wasser 50 bis 65 %, Knochen 3 bis 5 % des Gewichts, Viszeralfett-Index 0 bis 5.</p>
+      <p>Bei 7 Tagen zählt die Woche, bei 30 Tagen und beim Jahr der Durchschnitt pro Woche.</p></div></details>` : ""}`;
 }
 
 // ---------------------------------------------------------------- Training
@@ -910,7 +973,6 @@ function renderKraft() {
 }
 
 // ---------------------------------------------------------------- Gesundheit
-let bodyMetric = "w";
 function renderHealth() {
   const D = DATA, w = win(), S = sec("health"), h = inW(D.health, w), B = buckets(D.health, w);
   const a = (k) => B.map(b => b.rows.length ? avg(b.rows.map(x => x[k])) : null);
@@ -951,37 +1013,48 @@ function renderHealth() {
     chart("hBb", { type: "range", labels: L, tips: TT, series: [{ v: B.map(b => { const lo = avg(b.rows.map(x => x.bbLo)), hi = avg(b.rows.map(x => x.bbHi)); return lo == null || hi == null ? null : [lo, hi]; }), color: "var(--c-energy)" }],
       yMax: 100, rd: "rdBb", def: "tiefster bis höchster Wert", aria: "Body Battery" });
   }
-  if ((D.body || []).length) bodyChart(w);
 }
-const BM = { w: ["Gewicht", "kg", "var(--c-weight)"], mm: ["Muskeln", "kg", "var(--c-musc)"], fm: ["Fettmasse", "kg", "var(--c-fat)"] };
 function bodyHtml(w) {
   const all = DATA.body, B = all.filter(x => x.d <= w.to), cur = B[B.length - 1] || all[all.length - 1];
-  const ref = [...B].reverse().find(x => x.d < w.from && x !== cur);
-  const dl = (k, dec = 1) => ref && ref[k] != null && cur[k] != null ? `${cur[k] - ref[k] > 0 ? "+" : cur[k] - ref[k] < 0 ? "−" : "±"}${fmt(Math.abs(cur[k] - ref[k]), dec)} seit ${ddShort(ref.d)}` : "";
+  // Vergleich: letzte Messung vor dem Zeitraum, sonst die erste im Zeitraum, sonst die vorletzte überhaupt
+  const ref = [...B].reverse().find(x => x.d < w.from && x !== cur) || B.find(x => x.d >= w.from && x !== cur) || (B.length >= 2 ? B[B.length - 2] : null);
+  const hist = (k) => (RK === "y" ? monthly(B, k) : B.slice(-12).map(x => x[k])).filter(v => v != null);
+  const card = (k, name, color, unit, sc, scV, eps, goodDir) => {
+    const d = ref && ref[k] != null && cur[k] != null ? cur[k] - ref[k] : null, r = rate(scV, sc), hv = hist(k);
+    const mn = Math.min(...hv), mx = Math.max(...hv), base = mn - (mx - mn || 1) * .8;
+    return `<div class="bcard" style="--mc:${color}"><div class="bh"><i></i>${name}</div>
+      <div class="bd">${d == null ? `<b>${fmt(cur[k], 1)}<small>${unit}</small></b>` : `${badge(d, eps, goodDir)}<b>${d > 0 ? "+" : d < 0 ? "−" : "±"}${fmt(Math.abs(d), 1)}<small>${unit}</small></b>`}</div>
+      <div class="bv">${d == null ? "" : `<span>${fmt(cur[k], 1)} ${unit}, seit ${ddShort(ref.d)}</span>`}${r ? `<span class="pill" style="--tc:var(${r.seg[1]})">${r.seg[2]}</span>` : ""}</div>
+      ${hv.length >= 2 ? `<div class="hbars" aria-hidden="true">${hv.map((v, i) => `<i${i === hv.length - 1 ? ' class="now"' : ""} style="height:${(12 + 88 * (v - base) / ((mx - base) || 1)).toFixed(0)}%"></i>`).join("")}</div>
+      <span class="bcap">${RK === "y" ? "Monate" : `letzte ${hv.length} Messungen`}</span>` : ""}</div>`;
+  };
+  const pct = (k) => cur[k] != null && cur.w ? 100 * cur[k] / cur.w : null, hm = heightM(), bmi = hm && cur.w ? cur.w / (hm * hm) : null;
+  const dW = ref && ref.w != null ? cur.w - ref.w : null;
   const seg = [...all].reverse().find(x => x.seg && x.seg.muskel);
   const SEG = [["arm_r", "Arm rechts"], ["arm_l", "Arm links"], ["rumpf", "Rumpf"], ["bein_r", "Bein rechts"], ["bein_l", "Bein links"]];
   return `<h2 class="sec">Körper</h2>
-    <div class="avgs three">
-      <div><b>${fmt(cur.w, 1)}<small>kg</small></b><span>Gewicht</span><em>${dl("w")}</em></div>
-      <div><b>${fmt(cur.fp, 1)}<small>%</small></b><span>Fettanteil</span><em>${dl("fp")}</em></div>
-      <div><b>${fmt(cur.mm, 1)}<small>kg</small></b><span>Muskeln</span><em>${dl("mm")}</em></div>
+    <p class="fine" style="font-size:13.5px;margin-top:-8px">Messung vom ${dd(cur.d)}, Withings-Waage</p>
+    <div class="bcards">
+      ${card("mm", "Muskelmasse", "var(--c-musc)", "kg", RW.musc, pct("mm"), 0.2, 1)}
+      ${card("fp", "Fettanteil", "var(--c-fat)", "%", RW.fat, cur.fp, 0.2, cur.fp != null && cur.fp < RW.fat.segs[0][0] ? 0 : -1)}
     </div>
-    <p class="fine" style="font-size:13.5px">Messung vom ${dd(cur.d)}, Withings-Waage</p>
-    <div class="cc"><div class="seg" id="bmode" role="group" aria-label="Wert" style="margin-bottom:12px">${Object.entries(BM).map(([k, [n]]) => `<button type="button" data-bm="${k}" aria-pressed="${k === bodyMetric}">${n}</button>`).join("")}</div>
-      <div class="chd"><span class="rd" id="rdBody" style="text-align:left"></span></div><div class="chart" id="bChart"></div></div>
+    <div class="ledger">
+      ${mrow({ sm: 1, label: "Gewicht", val: fmt(cur.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null, word: bmi ? undefined : "", sub: dW != null ? signed(dW, v => `${fmt(v, 1)} kg`, 0.05) : `Messung ${ddShort(cur.d)}`,
+        delta: [bmi ? `BMI ${fmt(bmi, 1)}` : "", dW != null ? signed(dW, v => `${fmt(v, 1)} kg`, 0.05) : ""].filter(Boolean).join(", ") })}
+      ${cur.vi != null ? mrow({ sm: 1, label: "Viszeralfett", val: fmt(cur.vi, 1), unit: "von 20", v: cur.vi, scale: RW.visc }) : ""}
+      ${cur.wa != null ? mrow({ sm: 1, label: "Körperwasser", val: fmt(cur.wa, 1), unit: "kg", v: pct("wa"), scale: RW.water, delta: `${fmt(pct("wa"))} %` }) : ""}
+      ${cur.bo != null ? mrow({ sm: 1, label: "Knochenmasse", val: fmt(cur.bo, 1), unit: "kg", v: pct("bo"), scale: RW.bone, delta: `${fmt(pct("bo"), 1)} %` }) : ""}
+      ${cur.bmr != null ? mrow({ sm: 1, label: "Grundumsatz", val: fmt(cur.bmr), unit: "kcal", sub: "Energie in Ruhe pro Tag" }) : ""}
+    </div>
     ${seg ? `<details class="more"><summary>Je Körperteil</summary><div class="kv"><span class="h">Teil</span><span class="h n">Muskeln</span><span class="h n">Fett</span>
       ${SEG.map(([k, n]) => `<span>${n}</span><span class="n">${fmt(seg.seg.muskel[k], 1)} kg</span><span class="n">${fmt((seg.seg.fett || {})[k], 1)} kg</span>`).join("")}</div>
       <p class="fine" style="margin-top:10px;font-size:13.5px">Messung vom ${dd(seg.d)}</p></details>` : ""}`;
 }
-function bodyChart(w) {
-  const all = DATA.body;
-  let pts = inW(all, w).filter(x => x[bodyMetric] != null), note = "";
-  if (pts.length < 3) { pts = all.filter(x => x.d >= addDays(w.to, -89) && x.d <= w.to && x[bodyMetric] != null); note = ", letzte 90 Tage"; }
-  const [n, u, c] = BM[bodyMetric], f = pts[0], l = pts[pts.length - 1];
-  chart("bChart", { type: "line", labels: pts.map(p => ddShort(p.d)), tips: pts.map(p => ddShort(p.d)), series: [{ v: pts.map(p => p[bodyMetric]), color: c }], zero: false, dec: 1, unit: u,
-    rd: "rdBody", aria: n, def: pts.length >= 2 ? `${fmt(f[bodyMetric], 1)} auf ${fmt(l[bodyMetric], 1)} ${u}${note}` : "" });
+// Monatsmittel der letzten 12 Monate (für den Verlauf in der Jahresansicht)
+function monthly(rows, k) {
+  const m = new Map(); for (const x of rows) { if (x[k] == null) continue; const key = x.d.slice(0, 7); (m.get(key) || m.set(key, []).get(key)).push(x[k]); }
+  return [...m.entries()].sort().slice(-12).map(([, a]) => avg(a));
 }
-
 // ---------------------------------------------------------------- Arbeit
 function renderWork() {
   const D = DATA, w = win(), S = sec("work"), wk = inW(D.work, w), B = buckets(D.work, w);
@@ -1135,8 +1208,6 @@ document.addEventListener("click", (ev) => {
   if (ta) { tipsAll = !tipsAll; render(); return; }
   const mm = ev.target.closest("#mmode button");
   if (mm) { muscleMode = mm.dataset.m; render(); return; }
-  const bm = ev.target.closest("[data-bm]");
-  if (bm) { bodyMetric = bm.dataset.bm; for (const b of document.querySelectorAll("[data-bm]")) b.setAttribute("aria-pressed", b === bm); bodyChart(win()); return; }
 });
 $("status").addEventListener("click", () => go("sync"));
 $("menuBtn").addEventListener("click", () => { const m = $("menu"); if (m.showModal) m.showModal(); else m.setAttribute("open", ""); });
