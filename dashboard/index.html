@@ -28,7 +28,7 @@
   --bg: #ffffff; --ink: #1a2238; --ink-2: #545c72; --mute: #8a91a3; --line: #e7e9ef; --field: #f3f4f8; --veil: rgba(255,255,255,.82);
   --m1: #39456b; --m2: #7c6fa8; --m3: #a2abbd; --m4: #f0c564; --m5: #f39c33;
   --good: #2f8a5b; --warn: #d1890f; --info: #39456b; --bad: #c2413b; --norm: #4d6bd1; --seg: #dfe2e9;
-  --c-sleep: #7c6fa8; --c-move: #f39c33; --c-train: #39456b; --c-heart: #39456b; --c-energy: #e4a43c; --c-work: #8d97ad;
+  --c-sleep: #7c6fa8; --c-move: #f39c33; --c-train: #39456b; --c-heart: #39456b; --c-energy: #e4a43c; --c-kbz: #39456b; --c-work2: #c5cbd8;
   --c-weight: #39456b; --c-musc: #2f9e94; --c-fat: #8a76c4;
   --h1: #f8e3b8; --h2: #f5c26a; --h3: #f39c33; --h4: #cf6516; --idle: #dde1ea;
   --shadow: 0 1px 2px rgba(26,34,56,.06), 0 10px 30px rgba(26,34,56,.10);
@@ -41,7 +41,7 @@
     --bg: #0e1220; --ink: #e9ecf4; --ink-2: #b3b9c9; --mute: #7d8599; --line: #222839; --field: #171c2c; --veil: rgba(14,18,32,.8);
     --m1: #56658f; --m2: #9688cc; --m3: #8e98ad; --m4: #f0c564; --m5: #f6a645;
     --good: #5cc08a; --warn: #f0b14d; --info: #8d9bc4; --bad: #f07a72; --norm: #8aa0f0; --seg: #2a3146;
-    --c-sleep: #9688cc; --c-move: #f6a645; --c-train: #8d9bc4; --c-heart: #8d9bc4; --c-energy: #f0b14d; --c-work: #7d879e;
+    --c-sleep: #9688cc; --c-move: #f6a645; --c-train: #8d9bc4; --c-heart: #8d9bc4; --c-energy: #f0b14d; --c-kbz: #8d9bc4; --c-work2: #3b4359;
     --c-weight: #8d9bc4; --c-musc: #4cc2b6; --c-fat: #a593e0;
     --h1: #5a4526; --h2: #9a6a26; --h3: #e08a2a; --h4: #f6a645; --idle: #2e364c;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
@@ -125,7 +125,6 @@ h2.sec { font-size: 18px; margin: 40px 0 14px; }
 .rbar { position: relative; display: flex; gap: 4px; width: 112px; height: 7px; margin-top: 12px; }
 .rbar i { flex: 1; border-radius: 99px; background: var(--seg); }
 .rbar b { position: absolute; top: -8px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--ink); transform: translateX(-50%); }
-.lnote { font-size: 13.5px; color: var(--mute); margin: 12px 0 0; }
 /* Körper: zwei Karten wie bei Withings (Veränderung mit Pfeil, Wert, Bewertung, Verlauf) */
 .bcards { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0 6px; }
 .bcard { padding: 4px 16px 4px 0; }
@@ -165,13 +164,15 @@ h2.sec { font-size: 18px; margin: 40px 0 14px; }
 .chart .goal { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .7; }
 .chart .tick { fill: var(--mute); font-size: 11.5px; font-family: var(--ui); }
 .chart .hair { stroke: var(--ink); stroke-width: 1; opacity: .35; }
+.chart .sollh { stroke: var(--bg); stroke-width: 5; stroke-linecap: round; }
+.chart .sollm { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .chart .nodata { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute); font-size: 15px; }
 .note { font-size: 14px; color: var(--ink-2); margin: 10px 0 0; }
 .note b { font-weight: 600; color: var(--ink); }
-.phases { display: flex; height: 8px; border-radius: 99px; overflow: hidden; margin: 14px 0 8px; gap: 2px; }
-.phases i { display: block; height: 100%; }
 .lkey { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--ink-2); }
+.lkey { margin-top: 10px; }
 .lkey i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.lkey i.lm { width: 14px; height: 2px; border-radius: 2px; background: var(--ink); vertical-align: 3px; }
 
 /* Muskelkarte */
 .bodywrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 360px; margin: 6px auto 0; }
@@ -198,10 +199,11 @@ h2.sec { font-size: 18px; margin: 40px 0 14px; }
 .tbar { display: grid; grid-template-columns: minmax(0, 9em) 1fr auto; gap: 12px; align-items: center; font-size: 15px; padding: 6px 0; }
 .tbar span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tbar .b { height: 8px; border-radius: 99px; background: var(--field); overflow: hidden; }
-.tbar .b i { display: block; height: 100%; border-radius: 99px; background: var(--c-work); }
+.tbar .b i { display: block; height: 100%; border-radius: 99px; background: var(--c-work2); }
 .tbar .v { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
 details.more { margin-top: 18px; border-top: 1px solid var(--line); }
 details.more summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--ink-2); list-style-position: inside; }
+h3.sub3 { font-size: 15px; margin: 18px 0 8px; color: var(--ink-2); }
 .kv { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 18px; font-size: 15px; }
 .kv .h { color: var(--mute); font-size: 13px; }
 .kv .n { text-align: right; font-variant-numeric: tabular-nums; }
@@ -421,7 +423,8 @@ function buckets(rows, w = win()) {
 
 // ================================================================ Diagramme (selbst gezeichnet, ohne fremde Bibliothek)
 function niceStep(range, count) { const raw = range / count || 1, p = 10 ** Math.floor(Math.log10(raw)), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
-// spec: { type: bar|line|range, labels, tips, series:[{v, color}], goal, goalTxt, yMin, yMax, zero, dec, unit, rd, def, connect }
+// spec: { type: bar|line|range, labels, tips, series:[{v, color}], goal, goalTxt, marks, yMin, yMax, zero, dec, unit, rd, def, fi, connect }
+// marks: pro Balken ein kurzer Strich (z. B. Soll), fi(i): eigener Text für die Anzeige beim Antippen
 function chart(id, spec) {
   const box = $(id); if (!box) return;
   const W = box.clientWidth || 320, H = box.clientHeight || 170, pl = 34, pr = 4, pt = 8, pb = 22, n = spec.labels.length;
@@ -431,6 +434,7 @@ function chart(id, spec) {
   if (rd) rd.textContent = spec.def || "";
   if (!all.length) { box.innerHTML = '<div class="nodata">Keine Daten im Zeitraum.</div>'; return; }
   if (spec.goal != null) all.push(spec.goal);
+  if (spec.marks) all.push(...spec.marks.filter(v => v != null));
   let lo = spec.yMin ?? (spec.zero === false ? Math.min(...all) : 0), hi = spec.yMax ?? Math.max(...all);
   if (spec.zero === false && spec.yMin == null) { const r = (hi - lo) || Math.abs(hi) * .1 || 1; lo -= r * .25; hi += r * .25; }
   if (hi <= lo) hi = lo + 1;
@@ -457,6 +461,8 @@ function chart(id, spec) {
       if (pts.length <= 45) s += pts.map(([a, b]) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="3" fill="${ser.color}" stroke="var(--bg)" stroke-width="1.5"/>`).join("");
     }
   }
+  if (spec.marks) spec.marks.forEach((v, i) => { if (v == null) return; const a = (x(i) - bw / 2 - 3).toFixed(1), b = (x(i) + bw / 2 + 3).toFixed(1), yy = y(v).toFixed(1);
+    s += `<line class="sollh" x1="${a}" x2="${b}" y1="${yy}" y2="${yy}"/><line class="sollm" x1="${a}" x2="${b}" y1="${yy}" y2="${yy}"/>`; });
   const idx = [...new Set([0, Math.floor((n - 1) / 2), n - 1])];
   s += idx.map((i, k) => `<text class="tick" x="${x(i).toFixed(1)}" y="${H - 4}" text-anchor="${k === 0 && idx.length > 1 ? "start" : k === idx.length - 1 && idx.length > 1 ? "end" : "middle"}">${esc(spec.labels[i])}</text>`).join("");
   s += `<line class="hair" x1="0" x2="0" y1="${pt}" y2="${H - pb}" visibility="hidden"/></svg>`;
@@ -469,7 +475,7 @@ function chart(id, spec) {
     i = Math.max(0, Math.min(n - 1, i));
     const v = spec.series[0].v[i];
     hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("visibility", "visible");
-    rd.textContent = `${spec.tips[i]}: ${v == null ? "keine Daten" : spec.fv ? spec.fv(v) : (Array.isArray(v) ? `${fmt(v[0], dec)} bis ${fmt(v[1], dec)}` : fmt(v, dec)) + (spec.unit ? " " + spec.unit : "")}`;
+    rd.textContent = spec.fi ? spec.fi(i) : `${spec.tips[i]}: ${v == null ? "keine Daten" : spec.fv ? spec.fv(v) : (Array.isArray(v) ? `${fmt(v[0], dec)} bis ${fmt(v[1], dec)}` : fmt(v, dec)) + (spec.unit ? " " + spec.unit : "")}`;
   };
   svg.addEventListener("pointermove", pick); svg.addEventListener("pointerdown", pick);
   // Maus: Wert verschwindet beim Verlassen. Finger: Wert bleibt stehen, bis man woanders tippt.
@@ -486,8 +492,8 @@ const RW = {
   sleep: { min: 4, max: 11, segs: [[6, "--bad", "Zu wenig"], [7, "--warn", "Knapp"], [9.05, "--good", "Gut"], [Infinity, "--norm", "Viel"]] },
   steps: { min: 2000, max: 14000, segs: [[5000, "--warn", "Wenig"], [7500, "--norm", "Mässig"], [10000, "--good", "Gut"], [Infinity, "--good", "Sehr gut"]] },
   kraft: { min: 0, max: 5, segs: [[1, "--warn", "Wenig"], [2, "--norm", "Knapp"], [Infinity, "--good", "Gut"]] },                       // pro Woche
-  intens: { min: 0, max: 450, segs: [[75, "--warn", "Wenig"], [150, "--norm", "Knapp"], [300, "--good", "Gut"], [Infinity, "--good", "Sehr gut"]] }, // Minuten pro Woche
-  work: { min: 20, max: 55, segs: [[42.05, "--norm", "Normal"], [45.05, "--warn", "Voll"], [Infinity, "--bad", "Viel"]] },                      // Stunden pro Woche
+  work: { min: .5, max: 1.5, segs: [[.9, "--norm", "Unter Soll"], [1.1005, "--good", "Im Soll"], [1.2505, "--warn", "Über Soll"], [Infinity, "--bad", "Weit über Soll"]] },  // Anteil am Soll (KBZ)
+  full: { min: .5, max: 1.5, segs: [[.9, "--norm", "Unter Vollzeit"], [1.1005, "--good", "Vollzeit"], [1.2505, "--warn", "Über Vollzeit"], [Infinity, "--bad", "Weit über Vollzeit"]] }, // alle Projekte gegen 100 %
   mood: { min: 1, max: 5, segs: [[2.5, "--warn", ""], [3.5, "--norm", ""], [Infinity, "--good", ""]] },
   bmi: { min: 15, max: 35, segs: [[18.5, "--warn", "Untergewicht"], [25, "--good", "Normal"], [30, "--warn", "Übergewicht"], [Infinity, "--bad", "Adipositas"]] },
   fat: { min: ageG(3, 6, 8), max: ageG(28, 30, 33), segs: [[ageG(8, 11, 13), "--norm", "Niedrig"], [ageG(20, 22, 25) + .05, "--good", "Normal"], [Infinity, "--warn", "Hoch"]] },
@@ -515,6 +521,96 @@ const signed = (d, f, eps = 0) => d == null || isNaN(d) ? "" : Math.abs(d) <= ep
 const cap = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
 const MOOD_WORDS = ["sehr schlecht", "eher schlecht", "okay", "gut", "sehr gut"];   // wie im Tagebuch
 const heightM = () => { const b = (DATA.body || []).filter(x => x.h); return b.length ? b[b.length - 1].h : null; };
+
+// ================================================================ Arbeit: Soll nach Schultagen
+// Grundlage: arbeitszeit.json (kommt verschlüsselt mit den Daten): Pensum, Jahresarbeitszeit Kanton Zug (1932 h bei 100 %), offizielle Schulferien.
+// Soll gibt es nur an Schultagen (Montag bis Freitag ohne Schulferien und Feiertage): Jahres-Soll geteilt durch die Schultage des Schuljahrs (1. August bis 31. Juli).
+// In den Ferien gibt es kein Soll, dort Gearbeitetes zählt voll für die Bilanz. Der Tag des Datenstands zählt erst ganz, wenn er vorbei ist (bis dahin höchstens so viel Soll wie gearbeitet).
+function easter(y) {   // Ostersonntag (gregorianisch)
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), t = h + l - 7 * m + 114;
+  return `${y}-${pad2(Math.floor(t / 31))}-${pad2(t % 31 + 1)}`;
+}
+const HOLI = new Map();
+function holidays(y) {   // Feiertage und freie Tage im Kanton Zug (Karfreitag, Ostermontag, Auffahrt, Pfingstmontag, Fronleichnam rechnen sich von Ostern)
+  if (!HOLI.has(y)) { const e = easter(y); HOLI.set(y, new Set([`${y}-01-01`, `${y}-01-02`, addDays(e, -2), addDays(e, 1), addDays(e, 39), addDays(e, 50), addDays(e, 60),
+    `${y}-08-01`, `${y}-08-15`, `${y}-11-01`, `${y}-12-08`, `${y}-12-24`, `${y}-12-25`, `${y}-12-26`, `${y}-12-31`])); }
+  return HOLI.get(y);
+}
+const syOf = (d) => +d.slice(0, 4) - (+d.slice(5, 7) < 8 ? 1 : 0);
+const syName = (y) => `${y}/${pad2((y + 1) % 100)}`;
+const dataDay = () => [DATA.updated ? DATA.updated.slice(0, 10) : todayIso(), todayIso()].sort()[0];
+let AZ = null;
+function az() {
+  const A = DATA.arbeit;
+  if (!A || !Array.isArray(A.ferien) || !A.ferien.length || !A.pensum) return null;
+  if (AZ && AZ.src === A) return AZ;
+  const pens = Object.entries(A.pensum).map(([k, v]) => [parseInt(k, 10), +v]).filter(([y, v]) => y > 2000 && v >= 0).sort((a, b) => a[0] - b[0]);
+  const fer = A.ferien.filter(f => Array.isArray(f) && f[0] <= f[1]).map(([a, b, n]) => ({ a, b, n: n || "Ferien" })).sort((x, y) => x.a.localeCompare(y.a));
+  if (!pens.length || !fer.length) return null;
+  let re = /^KBZ/i; try { if (A.kbz_projekte) re = new RegExp(A.kbz_projekte, "i"); } catch (e) {}
+  AZ = { src: A, pens, fer, re, full: +A.jahresstunden_100 || 1932, from: [`${pens[0][0]}-08-01`, fer[0].a].sort()[1], to: `${syOf(fer[fer.length - 1].b)}-07-31`, days: new Map(), per: new Map() };
+  return AZ;
+}
+const pensumOf = (z, y) => { let p = null; for (const [k, v] of z.pens) if (k <= y) p = v; return p; };
+function dayInfo(z, d) {
+  let r = z.days.get(d);
+  if (!r) {
+    const known = d >= z.from && d <= z.to, f = z.fer.find(x => d >= x.a && d <= x.b), n = parse(d).getDay();
+    r = { known, fer: f ? f.n : null, school: known && !f && n > 0 && n < 6 && !holidays(+d.slice(0, 4)).has(d) };
+    z.days.set(d, r);
+  }
+  return r;
+}
+function perDay(z, y) {   // { h: Soll pro Schultag bei 100 %, n: Schultage } im Schuljahr y
+  if (!z.per.has(y)) { let n = 0; for (let d = `${y}-08-01`, e = `${y + 1}-07-31`; d <= e; d = addDays(d, 1)) if (dayInfo(z, d).school) n++; z.per.set(y, { h: n ? z.full / n : 0, n }); }
+  return z.per.get(y);
+}
+let WBY = null;
+function workBy() {   // Stunden pro Tag: k = KBZ, t = alle Projekte
+  const z = az(), re = z ? z.re : /^KBZ/i;
+  if (WBY && WBY.src === DATA.work && WBY.re === re) return WBY.m;
+  const m = new Map();
+  for (const x of DATA.work || []) { const o = m.get(x.d) || m.set(x.d, { k: 0, t: 0 }).get(x.d); o.t += x.h || 0; if (re.test(x.p || "")) o.k += x.h || 0; }
+  WBY = { src: DATA.work, re, m }; return m;
+}
+const isKbz = (p) => { const z = az(); return (z ? z.re : /^KBZ/i).test(p || ""); };
+function hoursIn(a, b) { let k = 0, t = 0; for (const [d, o] of workBy()) if (d >= a && d <= b) { k += o.k; t += o.t; } return { k, t }; }
+// Soll für [a, b]: k = KBZ (Pensum), t = 100 %; hk, ht = Stunden an Tagen mit bekanntem Soll; sd = Schultage; kd = Tage mit bekanntem Soll
+// fut = Tage nach dem Datenstand. live = false: auch der laufende Tag zählt ganz (für die Soll-Striche im Diagramm)
+function soll(a, b, asOf = dataDay(), live = true) {
+  const z = az(); if (!z) return null;
+  const W = workBy(), f0 = a > asOf ? a : addDays(asOf, 1), r = { a, b, k: 0, t: 0, hk: 0, ht: 0, sd: 0, kd: 0, unk: 0, fer: null, fut: b >= f0 ? daysBetween(f0, b) + 1 : 0 };
+  for (let d = a; d <= b && d <= asOf; d = addDays(d, 1)) {
+    const i = dayInfo(z, d); if (!i.known) { r.unk++; continue; }
+    const w = W.get(d) || { k: 0, t: 0 };
+    r.kd++; r.hk += w.k; r.ht += w.t;
+    if (!i.school) { if (i.fer) r.fer = i.fer; continue; }
+    const y = syOf(d), t = perDay(z, y).h, k = t * (pensumOf(z, y) || 0);
+    r.sd++;
+    if (live && d === asOf) { r.k += Math.min(k, w.k); r.t += Math.min(t, w.t); } else { r.k += k; r.t += t; }
+  }
+  return r;
+}
+// Bewertung für eine Zeile: kind "k" = KBZ gegen Pensum, "t" = alle Projekte gegen 100 %; h = Stunden im ganzen Zeitraum
+// Reicht der Zeitraum vor den Beginn des Solls, zählen Wert und Soll nur ab dort (sonst stünden 1500 h neben 700 h Soll)
+function sollProps(s, kind, h) {
+  const z = az(), base = { val: fmt1(h), unit: "h" };
+  if (!s) return { ...base, word: "", sub: "kein Soll hinterlegt" };
+  if (!s.kd) return { ...base, word: "", sub: s.b < z.from ? `Soll erst ab ${dLong(z.from, true)}` : s.a > z.to ? "kein Ferienplan hinterlegt" : "noch keine Daten" };
+  const so = s[kind], hh = kind === "k" ? s.hk : s.ht, part = s.unk > 0, from = part ? ` ab ${ddShort(s.a < z.from ? z.from : s.a)}` : "";
+  if (part) base.val = fmt1(hh);
+  if (so < 1) return { ...base, word: s.fer ? "Ferien" : "Kein Soll", delta: s.fer && !s.sd ? s.fer + from : from.trim() };
+  return { ...base, v: hh / so, scale: kind === "k" ? RW.work : RW.full, delta: `Soll ${fmt1(so)} h${from}` };
+}
+// Bilanz im Schuljahr bis zum Tag `to`: KBZ-Stunden seit 1. August minus Soll
+function bilanz(to, asOf = dataDay()) {
+  const z = az(); if (!z) return null;
+  const y = syOf(to), a = [`${y}-08-01`, z.from].sort()[1];
+  if (a > to) return null;
+  const s = soll(a, to, asOf); return { y, a, s, b: s.hk - s.k };
+}
+const signedH = (b) => Math.abs(b) < .05 ? "0" : `${b > 0 ? "+" : "−"}${fmt1(Math.abs(b))}`;
 
 // ================================================================ Muskelkarte
 const MUSCLES = {
@@ -674,24 +770,28 @@ function tipsCompute(asOf) {
   if (tr7.length >= 5 && bb3 != null && bbB != null && bb3 < bbB - 5) T(62, "Krafttraining", WARN, "Achte auf genügend Regeneration.", `${tr7.length} Krafteinheiten in 7 Tagen, Body Battery tiefer als üblich.`, undefined, true);
   else if (tr7.length >= 3) T(23, "Krafttraining", GOOD, `${tr7.length} Krafttrainings in den letzten 7 Tagen.`, "Starke Woche. Behalte den Rhythmus bei.");
 
-  // Arbeit (Clockify)
+  // Arbeit (Clockify), gemessen am Soll nach Schultagen (siehe soll()): alle Projekte gegen 100 %, KBZ in der Bilanz
   const w7 = win2(W, from7, end), hours7 = sum(w7.map(x => x.h));
   const wDays = [...new Set(W.map(x => x.d))].sort();
   let streak = 0; for (let d = end; wDays.includes(d); d = addDays(d, -1)) streak++;
-  if (hours7 > 45) T(72, "Arbeit", WARN, `${fmt(hours7, 1)} Stunden in 7 Tagen gearbeitet.`, "Das ist viel. Halte dir bewusst freie Zeit frei, idealerweise einen ganzen Tag.");
-  else if (hours7 > 42) T(52, "Arbeit", INFO, `${fmt(hours7, 1)} Stunden in 7 Tagen gearbeitet.`, "Eine volle Woche. Plane die Erholung gleich mit ein.");
+  const so7 = W.length ? soll(from7, end, end) : null;
+  if (so7 && so7.t >= 1) {
+    const r = rate(so7.ht / so7.t, RW.full).i, why = `${fmt(so7.ht, 1)} h in 7 Tagen, 100 % wären ${fmt(so7.t, 1)} h.`;   // gleiche Grenzen wie die Zeile im Bereich Arbeit
+    if (r === 3) T(72, "Arbeit", WARN, "Diese Woche weit über einer Vollzeitstelle gearbeitet.", why + " Halte dir bewusst freie Zeit frei, idealerweise einen ganzen Tag.");
+    else if (r === 2) T(52, "Arbeit", INFO, "Diese Woche über einer Vollzeitstelle gearbeitet.", why + " Plane die Erholung gleich mit ein.");
+  } else if (so7 && so7.fer && hours7 >= 25) T(40, "Arbeit", INFO, `${fmt(hours7, 1)} Stunden in den ${so7.fer} gearbeitet.`, "Das zählt voll für deine Bilanz. Plane trotzdem ein paar Tage ganz ohne Arbeit ein.");
+  const bl = W.length ? bilanz(end, end) : null, zz = az();
+  if (bl && bl.s.sd >= 20) {
+    const ys = zz.full * (pensumOf(zz, bl.y) || 0);
+    if (ys && Math.abs(bl.b) >= ys * .05) T(31, "Arbeit", INFO, `Im Schuljahr ${fmt(Math.abs(bl.b))} Stunden ${bl.b > 0 ? "über" : "unter"} dem KBZ-Soll.`,
+      bl.b > 0 ? "Diese Zeit kannst du in den Ferien kompensieren." : "Das Soll verteilt die Jahresstunden nur auf die Schultage. Was du in den Ferien für die Schule arbeitest, holt das auf.", [bl.a, end], false, { t: "solange die Bilanz so bleibt" });
+  }
   if (streak >= 10) T(70, "Arbeit", WARN, `Seit ${streak} Tagen ohne freien Tag.`, "Ein arbeitsfreier Tag hilft, langfristig leistungsfähig zu bleiben.", [addDays(end, -(streak - 1)), end], false, { t: "bis zum nächsten freien Tag" });
   const late = win2(W, addDays(end, -13), end).filter(x => x.end && x.end >= "21:00");
   if (late.length >= 3) T(50, "Arbeit", INFO, `An ${late.length} Abenden nach 21 Uhr gearbeitet.`, "Späte Arbeit verschiebt oft auch den Schlaf. Setz dir eine feste Feierabend-Zeit.", [d14, end]);
   const lastSat = (() => { let d = end; while (parse(d).getDay() !== 6) d = addDays(d, -1); return d; })();
   if (wDays.includes(lastSat) && wDays.includes(addDays(lastSat, 1)) && sum(W.filter(x => x.d === lastSat || x.d === addDays(lastSat, 1)).map(x => x.h)) >= 2)
     T(45, "Arbeit", INFO, "Am letzten Wochenende an beiden Tagen gearbeitet.", "Versuch, mindestens einen Wochenendtag ganz frei zu halten.", [lastSat, addDays(lastSat, 1)], false, { d: addDays(lastSat, 7) });
-  const m30 = win2(W, addDays(end, -29), end), tot30 = sum(m30.map(x => x.h));
-  if (tot30 > 20) {
-    const pm = new Map(); for (const x of m30) pm.set(x.p, (pm.get(x.p) || 0) + x.h);
-    const [pTop, pH] = [...pm.entries()].sort((a, b) => b[1] - a[1])[0];
-    if (pH / tot30 >= 0.55) T(15, "Arbeit", INFO, `„${pTop}“ belegt ${Math.round(100 * pH / tot30)} % deiner Arbeitszeit.`, `${fmt(pH, 1)} von ${fmt(tot30, 1)} Stunden in den letzten 30 Tagen.`, [d30, end]);
-  }
   // Stimmung (Tagebuch)
   const MD = D.mood || [], m7 = win2(MD, from7, end), mB = win2(MD, fromB, toB);
   const mm7 = avg(m7.map(x => x.m)), mmB = avg(mB.map(x => x.m)), ma7 = avg(m7.map(x => x.a)), maB = avg(mB.map(x => x.a));
@@ -789,6 +889,9 @@ function tipsBlock(cats, max) {
     const td = tokenDays();
     if (td != null && td <= 14) list.unshift({ cat: "Abgleich", tone: td <= 3 ? "--bad" : "--warn", title: td < 0 ? "Das GitHub-Token ist abgelaufen." : `Das GitHub-Token läuft in ${td} Tag${td === 1 ? "" : "en"} ab.`,
       why: "Ohne gültiges Token wird das Dashboard nicht mehr aktualisiert. Neues Token auf github.com erstellen, dann Dashboard_einrichten.bat.", per: [todayIso(), todayIso()], since: todayIso(), until: { t: "bis zum neuen Token" } });
+    const z = (DATA.work || []).length ? az() : null;
+    if (z && z.to < addDays(todayIso(), 60)) list.unshift({ cat: "Abgleich", tone: "--warn", title: `Der Ferienplan fürs Arbeits-Soll reicht nur bis ${dd(z.to)}.`,
+      why: "In arbeitszeit.json im Ordner speediance2garmin die nächsten Schulferien eintragen (zg.ch/schulferien).", per: [todayIso(), todayIso()], since: todayIso(), until: { t: "bis zum Nachtrag" } });
   }
   if (cats || list.some(t => t.cat !== "Alles gut")) list = list.filter(t => t.cat !== "Alles gut");
   if (!list.length) return "";
@@ -877,8 +980,6 @@ function renderOverview() {
       delta: s != null && sp != null ? signed((s - sp) * 60, m => `${Math.round(m)} Min.`, 2.5) : "" }));
     const st = avg(hW.map(x => x.steps)), stp = avg(hP.map(x => x.steps));
     rows.push(mrow({ goto: "health", label: "Schritte pro Tag", val: fmt(st), v: st, scale: RW.steps, delta: st != null && stp != null ? signed(st - stp, v => fmt(v), 50) : "" }));
-    const iw = (a) => a.length ? sum(a.map(x => (x.imM || 0) + 2 * (x.imV || 0))) / a.length * 7 : null, im = iw(hW), imp = iw(hP);
-    rows.push(mrow({ goto: "health", label: "Intensitätsminuten", val: fmt(im), unit: "pro Woche", v: im, scale: RW.intens, delta: im != null && imp != null ? signed(im - imp, v => fmt(v), 5) : "" }));
   }
   if ((D.training || []).length) {
     const kW = inW(D.training, w), kP = inP(D.training, w);
@@ -893,39 +994,36 @@ function renderOverview() {
         delta: bmi ? `BMI ${fmt(bmi, 1)}` : "", sub: `Messung ${ddShort(last.d)}` }));
     }
   }
-  if ((D.work || []).length) {
-    const h = sum(inW(D.work, w).map(x => x.h)), hp = sum(inP(D.work, w).map(x => x.h));
-    rows.push(mrow({ goto: "work", label: "Arbeit", val: fmt1(h), unit: "h", v: h / weeks, scale: RW.work, delta: signed(h - hp, v => `${fmt1(v)} h`, 0.25) }));
-  }
+  if ((D.work || []).length)
+    rows.push(mrow({ goto: "work", label: "Arbeit KBZ", ...sollProps(soll(w.from, w.to), "k", hoursIn(w.from, w.to).k) }));
   if (D.tagebuch || (D.mood || []).length) {
     const mv = avg(inW(D.mood, w).map(x => x.m)), mp = avg(inP(D.mood, w).map(x => x.m));
     rows.push(mrow({ href: "../tagebuch/#verlauf", label: "Stimmung", val: mv != null ? fmt(mv, 1) : "–", unit: "von 5", v: mv, scale: RW.mood,
       word: mv != null ? cap(MOOD_WORDS[Math.min(4, Math.max(0, Math.round(mv) - 1))]) : undefined, sub: "keine Einträge",
       delta: mv != null && mp != null ? signed(mv - mp, v => fmt(v, 1), 0.05) : "" }));
   }
-  S.innerHTML = `<h1>Übersicht</h1>${tipsBlock(null, 3)}${rangeHtml()}
+  S.innerHTML = `<h1>Übersicht</h1>${tipsBlock(null, 2)}${rangeHtml()}
     <div class="ledger">${rows.join("") || '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>'}</div>
-    ${rows.length ? `<p class="lnote">Plus und Minus: verglichen mit dem Zeitraum davor.</p>
-    <details class="more"><summary>Woher die Bewertungen kommen</summary><div class="md">
+    ${rows.length ? `<details class="more"><summary>So wird bewertet</summary><div class="md">
+      <p>Plus und Minus: verglichen mit dem Zeitraum davor.</p>
       <p><b>Schlaf:</b> National Sleep Foundation (2015), für Erwachsene 7 bis 9 Stunden; unter 6 Stunden nicht empfohlen.</p>
       <p><b>Schritte:</b> Tudor-Locke und Bassett (2004): unter 5000 bewegungsarm, bis 7499 wenig aktiv, bis 9999 etwas aktiv, ab 10 000 aktiv.</p>
-      <p><b>Intensitätsminuten und Krafttraining:</b> Empfehlung der WHO (2020): 150 bis 300 Minuten mässige Bewegung pro Woche (intensive zählen doppelt, so rechnet auch Garmin) und Krafttraining an mindestens 2 Tagen pro Woche.</p>
+      <p><b>Krafttraining:</b> Empfehlung der WHO (2020), an mindestens 2 Tagen pro Woche. Bei 30 Tagen und beim Jahr zählt der Durchschnitt pro Woche.</p>
       <p><b>Gewicht:</b> BMI nach WHO, 18,5 bis 24,9 normal. Die Grösse kommt von der Withings-Waage.</p>
-      <p><b>Arbeit:</b> deine Grenzen aus den Hinweisen, pro Woche gerechnet: über 42 Stunden voll, über 45 viel.</p>
+      <p><b>Arbeit KBZ:</b> verglichen mit dem Soll deines Pensums. Soll gibt es nur an Schultagen, die Ferien haben keins. Wie gerechnet wird, steht im Bereich Arbeit.</p>
       <p><b>Stimmung:</b> die Wörter deiner Skala im Tagebuch.</p>
-      <p><b>Körper (Gesundheit):</b> Normalbereiche von Withings für Männer ${AGE < 40 ? "von 20 bis 39" : AGE < 60 ? "von 40 bis 59" : "ab 60"}: Fett ${ageG("8 bis 20", "11 bis 22", "13 bis 25")} %, Muskeln ${ageG("75 bis 89", "73 bis 86", "70 bis 84")} %, Wasser 50 bis 65 %, Knochen 3 bis 5 % des Gewichts, Viszeralfett-Index 0 bis 5.</p>
-      <p>Bei 7 Tagen zählt die Woche, bei 30 Tagen und beim Jahr der Durchschnitt pro Woche.</p></div></details>` : ""}`;
+      <p><b>Körper (Gesundheit):</b> Normalbereiche von Withings für Männer ${AGE < 40 ? "von 20 bis 39" : AGE < 60 ? "von 40 bis 59" : "ab 60"}: Fett ${ageG("8 bis 20", "11 bis 22", "13 bis 25")} %, Muskeln ${ageG("75 bis 89", "73 bis 86", "70 bis 84")} %, Wasser 50 bis 65 %, Knochen 3 bis 5 % des Gewichts, Viszeralfett-Index 0 bis 5.</p></div></details>` : ""}`;
 }
 
 // ---------------------------------------------------------------- Training
-let muscleMode = "load", exPick = null;
+let muscleMode = "load", exPick = null, exOpen = false;
 function renderKraft() {
   const D = DATA, w = win(), S = sec("kraft"), tr = inW(D.training, w), ca = inW(cardioActs(), w);
   const B = buckets(D.training, w);
   const load = muscleLoad(tr), mm = muscleMode === "load" ? heatFills(load) : recoveryFills();
   const names = Object.keys(D.exercises || {});
   if (!exPick || !names.includes(exPick)) exPick = names[0] || null;
-  const units = [...tr.map(t => ({ ...t, kraft: true })), ...ca].sort((a, b) => (b.d + (b.t || "")).localeCompare(a.d + (a.t || ""))).slice(0, 25);
+  const units = [...tr.map(t => ({ ...t, kraft: true })), ...ca].sort((a, b) => (b.d + (b.t || "")).localeCompare(a.d + (a.t || ""))).slice(0, 12);
   let lastMonth = "", list = "";
   for (const u of units) {
     const mk = u.d.slice(0, 7);
@@ -949,17 +1047,20 @@ function renderKraft() {
     ${bodyPair(mm.fills, mm.titles)}
     ${muscleMode === "load"
       ? `<div class="mapkey"><span>wenig</span>${[1, 2, 3, 4].map(i => `<span><i style="background:var(--h${i});margin:0"></i></span>`).join("")}<span>viel</span><span><i style="background:var(--idle)"></i>nicht trainiert</span></div>`
-      : `<div class="mapkey">${rk.map(([k, [n, c]]) => `<span><i style="background:var(${c})"></i>${n} ${mm.counts[k]}</span>`).join("")}</div>
-         <p class="fine" style="text-align:center;margin-top:8px;font-size:13px">Erholt sich: in den letzten 48 Std. trainiert. Überlastet: sehr viele Sätze in 7 Tagen. Inaktiv: über 14 Tage nicht trainiert.</p>`}
+      : `<div class="mapkey">${rk.map(([k, [n, c]]) => `<span><i style="background:var(${c})"></i>${n} ${mm.counts[k]}</span>`).join("")}</div>`}
     <div class="cc"><div class="chd"><h3>Bewegtes Gewicht</h3><span class="rd" id="rdVol"></span></div><div class="chart" id="cVol"></div></div>
-    ${names.length ? `<div class="cc"><div class="chd"><h3>Gewicht pro Übung</h3><span class="rd" id="rdEx"></span></div>
-      <select class="sel" id="exSel" aria-label="Übung">${names.map(n => `<option${n === exPick ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><p class="fine cap" id="exNote" style="margin:-2px 0 12px" hidden>Im Zeitraum zu wenige Trainings, darum die letzten 90 Tage.</p><div class="chart" id="cEx"></div></div>` : ""}
+    ${names.length ? `<details class="more" id="exDet"${exOpen ? " open" : ""}><summary>Gewicht pro Übung</summary><div class="chd"><span></span><span class="rd" id="rdEx"></span></div>
+      <select class="sel" id="exSel" aria-label="Übung">${names.map(n => `<option${n === exPick ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><p class="fine cap" id="exNote" style="margin:-2px 0 12px" hidden>Im Zeitraum zu wenige Trainings, darum die letzten 90 Tage.</p><div class="chart" id="cEx"></div></details>` : ""}
     <h2 class="sec">Einheiten</h2>
     ${list || '<p class="empty">Keine Einheiten im Zeitraum.</p>'}`;
   const vol = B.map(b => b.rows.length ? sum(b.rows.map(t => t.vol)) / 1000 : null);
   chart("cVol", { type: "bar", labels: B.map(b => b.label), tips: B.map(b => b.tip), series: [{ v: vol, color: "var(--c-train)" }], unit: "t", dec: 1,
     rd: "rdVol", def: RK === "y" ? "Tonnen pro Woche" : "Tonnen pro Tag", aria: "Bewegtes Gewicht" });
-  if (names.length) { $("exSel").onchange = (e) => { exPick = e.target.value; drawEx(); }; drawEx(); }
+  if (names.length) {
+    $("exSel").onchange = (e) => { exPick = e.target.value; drawEx(); };
+    $("exDet").addEventListener("toggle", (e) => { exOpen = e.target.open; if (exOpen) drawEx(); });
+    if (exOpen) drawEx();
+  }
   function drawEx() {
     const all = ((D.exercises || {})[exPick] || []).map(([d, kg]) => ({ d, kg }));
     let pts = inW(all, w), note = "";
@@ -978,9 +1079,6 @@ function renderHealth() {
   const a = (k) => B.map(b => b.rows.length ? avg(b.rows.map(x => x[k])) : null);
   const L = B.map(b => b.label), TT = B.map(b => b.tip);
   if (!(D.health || []).length && !(D.body || []).length) { S.innerHTML = `<h1>Gesundheit</h1><p class="empty">Noch keine Garmin- oder Waagen-Daten. Sie kommen mit dem nächsten Abgleich.</p>`; return; }
-  const ph = { deep: avg(h.map(x => x.deep)), light: avg(h.map(x => x.light)), rem: avg(h.map(x => x.rem)), awake: avg(h.map(x => x.awake)) };
-  const phT = sum(Object.values(ph)) || 0;
-  const PH = [["deep", "Tief", "var(--m1)"], ["light", "Leicht", "var(--m3)"], ["rem", "REM", "var(--m2)"], ["awake", "Wach", "var(--m4)"]];
   const toMin = (t) => { if (!t) return null; const [hh, mm] = t.split(":").map(Number); return hh * 60 + mm; };
   const bedAvg = avg(h.map(x => toMin(x.bed)).filter(x => x != null).map(m => m < 720 ? m + 1440 : m)), wakeAvg = avg(h.map(x => toMin(x.wake)).filter(x => x != null));
   const clock = (m) => m == null ? "–" : `${pad2(Math.floor(m / 60) % 24)}:${pad2(Math.round(m % 60) % 60)}`;
@@ -992,17 +1090,13 @@ function renderHealth() {
       <div><b>${avg(h.map(x => x.sleepH)) != null ? `${hmTxt(avg(h.map(x => x.sleepH)) * 60)}<small>h</small>` : "–"}</b><span>Schlaf</span></div>
       <div><b>${fmt(avg(h.map(x => x.rhr)))}</b><span>Ruhepuls</span></div>
       <div><b>${fmt(avg(h.map(x => x.steps)))}</b><span>Schritte</span></div>
-      <div><b>${fmt(avg(h.map(x => x.stress)))}</b><span>Stress</span></div>
+      <div><b>${avg(h.map(x => x.stress)) != null ? `${fmt(avg(h.map(x => x.stress)))}<small>/100</small>` : "–"}</b><span>Stress</span></div>
     </div>
-    <p class="fine cap">Durchschnitt pro Tag im Zeitraum, Stress auf einer Skala von 0 bis 100.</p>
     <div class="cc"><div class="chd"><h3>Schlaf</h3><span class="rd" id="rdSleep"></span></div><div class="chart" id="hSleep"></div>
-      ${phT ? `<div class="phases">${PH.map(([k, , c]) => `<i style="width:${(100 * (ph[k] || 0) / phT).toFixed(1)}%;background:${c}"></i>`).join("")}</div>
-      <div class="lkey">${PH.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${Math.round(100 * (ph[k] || 0) / phT)} %</span>`).join("")}</div>` : ""}
       <p class="note">Ø eingeschlafen <b>${clock(bedAvg)}</b>, aufgewacht <b>${clock(wakeAvg)}</b>${avg(h.map(x => x.sleepScore)) != null ? `, Schlafindex <b>${fmt(avg(h.map(x => x.sleepScore)))}</b>` : ""}</p></div>
     <div class="cc"><div class="chd"><h3>Ruhepuls</h3><span class="rd" id="rdRhr"></span></div><div class="chart" id="hRhr"></div></div>
     <div class="cc"><div class="chd"><h3>Schritte</h3><span class="rd" id="rdSteps"></span></div><div class="chart" id="hSteps"></div>
-      ${imWeek != null ? `<p class="note">Intensitätsminuten: <b>${fmt(imWeek)}</b> pro Woche, Ziel ${fmt(imGoal)}</p>` : ""}</div>
-    <div class="cc"><div class="chd"><h3>Body Battery</h3><span class="rd" id="rdBb"></span></div><div class="chart" id="hBb"></div></div>` : ""}
+      ${imWeek != null ? `<p class="note">Intensitätsminuten: <b>${fmt(imWeek)}</b> pro Woche, Ziel ${fmt(imGoal)}</p>` : ""}</div>` : ""}
     ${(D.body || []).length ? bodyHtml(w) : ""}`;
   if ((D.health || []).length) {
     chart("hSleep", { type: "bar", labels: L, tips: TT, series: [{ v: a("sleepH"), color: "var(--c-sleep)" }], goal: 7, goalTxt: "7 h", fv: (v) => `${hmTxt(v * 60)} h`,
@@ -1010,8 +1104,6 @@ function renderHealth() {
     chart("hRhr", { type: "line", labels: L, tips: TT, series: [{ v: a("rhr"), color: "var(--c-heart)" }], zero: false, unit: "bpm", rd: "rdRhr", def: "Schläge pro Minute", aria: "Ruhepuls" });
     chart("hSteps", { type: "bar", labels: L, tips: TT, series: [{ v: a("steps"), color: "var(--c-move)" }], goal: stepGoal, goalTxt: stepGoal ? `Ziel ${fmt(stepGoal)}` : "",
       rd: "rdSteps", def: RK === "y" ? "Ø pro Tag, je Woche" : "pro Tag", aria: "Schritte" });
-    chart("hBb", { type: "range", labels: L, tips: TT, series: [{ v: B.map(b => { const lo = avg(b.rows.map(x => x.bbLo)), hi = avg(b.rows.map(x => x.bbHi)); return lo == null || hi == null ? null : [lo, hi]; }), color: "var(--c-energy)" }],
-      yMax: 100, rd: "rdBb", def: "tiefster bis höchster Wert", aria: "Body Battery" });
   }
 }
 function bodyHtml(w) {
@@ -1032,6 +1124,9 @@ function bodyHtml(w) {
   const dW = ref && ref.w != null ? cur.w - ref.w : null;
   const seg = [...all].reverse().find(x => x.seg && x.seg.muskel);
   const SEG = [["arm_r", "Arm rechts"], ["arm_l", "Arm links"], ["rumpf", "Rumpf"], ["bein_r", "Bein rechts"], ["bein_l", "Bein links"]];
+  const more = [cur.wa != null ? mrow({ sm: 1, label: "Körperwasser", val: fmt(cur.wa, 1), unit: "kg", v: pct("wa"), scale: RW.water, delta: `${fmt(pct("wa"))} %` }) : "",
+    cur.bo != null ? mrow({ sm: 1, label: "Knochenmasse", val: fmt(cur.bo, 1), unit: "kg", v: pct("bo"), scale: RW.bone, delta: `${fmt(pct("bo"), 1)} %` }) : "",
+    cur.bmr != null ? mrow({ sm: 1, label: "Grundumsatz", val: fmt(cur.bmr), unit: "kcal", sub: "Energie in Ruhe pro Tag" }) : ""].join("");
   return `<h2 class="sec">Körper</h2>
     <p class="fine" style="font-size:13.5px;margin-top:-8px">Messung vom ${dd(cur.d)}, Withings-Waage</p>
     <div class="bcards">
@@ -1042,13 +1137,11 @@ function bodyHtml(w) {
       ${mrow({ sm: 1, label: "Gewicht", val: fmt(cur.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null, word: bmi ? undefined : "", sub: dW != null ? signed(dW, v => `${fmt(v, 1)} kg`, 0.05) : `Messung ${ddShort(cur.d)}`,
         delta: [bmi ? `BMI ${fmt(bmi, 1)}` : "", dW != null ? signed(dW, v => `${fmt(v, 1)} kg`, 0.05) : ""].filter(Boolean).join(", ") })}
       ${cur.vi != null ? mrow({ sm: 1, label: "Viszeralfett", val: fmt(cur.vi, 1), unit: "von 20", v: cur.vi, scale: RW.visc }) : ""}
-      ${cur.wa != null ? mrow({ sm: 1, label: "Körperwasser", val: fmt(cur.wa, 1), unit: "kg", v: pct("wa"), scale: RW.water, delta: `${fmt(pct("wa"))} %` }) : ""}
-      ${cur.bo != null ? mrow({ sm: 1, label: "Knochenmasse", val: fmt(cur.bo, 1), unit: "kg", v: pct("bo"), scale: RW.bone, delta: `${fmt(pct("bo"), 1)} %` }) : ""}
-      ${cur.bmr != null ? mrow({ sm: 1, label: "Grundumsatz", val: fmt(cur.bmr), unit: "kcal", sub: "Energie in Ruhe pro Tag" }) : ""}
     </div>
-    ${seg ? `<details class="more"><summary>Je Körperteil</summary><div class="kv"><span class="h">Teil</span><span class="h n">Muskeln</span><span class="h n">Fett</span>
+    ${more || seg ? `<details class="more"><summary>Weitere Werte</summary>${more ? `<div class="ledger" style="margin-top:0">${more}</div>` : ""}
+      ${seg ? `<h3 class="sub3">Je Körperteil</h3><div class="kv"><span class="h">Teil</span><span class="h n">Muskeln</span><span class="h n">Fett</span>
       ${SEG.map(([k, n]) => `<span>${n}</span><span class="n">${fmt(seg.seg.muskel[k], 1)} kg</span><span class="n">${fmt((seg.seg.fett || {})[k], 1)} kg</span>`).join("")}</div>
-      <p class="fine" style="margin-top:10px;font-size:13.5px">Messung vom ${dd(seg.d)}</p></details>` : ""}`;
+      <p class="fine" style="margin-top:10px;font-size:13.5px">Messung vom ${dd(seg.d)}</p>` : ""}</details>` : ""}`;
 }
 // Monatsmittel der letzten 12 Monate (für den Verlauf in der Jahresansicht)
 function monthly(rows, k) {
@@ -1057,23 +1150,34 @@ function monthly(rows, k) {
 }
 // ---------------------------------------------------------------- Arbeit
 function renderWork() {
-  const D = DATA, w = win(), S = sec("work"), wk = inW(D.work, w), B = buckets(D.work, w);
+  const D = DATA, w = win(), S = sec("work"), wk = inW(D.work, w), B = buckets(D.work, w), z = az();
   if (!(D.work || []).length) { S.innerHTML = `<h1>Arbeit</h1><p class="empty">Noch keine Clockify-Daten. Sie kommen mit dem nächsten Abgleich.</p>`; return; }
-  const hours = sum(wk.map(x => x.h)), days = new Set(wk.map(x => x.d)).size;
+  const h = hoursIn(w.from, w.to), so = soll(w.from, w.to), y = syOf(w.to), pen = z ? pensumOf(z, y) : null;
+  const rows = [mrow({ label: pen != null ? `KBZ, ${fmt(pen * 100)} %` : "KBZ", ...sollProps(so, "k", h.k) }),
+    mrow({ label: z ? "Alle Projekte, 100 %" : "Alle Projekte", ...sollProps(so, "t", h.t) })];
+  const bl = z ? bilanz(w.to) : null;
+  if (bl) rows.push(mrow({ label: `Bilanz Schuljahr ${syName(bl.y)}`, val: signedH(bl.b), unit: "h", ...(bl.s.k >= 1
+    ? { v: bl.s.hk / bl.s.k, scale: RW.work, delta: `${fmt(bl.s.hk)} von ${fmt(bl.s.k)} h` } : { word: bl.s.fer ? "Ferien" : "Kein Soll", delta: `seit ${ddShort(bl.a)}` }) }));
   const proj = new Map(); for (const x of wk) proj.set(x.p, (proj.get(x.p) || 0) + x.h);
   const pr = [...proj.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12), mx = pr.length ? pr[0][1] : 1;
+  const pd = z ? perDay(z, y) : null;
   S.innerHTML = `<h1>Arbeit</h1>${tipsBlock(TIP_CATS.work, 2)}${rangeHtml()}
-    <div class="avgs">
-      <div><b>${fmt1(hours)}<small>h</small></b><span>gesamt</span></div>
-      <div><b>${fmt1(hours / Math.max(1, w.n / 7))}<small>h</small></b><span>pro Woche</span></div>
-      <div><b>${fmt(days)}</b><span>Arbeitstage</span></div>
-      <div><b>${fmt(days ? hours / days : null, 1)}<small>h</small></b><span>pro Arbeitstag</span></div>
-    </div>
-    <div class="cc"><div class="chd"><h3>Stunden</h3><span class="rd" id="rdWork"></span></div><div class="chart" id="cWork"></div></div>
+    <div class="ledger">${rows.join("")}</div>
+    <div class="cc"><div class="chd"><h3>Stunden</h3><span class="rd" id="rdWork"></span></div><div class="chart" id="cWork"></div>
+      <div class="lkey"><span><i style="background:var(--c-kbz)"></i>KBZ</span><span><i style="background:var(--c-work2)"></i>andere Projekte</span>${z ? '<span><i class="lm"></i>Soll KBZ</span>' : ""}</div></div>
     <h2 class="sec">Nach Projekt</h2>
-    ${pr.length ? pr.map(([p, v]) => `<div class="tbar"><span>${esc(p)}</span><div class="b"><i style="width:${(100 * v / mx).toFixed(1)}%"></i></div><span class="v">${fmt(v, 1)} h</span></div>`).join("") : '<p class="empty">Keine Einträge im Zeitraum.</p>'}`;
-  chart("cWork", { type: "bar", labels: B.map(b => b.label), tips: B.map(b => b.tip), series: [{ v: B.map(b => b.rows.length ? sum(b.rows.map(x => x.h)) : null), color: "var(--c-work)" }],
-    unit: "h", dec: 1, rd: "rdWork", def: RK === "y" ? "pro Woche" : "pro Tag", aria: "Arbeitsstunden" });
+    ${pr.length ? pr.map(([p, v]) => `<div class="tbar"><span>${esc(p)}</span><div class="b"><i style="width:${(100 * v / mx).toFixed(1)}%${isKbz(p) ? ";background:var(--c-kbz)" : ""}"></i></div><span class="v">${fmt(v, 1)} h</span></div>`).join("") : '<p class="empty">Keine Einträge im Zeitraum.</p>'}
+    ${pd && pd.n ? `<details class="more"><summary>So wird gerechnet</summary><div class="md">
+      <p>Dein Pensum am KBZ: ${fmt(pen * 100)} % von ${fmt(z.full)} Stunden Jahresarbeitszeit (Kanton Zug), also ${fmt(z.full * pen)} Stunden im Schuljahr ${syName(y)}.</p>
+      <p>Das Soll fällt nur an Schultagen an, Montag bis Freitag ohne Schulferien und Feiertage. Das Schuljahr ${syName(y)} hat ${pd.n} Schultage: ${fmt(pd.h * pen, 1)} Stunden pro Schultag oder ${fmt(5 * pd.h * pen, 1)} pro volle Schulwoche. In den Ferien gibt es kein Soll; was du dort arbeitest, zählt voll für die Bilanz.</p>
+      <p>Alle Projekte zusammen werden gleich gerechnet, aber gegen 100 %: ${fmt(5 * pd.h, 1)} Stunden pro volle Schulwoche.</p>
+      <p>Im Soll heisst 90 bis 110 %. Der heutige Tag zählt erst ganz, wenn er vorbei ist. Die Bilanz zählt die KBZ-Stunden seit dem 1. August gegen das Soll bis heute.</p>
+      <p>Pensum und Schulferien stehen in arbeitszeit.json im Ordner speediance2garmin, eingetragen bis ${dLong(z.to, true)}. Zum KBZ zählen die Clockify-Projekte, ${(z.src.kbz_projekte || "^KBZ") === "^KBZ" ? "die mit KBZ beginnen" : "die dort unter kbz_projekte passen"}.</p></div></details>` : ""}`;
+  const tot = B.map(b => b.rows.length ? sum(b.rows.map(x => x.h)) : null), kbz = B.map(b => b.rows.length ? sum(b.rows.filter(x => isKbz(x.p)).map(x => x.h)) : null);
+  const marks = z ? B.map(b => { const a = b.k < w.from ? w.from : b.k, e = RK === "y" ? addDays(b.k, 6) : b.k, s2 = soll(a, e < w.to ? e : w.to, dataDay(), false); return s2 && s2.k >= .25 ? s2.k : null; }) : null;
+  chart("cWork", { type: "bar", labels: B.map(b => b.label), tips: B.map(b => b.tip), series: [{ v: tot, color: "var(--c-work2)" }, { v: kbz, color: "var(--c-kbz)" }], marks,
+    unit: "h", dec: 1, rd: "rdWork", def: RK === "y" ? "pro Woche" : "pro Tag", aria: "Arbeitsstunden",
+    fi: (i) => `${B[i].tip}: ${tot[i] == null ? "keine Einträge" : `${fmt(tot[i], 1)} h, KBZ ${fmt(kbz[i], 1)} h`}${marks && marks[i] != null ? `, Soll ${fmt(marks[i], 1)} h` : ""}` });
 }
 
 // ---------------------------------------------------------------- Abgleich
