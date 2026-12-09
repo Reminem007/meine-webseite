@@ -172,6 +172,7 @@ textarea::placeholder, input::placeholder { color: var(--mute); }
 .avgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 30px 0 6px; }
 .avgs b { display: block; font: 400 30px/1 var(--num); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .avgs span { font-size: 13px; color: var(--mute); }
+.avgs b small { font: 600 13px/1 var(--ui); letter-spacing: 0; color: var(--ink-2); margin-left: 2px; }
 .chart { position: relative; height: 200px; margin-top: 18px; }
 .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .chart .gl { stroke: var(--line); stroke-width: 1; }
@@ -260,7 +261,6 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
       <div class="cal" id="cal"></div>
       <div class="scale-key" aria-label="Farben der Stimmung"><span>schlecht</span><i style="background:var(--m1)"></i><i style="background:var(--m2)"></i><i style="background:var(--m3)"></i><i style="background:var(--m4)"></i><i style="background:var(--m5)"></i><span>gut</span></div>
       <div class="avgs" id="stats"></div>
-      <p class="fine">Durchschnitt auf der Skala 1 bis 5 und Tage mit Eintrag im Zeitraum.</p>
       <div class="chart" id="chart"></div>
       <div class="lkey"><span><i style="background:var(--ink)"></i>Stimmung</span><span><i style="background:var(--c-energy)"></i>Energie</span><span><i style="background:var(--c-tension)"></i>Anspannung</span></div>
       <h2 class="sec">Stichworte</h2>
@@ -688,7 +688,7 @@ function renderTrend() {
   const days = daily([...ENTRIES.values()].filter(e => !e.reply_to && e.d >= from));
   drawCal(days, from);
   $("stats").innerHTML = [["Stimmung", "mood"], ["Energie", "energy"], ["Anspannung", "tension"]]
-    .map(([l, k]) => `<div><b>${f1(avg(days.map(x => x[k])))}</b><span>${l}</span></div>`).join("")
+    .map(([l, k]) => { const v = avg(days.map(x => x[k])); return `<div><b>${f1(v)}${v != null ? "<small>/5</small>" : ""}</b><span>${l}</span></div>`; }).join("")
     + `<div><b>${days.length}</b><span>Tage</span></div>`;
   drawChart(days);
   const tm = new Map();
@@ -727,25 +727,29 @@ function weekly(days) {             // Wochenmittel, damit lange Zeiträume lesb
   for (const x of days) { const d = parseD(x.d); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const k = isoLocal(d); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
   return [...m.entries()].sort().map(([d, xs]) => ({ d, mood: avg(xs.map(x => x.mood)), energy: avg(xs.map(x => x.energy)), tension: avg(xs.map(x => x.tension)) }));
 }
+function rolling(days) {             // gleitendes 7-Tage-Mittel: jeder Tag mit Eintrag zeigt den Schnitt der letzten 7 Tage
+  const K = ["mood", "energy", "tension"];
+  return days.map(x => { const from = isoLocal(new Date(parseD(x.d).getTime() - 6 * 864e5)), win = days.filter(y => y.d >= from && y.d <= x.d), o = { d: x.d };
+    for (const k of K) o[k] = avg(win.map(y => y[k])); return o; });
+}
 function drawChart(days) {
   const box = $("chart");
   let pts = days.filter(x => x.mood != null || x.energy != null || x.tension != null);
   if (pts.length < 2) { box.innerHTML = `<p class="empty">Ab zwei Tagen mit Check-in erscheint hier die Kurve.</p>`; return; }
   const wk = tDays > 45;
-  if (wk) pts = weekly(pts);
+  pts = wk ? weekly(pts) : rolling(pts);
   const W = box.clientWidth || 320, H = box.clientHeight || 200, L = 18, R = 6, T = 8, B = 22;
   const t0 = parseD(isoLocal(new Date(Date.now() - (tDays - 1) * 864e5))).getTime(), t1 = parseD(isoLocal(new Date())).getTime();
   const x = (d) => L + (W - L - R) * Math.max(0, (parseD(d).getTime() - t0) / ((t1 - t0) || 1));
   const y = (v) => T + (H - T - B) * (1 - (v - 1) / 4);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf von Stimmung, Energie und Anspannung${wk ? ", Wochenmittel" : ""}">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf von Stimmung, Energie und Anspannung, ${wk ? "Wochenmittel" : "gleitendes 7-Tage-Mittel"}">`;
   for (const v of [1, 3, 5]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="tick">${v}</text>`;
   const fmtT = (t) => { const d = new Date(t); return `${d.getDate()}.${d.getMonth() + 1}.`; };
-  s += `<text x="${L}" y="${H - 4}" class="tick">${fmtT(t0)}</text><text x="${W - R}" y="${H - 4}" text-anchor="end" class="tick">${wk ? "Wochenmittel, " : ""}${fmtT(t1)}</text>`;
+  s += `<text x="${L}" y="${H - 4}" class="tick">${fmtT(t0)}</text><text x="${W - R}" y="${H - 4}" text-anchor="end" class="tick">${wk ? "Wochenmittel" : "7-Tage-Mittel"}, ${fmtT(t1)}</text>`;
   for (const [k, c, w] of [["tension", "var(--c-tension)", 1.6], ["energy", "var(--c-energy)", 1.6], ["mood", "var(--ink)", 2.4]]) {
     const ps = pts.filter(p => p[k] != null);
     if (!ps.length) continue;
     s += `<path d="${ps.map((p, i) => `${i ? "L" : "M"}${x(p.d).toFixed(1)},${y(p[k]).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${k === "mood" ? 1 : .85}"/>`;
-    if (k === "mood" && ps.length <= 45) s += ps.map(p => `<circle cx="${x(p.d).toFixed(1)}" cy="${y(p[k]).toFixed(1)}" r="3.4" fill="var(--m${Math.round(p[k])})" stroke="var(--bg)" stroke-width="1.5"/>`).join("");
   }
   box.innerHTML = s + "</svg>";
 }
