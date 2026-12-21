@@ -28,7 +28,7 @@
   color-scheme: light;
   --bg: #ffffff; --ink: #1a2238; --ink-2: #545c72; --mute: #8a91a3; --line: #e7e9ef; --field: #f3f4f8; --veil: rgba(255,255,255,.82);
   --m1: #39456b; --m2: #7c6fa8; --m3: #a2abbd; --m4: #f0c564; --m5: #f39c33;
-  --c-energy: #e4a43c; --c-tension: #7c6fa8; --bad: #c2413b; --warn: #a66a00;
+  --c-energy: #e4a43c; --c-tension: #7c6fa8; --bad: #c2413b; --warn: #a66a00; --seg: #dfe2e9;
   --shadow: 0 1px 2px rgba(26,34,56,.06), 0 10px 30px rgba(26,34,56,.10);
   --sky: transparent;
   --num: "Kalender", system-ui, sans-serif;
@@ -39,7 +39,7 @@
     color-scheme: dark;
     --bg: #0e1220; --ink: #e9ecf4; --ink-2: #b3b9c9; --mute: #7d8599; --line: #222839; --field: #171c2c; --veil: rgba(14,18,32,.8);
     --m1: #56658f; --m2: #9688cc; --m3: #8e98ad; --m4: #f0c564; --m5: #f6a645;
-    --c-energy: #f0b14d; --c-tension: #9688cc; --bad: #f07a72; --warn: #f0b14d;
+    --c-energy: #f0b14d; --c-tension: #9688cc; --bad: #f07a72; --warn: #f0b14d; --seg: #2a3146;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
   }
 }
@@ -205,6 +205,13 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
 .sheet .row { display: flex; align-items: center; width: 100%; min-height: 54px; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .sheet .fine { margin-top: 14px; }
 .sheet .txtbtn { margin-top: 6px; }
+/* Schalter „Erweitert“ im Menü (wie im Dashboard): aus = schlanker Verlauf, an = alle Daten */
+.sheet .sw { justify-content: space-between; gap: 14px; padding: 8px 0; text-align: left; }
+.sheet .sw small { display: block; font-size: 13.5px; font-weight: 400; color: var(--mute); }
+.tog { position: relative; flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--seg); transition: background .2s; }
+.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.sw[aria-checked="true"] .tog { background: var(--ink); }
+.sw[aria-checked="true"] .tog::after { transform: translateX(18px); background: var(--bg); }
 
 .toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; background: var(--ink); color: var(--bg);
   padding: 11px 18px; border-radius: 14px; font-size: 15px; box-shadow: var(--shadow); max-width: calc(100vw - 32px); }
@@ -260,11 +267,13 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
       <div class="seg" id="tRange" role="group" aria-label="Zeitraum"><button data-d="30" aria-pressed="true">30 Tage</button><button data-d="90" aria-pressed="false">90 Tage</button><button data-d="365" aria-pressed="false">Jahr</button></div>
       <div class="cal" id="cal"></div>
       <div class="scale-key" aria-label="Farben der Stimmung"><span>schlecht</span><i style="background:var(--m1)"></i><i style="background:var(--m2)"></i><i style="background:var(--m3)"></i><i style="background:var(--m4)"></i><i style="background:var(--m5)"></i><span>gut</span></div>
-      <div class="avgs" id="stats"></div>
-      <div class="chart" id="chart"></div>
-      <div class="lkey"><span><i style="background:var(--ink)"></i>Stimmung</span><span><i style="background:var(--c-energy)"></i>Energie</span><span><i style="background:var(--c-tension)"></i>Anspannung</span></div>
-      <h2 class="sec">Stichworte</h2>
-      <div id="tagStats"></div>
+      <div id="trendMore" hidden>
+        <div class="avgs" id="stats"></div>
+        <div class="chart" id="chart"></div>
+        <div class="lkey"><span><i style="background:var(--ink)"></i>Stimmung</span><span><i style="background:var(--c-energy)"></i>Energie</span><span><i style="background:var(--c-tension)"></i>Anspannung</span></div>
+        <h2 class="sec">Stichworte</h2>
+        <div id="tagStats"></div>
+      </div>
     </section>
   </main>
 
@@ -277,6 +286,7 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
 
   <dialog id="menu" aria-label="Menü">
     <div class="sheet">
+      <button class="row sw" id="advBtn" type="button" role="switch" aria-checked="false"><span>Erweitert<small>Alle Daten, Diagramme und Listen</small></span><i class="tog" aria-hidden="true"></i></button>
       <button class="row" id="lockBtn" type="button">Sperren</button>
       <a class="row" href="../dashboard/">Zum Dashboard</a>
       <p class="fine">Jeder Eintrag wird schon auf diesem Gerät verschlüsselt und liegt im privaten Repository; dein Laptop hält eine verschlüsselte Kopie. Ohne Internet wird gespeichert und später gesendet.</p>
@@ -296,6 +306,9 @@ const ls = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
 const K_KEY = "tb_key_v1", K_CACHE = "tb_cache_v1", K_QUEUE = "tb_queue_v1", K_DRAFT = "tb_draft_v1";
+// Erweitert: aus = im Verlauf nur der Kalender, an = dazu Durchschnitte, Kurve und Stichworte. Gilt auch fürs Dashboard, auf diesem Gerät.
+const ADV_KEY = "app_erweitert";
+let ADV = ls.get(ADV_KEY) === "1";
 let KEY = null, CFG = null, ENTRIES = new Map(), EDIT = null, TAB = "write", openId = null, WHEN_TOUCHED = false;
 
 // ------------------------------------------------------------ Krypto (kompatibel mit tagebuch.py)
@@ -687,6 +700,8 @@ function renderTrend() {
   const today = new Date(), from = isoLocal(new Date(today.getTime() - (tDays - 1) * 864e5));
   const days = daily([...ENTRIES.values()].filter(e => !e.reply_to && e.d >= from));
   drawCal(days, from);
+  $("trendMore").hidden = !ADV;
+  if (!ADV) return;
   $("stats").innerHTML = [["Stimmung", "mood"], ["Energie", "energy"], ["Anspannung", "tension"]]
     .map(([l, k]) => { const v = avg(days.map(x => x[k])); return `<div><b>${f1(v)}${v != null ? "<small>/5</small>" : ""}</b><span>${l}</span></div>`; }).join("")
     + `<div><b>${days.length}</b><span>Tage</span></div>`;
@@ -765,6 +780,18 @@ $("nav").addEventListener("click", (ev) => { const b = ev.target.closest("button
 function renderAll() { if (TAB === "list") renderList(); if (TAB === "trend") renderTrend(); if (TAB === "write") { drawTags(); growText(); } }
 $("menuBtn").addEventListener("click", () => { const m = $("menu"); if (m.showModal) m.showModal(); else m.setAttribute("open", ""); });
 $("menuClose").addEventListener("click", () => $("menu").close());
+// Schalter „Erweitert“: umstellen, kurz zeigen, Menü schliessen
+function setAdv(on, store = true) {
+  ADV = on;
+  if (store) on ? ls.set(ADV_KEY, "1") : ls.del(ADV_KEY);
+  $("advBtn").setAttribute("aria-checked", String(on));
+  if (TAB === "trend") renderTrend();
+}
+$("advBtn").setAttribute("aria-checked", String(ADV));
+$("advBtn").addEventListener("click", () => { setAdv(!ADV); setTimeout(() => { if ($("menu").open) $("menu").close(); }, 280); });
+// Im Dashboard umgestellt (anderer Tab oder Zurück-Taste): übernehmen
+addEventListener("storage", (ev) => { if (ev.key === ADV_KEY && (ev.newValue === "1") !== ADV) setAdv(ev.newValue === "1", false); });
+addEventListener("pageshow", (ev) => { if (ev.persisted && (ls.get(ADV_KEY) === "1") !== ADV) setAdv(!ADV, false); });
 $("menu").addEventListener("click", (ev) => { if (ev.target === $("menu")) $("menu").close(); });
 $("lockBtn").addEventListener("click", () => { ls.del(K_KEY); ls.del(K_DRAFT); location.reload(); });
 let toastT;
