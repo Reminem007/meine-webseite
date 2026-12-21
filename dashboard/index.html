@@ -259,6 +259,13 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
 .sheet .mrow { display: flex; align-items: center; width: 100%; min-height: 54px; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); text-align: left; }
 .sheet .fine { margin-top: 14px; }
 .sheet .txtbtn { margin-top: 6px; }
+/* Schalter „Erweitert“ im Menü: aus = schlanke Ansicht, an = alle Daten */
+.sheet .sw { justify-content: space-between; gap: 14px; padding: 8px 0; }
+.sheet .sw small { display: block; font-size: 13.5px; font-weight: 400; color: var(--mute); }
+.tog { position: relative; flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--seg); transition: background .2s; }
+.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.sw[aria-checked="true"] .tog { background: var(--ink); }
+.sw[aria-checked="true"] .tog::after { transform: translateX(18px); background: var(--bg); }
 @media (max-width: 400px) { h1 { padding-right: 130px; font-size: 28px; } .row { gap: 12px; } .row .v { font-size: 26px; } .rbar { width: 100px; } .bd b { font-size: 23px; } .avgs b { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -299,6 +306,7 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
 
   <dialog id="menu" aria-label="Menü">
     <div class="sheet">
+      <button class="mrow sw" id="advBtn" type="button" role="switch" aria-checked="false"><span>Erweitert<small>Alle Daten, Diagramme und Listen</small></span><i class="tog" aria-hidden="true"></i></button>
       <button class="mrow" type="button" data-goto="sync">Abgleich</button>
       <button class="mrow" type="button" data-goto="help">Info und Technik</button>
       <a class="mrow" id="tbRow" href="../tagebuch/" hidden>Zum Tagebuch</a>
@@ -320,6 +328,10 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
+// Erweitert: aus = schlanke Ansicht (das Wichtigste mit Wort und Balken), an = alle Daten, Diagramme und Listen.
+// Gilt für Dashboard und Tagebuch (gleiche Website) und bleibt auf diesem Gerät gespeichert.
+const ADV_KEY = "app_erweitert";
+let ADV = ls.get(ADV_KEY) === "1";
 
 // ================================================================ Entschlüsseln
 async function fetchEnc() {
@@ -407,12 +419,13 @@ function periodTxt(w = win()) {
   const y = RK === "y" || w.from.slice(0, 4) !== w.to.slice(0, 4) || w.to.slice(0, 4) !== todayIso().slice(0, 4);
   return `${dLong(w.from, y)} – ${dLong(w.to, y)}`;
 }
+// Schlank: nur die Wahl 7 Tage / 30 Tage / Jahr. Erweitert: dazu Pfeile für frühere Zeiträume und die Daten des Zeitraums.
 function rangeHtml() {
   return `<div class="range"><div class="seg" role="group" aria-label="Zeitraum">${Object.entries(RANGES).map(([k, [, t]]) =>
     `<button type="button" data-rk="${k}" aria-pressed="${k === RK}">${t}</button>`).join("")}</div>
-    <div class="step"><button class="iconbtn" type="button" data-step="1" aria-label="Früherer Zeitraum"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="iconbtn" type="button" data-step="-1" aria-label="Späterer Zeitraum"${OFF === 0 ? " disabled" : ""}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-    <p class="period">${periodTxt()}</p>`;
+    ${ADV ? `<div class="step"><button class="iconbtn" type="button" data-step="1" aria-label="Früherer Zeitraum"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="iconbtn" type="button" data-step="-1" aria-label="Späterer Zeitraum"${OFF === 0 ? " disabled" : ""}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>` : ""}</div>
+    ${ADV ? `<p class="period">${periodTxt()}</p>` : ""}`;
 }
 // Raster: Tage bei 7 und 30 Tagen, Wochen beim Jahr
 function buckets(rows, w = win()) {
@@ -500,6 +513,7 @@ const RW = {
   bmi: { min: 15, max: 35, segs: [[18.5, "--warn", "Untergewicht"], [25, "--good", "Normal"], [30, "--warn", "Übergewicht"], [Infinity, "--bad", "Adipositas"]] },
   fat: { min: ageG(3, 6, 8), max: ageG(28, 30, 33), segs: [[ageG(8, 11, 13), "--norm", "Niedrig"], [ageG(20, 22, 25) + .05, "--good", "Normal"], [Infinity, "--warn", "Hoch"]] },
   musc: { min: ageG(68, 66, 63), max: ageG(95, 92, 90), segs: [[ageG(75, 73, 70), "--warn", "Niedrig"], [ageG(89, 86, 84) + .05, "--good", "Normal"], [Infinity, "--norm", "Hoch"]] },
+  im: { min: 0, max: 400, segs: [[75, "--warn", "Wenig"], [150, "--norm", "Knapp"], [300.05, "--good", "Gut"], [Infinity, "--good", "Sehr gut"]] },  // Intensitätsminuten pro Woche (WHO)
   water: { min: 42, max: 72, segs: [[50, "--warn", "Niedrig"], [65.05, "--good", "Normal"], [Infinity, "--norm", "Hoch"]] },
   bone: { min: 2, max: 6, segs: [[3, "--warn", "Niedrig"], [5.05, "--good", "Normal"], [Infinity, "--norm", "Hoch"]] },
   visc: { min: 0, max: 20, segs: [[5.05, "--good", "Normal"], [Infinity, "--warn", "Hoch"]] },
@@ -897,13 +911,13 @@ function tipsBlock(cats, max) {
   }
   if (cats || list.some(t => t.cat !== "Alles gut")) list = list.filter(t => t.cat !== "Alles gut");
   if (!list.length) return "";
-  const shown = tipsAll ? list : list.slice(0, max);
+  const shown = tipsAll && ADV ? list : list.slice(0, max);   // schlank: nur die wichtigsten, mit einem Satz
   const stale = r.stale != null && r.stale >= 2 && !cats ? `<p class="fine">Neueste Garmin-Daten vom ${dd(addDays(todayIso(), -r.stale))}.</p>` : "";
   return `<div class="tips"><ul>${shown.map(t => {
     const k = tipKey(t), open = tipOpen.has(k);
     const [a, b] = t.per, span = a === b ? ddShort(a) : `${ddShort(a)} – ${ddShort(b)}`;
-    return `<li style="--tc:var(${t.tone})"><button class="tl" type="button" data-tip="${esc(k)}" aria-expanded="${open}"><i></i><span>${esc(t.title)}</span></button>${open ? `<div class="why"><p>${esc(t.why)}</p>${tipLife(t, r.end)}<small>Ausgewertet: ${span}${t.cmp ? `, verglichen mit ${ddShort(r.base[0])} – ${ddShort(r.base[1])}` : ""}</small></div>` : ""}</li>`;
-  }).join("")}</ul>${list.length > max ? `<button class="txtbtn" type="button" data-tips="all">${tipsAll ? "Weniger anzeigen" : `Alle ${list.length} Hinweise`}</button>` : ""}${stale}</div>`;
+    return `<li style="--tc:var(${t.tone})"><button class="tl" type="button" data-tip="${esc(k)}" aria-expanded="${open}"><i></i><span>${esc(t.title)}</span></button>${open ? `<div class="why"><p>${esc(t.why)}</p>${ADV ? `${tipLife(t, r.end)}<small>Ausgewertet: ${span}${t.cmp ? `, verglichen mit ${ddShort(r.base[0])} – ${ddShort(r.base[1])}` : ""}</small>` : ""}</div>` : ""}</li>`;
+  }).join("")}</ul>${ADV && list.length > max ? `<button class="txtbtn" type="button" data-tips="all">${tipsAll ? "Weniger anzeigen" : `Alle ${list.length} Hinweise`}</button>` : ""}${stale}</div>`;
 }
 
 // ================================================================ Darstellung
@@ -969,7 +983,8 @@ const cardioActs = () => (DATA.activities || []).filter(a => CARDIO.has(a.type))
 function mrow(o) {
   const r = o.scale && o.v != null ? rate(o.v, o.scale) : null, word = o.word ?? (r ? r.seg[2] : "");
   const tag = o.href || o.goto ? "a" : "div", h = o.href ? ` href="${o.href}"` : o.goto ? ` href="#${o.goto}" data-goto="${o.goto}"` : "";
-  const sub = word ? `<b class="vd">${esc(word)}</b>${o.delta ? `<span class="dl">${esc(o.delta)}</span>` : ""}` : `<span class="dl">${esc(o.sub || "keine Daten")}</span>`;
+  // Schlank: Wort, Wert und Balken. Erweitert: dazu der Vergleich (zum Beispiel mit dem Zeitraum davor)
+  const sub = word ? `<b class="vd">${esc(word)}</b>${o.delta && ADV ? `<span class="dl">${esc(o.delta)}</span>` : ""}` : `<span class="dl">${esc(o.sub || "keine Daten")}</span>`;
   return `<${tag} class="row${o.sm ? " sm" : ""}"${h}><div class="l"><span class="lab">${esc(o.label)}</span><span class="sub">${sub}</span></div>
     <div class="r"><div class="v">${o.val}${o.unit && o.val !== "–" ? `<small>${o.unit}</small>` : ""}</div>${r ? rangeBar(o.v, o.scale) : ""}</div></${tag}>`;
 }
@@ -1006,11 +1021,12 @@ function renderOverview() {
   }
   S.innerHTML = `<h1>Übersicht</h1>${tipsBlock(null, 2)}${rangeHtml()}
     <div class="ledger">${rows.join("") || '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>'}</div>
-    ${rows.length ? `<details class="more"><summary>So wird bewertet</summary><div class="md">
+    ${rows.length && ADV ? `<details class="more"><summary>So wird bewertet</summary><div class="md">
       <p>Plus und Minus: verglichen mit dem Zeitraum davor.</p>
       <p><b>Schlaf:</b> National Sleep Foundation (2015), für Erwachsene 7 bis 9 Stunden; unter 6 Stunden nicht empfohlen.</p>
       <p><b>Schritte:</b> Tudor-Locke und Bassett (2004): unter 5000 bewegungsarm, bis 7499 wenig aktiv, bis 9999 etwas aktiv, ab 10 000 aktiv.</p>
       <p><b>Krafttraining:</b> Empfehlung der WHO (2020), an mindestens 2 Tagen pro Woche. Bei 30 Tagen und beim Jahr zählt der Durchschnitt pro Woche.</p>
+      <p><b>Intensitätsminuten (Training):</b> Empfehlung der WHO (2020), 150 bis 300 Minuten mässige Bewegung pro Woche. Intensive Minuten zählen doppelt, wie bei Garmin.</p>
       <p><b>Gewicht:</b> BMI nach WHO, 18,5 bis 24,9 normal. Die Grösse kommt von der Withings-Waage.</p>
       <p><b>Arbeit KBZ:</b> verglichen mit dem Soll deines Pensums. Soll gibt es nur an Schultagen, die Ferien haben keins. Wie gerechnet wird, steht im Bereich Arbeit.</p>
       <p><b>Stimmung:</b> die Wörter deiner Skala im Tagebuch.</p>
@@ -1035,14 +1051,18 @@ function renderKraft() {
     const title = u.kraft ? u.title : (ACT[u.type] || u.name || "Aktivität");
     list += `<div class="entry"><div class="d"><b>${+u.d.slice(8, 10)}</b><span>${wd(u.d)}</span></div><div class="t"><b>${esc(title)}</b><span>${meta.filter(Boolean).map(esc).join(", ")}</span></div></div>`;
   }
-  const rk = Object.entries(REC);
+  const rk = Object.entries(REC), kP = inP(D.training, w), imW = imWeek(inW(D.health, w), w), imP = imWeek(inP(D.health, w), w);
+  // Schlank: Krafttraining und Intensitätsminuten mit Wort und Balken, dazu die Muskelkarte. Erweitert: Kennzahlen, Diagramme, Einheiten
+  const rows = [mrow({ label: "Krafttraining", val: fmt(tr.length), unit: "Mal", v: tr.length / (w.n / 7), scale: RW.kraft, delta: signed(tr.length - kP.length, v => String(v)) })];
+  if ((D.health || []).length) rows.push(mrow({ label: "Intensitätsminuten pro Woche", val: imW != null ? fmt(imW) : "–", unit: "Min.", v: imW, scale: RW.im,
+    delta: imW != null && imP != null ? signed(imW - imP, v => `${fmt(v)} Min.`, 2.5) : "" }));
   S.innerHTML = `<h1>Training</h1>${tipsBlock(TIP_CATS.kraft, 2)}${rangeHtml()}
-    <div class="avgs">
-      <div><b>${fmt(tr.length)}</b><span>Krafttrainings</span></div>
+    <div class="ledger">${rows.join("")}</div>
+    ${ADV ? `<div class="avgs three">
       <div><b>${fmt1(sum(tr.map(t => t.min)) / 60)}<small>h</small></b><span>Trainingszeit</span></div>
       <div><b>${fmt1(sum(tr.map(t => t.vol)) / 1000)}<small>t</small></b><span>bewegt</span></div>
-      <div><b>${fmt(sum(ca.map(a => a.min)))}<small>Min.</small></b><span>Ausdauer</span></div>
-    </div>
+      <div><b>${fmt(sum(ca.map(a => a.min)))}<small>Min.</small></b><span>Ausdauer-Einheiten</span></div>
+    </div>` : ""}
     <h2 class="sec">Muskeln</h2>
     <div class="segrow"><div class="seg" id="mmode" role="group" aria-label="Ansicht">
       <button type="button" data-m="load" aria-pressed="${muscleMode === "load"}">Belastung</button><button type="button" data-m="rec" aria-pressed="${muscleMode === "rec"}">Erholung jetzt</button></div></div>
@@ -1050,11 +1070,12 @@ function renderKraft() {
     ${muscleMode === "load"
       ? `<div class="mapkey"><span>wenig</span>${[1, 2, 3, 4].map(i => `<span><i style="background:var(--h${i});margin:0"></i></span>`).join("")}<span>viel</span><span><i style="background:var(--idle)"></i>nicht trainiert</span></div>`
       : `<div class="mapkey">${rk.map(([k, [n, c]]) => `<span><i style="background:var(${c})"></i>${n} ${mm.counts[k]}</span>`).join("")}</div>`}
-    <div class="cc"><div class="chd"><h3>Bewegtes Gewicht</h3><span class="rd" id="rdVol"></span></div><div class="chart" id="cVol"></div></div>
+    ${ADV ? `<div class="cc"><div class="chd"><h3>Bewegtes Gewicht</h3><span class="rd" id="rdVol"></span></div><div class="chart" id="cVol"></div></div>
     ${names.length ? `<details class="more" id="exDet"${exOpen ? " open" : ""}><summary>Gewicht pro Übung</summary><div class="chd"><span></span><span class="rd" id="rdEx"></span></div>
       <select class="sel" id="exSel" aria-label="Übung">${names.map(n => `<option${n === exPick ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><p class="fine cap" id="exNote" style="margin:-2px 0 12px" hidden>Im Zeitraum zu wenige Trainings, darum die letzten 90 Tage.</p><div class="chart" id="cEx"></div></details>` : ""}
     <h2 class="sec">Einheiten</h2>
-    ${list || '<p class="empty">Keine Einheiten im Zeitraum.</p>'}`;
+    ${list || '<p class="empty">Keine Einheiten im Zeitraum.</p>'}` : ""}`;
+  if (!ADV) return;
   const vol = B.map(b => b.rows.length ? sum(b.rows.map(t => t.vol)) / 1000 : null);
   chart("cVol", { type: "bar", labels: B.map(b => b.label), tips: B.map(b => b.tip), series: [{ v: vol, color: "var(--c-train)" }], unit: "t", dec: 1,
     rd: "rdVol", def: RK === "y" ? "Tonnen pro Woche" : "Tonnen pro Tag", aria: "Bewegtes Gewicht" });
@@ -1075,6 +1096,12 @@ function renderKraft() {
   }
 }
 
+// Intensitätsminuten pro Woche (mässig + 2 × intensiv, wie bei Garmin), hochgerechnet auf die Tage mit Daten im Zeitraum
+function imWeek(h, w) {
+  const d = h.filter(x => x.imM != null || x.imV != null); if (!d.length) return null;
+  return sum(d.map(x => (x.imM || 0) + 2 * (x.imV || 0))) / Math.max(1, Math.min(w.n, daysBetween(d[0].d, d[d.length - 1].d) + 1)) * 7;
+}
+
 // ---------------------------------------------------------------- Gesundheit
 function renderHealth() {
   const D = DATA, w = win(), S = sec("health"), h = inW(D.health, w), B = buckets(D.health, w);
@@ -1084,23 +1111,27 @@ function renderHealth() {
   const toMin = (t) => { if (!t) return null; const [hh, mm] = t.split(":").map(Number); return hh * 60 + mm; };
   const bedAvg = avg(h.map(x => toMin(x.bed)).filter(x => x != null).map(m => m < 720 ? m + 1440 : m)), wakeAvg = avg(h.map(x => toMin(x.wake)).filter(x => x != null));
   const clock = (m) => m == null ? "–" : `${pad2(Math.floor(m / 60) % 24)}:${pad2(Math.round(m % 60) % 60)}`;
-  const imWeek = h.length ? sum(h.map(x => (x.imM || 0) + 2 * (x.imV || 0))) / Math.max(1, Math.min(w.n, daysBetween(h[0].d, h[h.length - 1].d) + 1)) * 7 : null;
-  const imGoal = avg(h.map(x => x.imGoal)) || 150, stepGoal = Math.round(avg(h.map(x => x.goal)) || 0) || null;
+  const stepGoal = Math.round(avg(h.map(x => x.goal)) || 0) || null, hP = inP(D.health, w);
+  // Schlank: Schlaf und Schritte mit Wort und Balken, dazu der Körper. Erweitert: Ruhepuls, Stress, Schlafindex und die Diagramme
+  const s = avg(h.map(x => x.sleepH)), sp = avg(hP.map(x => x.sleepH)), st = avg(h.map(x => x.steps)), stp = avg(hP.map(x => x.steps));
+  const rows = (D.health || []).length ? mrow({ label: "Schlaf pro Nacht", val: s != null ? hmTxt(s * 60) : "–", unit: "h", v: s, scale: RW.sleep,
+      delta: s != null && sp != null ? signed((s - sp) * 60, m => `${Math.round(m)} Min.`, 2.5) : "" })
+    + mrow({ label: "Schritte pro Tag", val: fmt(st), v: st, scale: RW.steps, delta: st != null && stp != null ? signed(st - stp, v => fmt(v), 50) : "" }) : "";
+  const stress = avg(h.map(x => x.stress)), score = avg(h.map(x => x.sleepScore));
   S.innerHTML = `<h1>Gesundheit</h1>${tipsBlock(TIP_CATS.health, 2)}${rangeHtml()}
-    ${(D.health || []).length ? `
-    <div class="avgs">
-      <div><b>${avg(h.map(x => x.sleepH)) != null ? `${hmTxt(avg(h.map(x => x.sleepH)) * 60)}<small>h</small>` : "–"}</b><span>Schlaf</span></div>
-      <div><b>${fmt(avg(h.map(x => x.rhr)))}</b><span>Ruhepuls</span></div>
-      <div><b>${fmt(avg(h.map(x => x.steps)))}</b><span>Schritte</span></div>
-      <div><b>${avg(h.map(x => x.stress)) != null ? `${fmt(avg(h.map(x => x.stress)))}<small>/100</small>` : "–"}</b><span>Stress</span></div>
+    ${rows ? `<div class="ledger">${rows}</div>` : ""}
+    ${(D.health || []).length && ADV ? `
+    <div class="avgs three">
+      <div><b>${fmt(avg(h.map(x => x.rhr)))}<small>bpm</small></b><span>Ruhepuls</span></div>
+      <div><b>${stress != null ? `${fmt(stress)}<small>/100</small>` : "–"}</b><span>Stress</span></div>
+      <div><b>${fmt(score)}</b><span>Schlafindex</span></div>
     </div>
     <div class="cc"><div class="chd"><h3>Schlaf</h3><span class="rd" id="rdSleep"></span></div><div class="chart" id="hSleep"></div>
-      <p class="note">Ø eingeschlafen <b>${clock(bedAvg)}</b>, aufgewacht <b>${clock(wakeAvg)}</b>${avg(h.map(x => x.sleepScore)) != null ? `, Schlafindex <b>${fmt(avg(h.map(x => x.sleepScore)))}</b>` : ""}</p></div>
+      <p class="note">Ø eingeschlafen <b>${clock(bedAvg)}</b>, aufgewacht <b>${clock(wakeAvg)}</b></p></div>
     <div class="cc"><div class="chd"><h3>Ruhepuls</h3><span class="rd" id="rdRhr"></span></div><div class="chart" id="hRhr"></div></div>
-    <div class="cc"><div class="chd"><h3>Schritte</h3><span class="rd" id="rdSteps"></span></div><div class="chart" id="hSteps"></div>
-      ${imWeek != null ? `<p class="note">Intensitätsminuten: <b>${fmt(imWeek)}</b> pro Woche, Ziel ${fmt(imGoal)}</p>` : ""}</div>` : ""}
+    <div class="cc"><div class="chd"><h3>Schritte</h3><span class="rd" id="rdSteps"></span></div><div class="chart" id="hSteps"></div></div>` : ""}
     ${(D.body || []).length ? bodyHtml(w) : ""}`;
-  if ((D.health || []).length) {
+  if ((D.health || []).length && ADV) {
     chart("hSleep", { type: "bar", labels: L, tips: TT, series: [{ v: a("sleepH"), color: "var(--c-sleep)" }], goal: 7, goalTxt: "7 h", fv: (v) => `${hmTxt(v * 60)} h`,
       rd: "rdSleep", def: RK === "y" ? "Ø pro Nacht, je Woche" : "pro Nacht", aria: "Schlafdauer" });
     chart("hRhr", { type: "line", labels: L, tips: TT, series: [{ v: a("rhr"), color: "var(--c-heart)" }], zero: false, unit: "bpm", rd: "rdRhr", def: "Schläge pro Minute", aria: "Ruhepuls" });
@@ -1138,9 +1169,9 @@ function bodyHtml(w) {
     <div class="ledger">
       ${mrow({ sm: 1, label: "Gewicht", val: fmt(cur.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null, word: bmi ? undefined : "", sub: dW != null ? signed(dW, v => `${fmt(v, 1)} kg`, 0.05) : `Messung ${ddShort(cur.d)}`,
         delta: [bmi ? `BMI ${fmt(bmi, 1)}` : "", dW != null ? signed(dW, v => `${fmt(v, 1)} kg`, 0.05) : ""].filter(Boolean).join(", ") })}
-      ${cur.vi != null ? mrow({ sm: 1, label: "Viszeralfett", val: fmt(cur.vi, 1), unit: "von 20", v: cur.vi, scale: RW.visc }) : ""}
+      ${cur.vi != null && ADV ? mrow({ sm: 1, label: "Viszeralfett", val: fmt(cur.vi, 1), unit: "von 20", v: cur.vi, scale: RW.visc }) : ""}
     </div>
-    ${more || seg ? `<details class="more"><summary>Weitere Werte</summary>${more ? `<div class="ledger" style="margin-top:0">${more}</div>` : ""}
+    ${(more || seg) && ADV ? `<details class="more"><summary>Weitere Werte</summary>${more ? `<div class="ledger" style="margin-top:0">${more}</div>` : ""}
       ${seg ? `<h3 class="sub3">Je Körperteil</h3><div class="kv"><span class="h">Teil</span><span class="h n">Muskeln</span><span class="h n">Fett</span>
       ${SEG.map(([k, n]) => `<span>${n}</span><span class="n">${fmt(seg.seg.muskel[k], 1)} kg</span><span class="n">${fmt((seg.seg.fett || {})[k], 1)} kg</span>`).join("")}</div>
       <p class="fine" style="margin-top:10px;font-size:13.5px">Messung vom ${dd(seg.d)}</p>` : ""}</details>` : ""}`;
@@ -1155,8 +1186,9 @@ function renderWork() {
   const D = DATA, w = win(), S = sec("work"), wk = inW(D.work, w), B = buckets(D.work, w), z = az();
   if (!(D.work || []).length) { S.innerHTML = `<h1>Arbeit</h1><p class="empty">Noch keine Clockify-Daten. Sie kommen mit dem nächsten Abgleich.</p>`; return; }
   const h = hoursIn(w.from, w.to), so = soll(w.from, w.to), y = syOf(w.to), pen = z ? pensumOf(z, y) : null;
-  const rows = [mrow({ label: pen != null ? `KBZ, ${fmt(pen * 100)} %` : "KBZ", ...sollProps(so, "k", h.k) }),
-    mrow({ label: z ? "Alle Projekte, 100 %" : "Alle Projekte", ...sollProps(so, "t", h.t) })];
+  // Schlank: KBZ und Bilanz mit Wort und Balken. Erweitert: dazu alle Projekte, Diagramm, Projekte und die Rechnung
+  const rows = [mrow({ label: pen != null ? `KBZ, ${fmt(pen * 100)} %` : "KBZ", ...sollProps(so, "k", h.k) })];
+  if (ADV) rows.push(mrow({ label: z ? "Alle Projekte, 100 %" : "Alle Projekte", ...sollProps(so, "t", h.t) }));
   const bl = z ? bilanz(w.to) : null;
   if (bl) rows.push(mrow({ label: `Bilanz Schuljahr ${syName(bl.y)}`, val: signedH(bl.b), unit: "h", ...(bl.s.k >= 1
     ? { v: bl.s.hk / bl.s.k, scale: RW.work, delta: `${fmt(bl.s.hk)} von ${fmt(bl.s.k)} h` } : { word: bl.s.fer ? "Ferien" : "Kein Soll", delta: `seit ${ddShort(bl.a)}` }) }));
@@ -1165,7 +1197,7 @@ function renderWork() {
   const pd = z ? perDay(z, y) : null;
   S.innerHTML = `<h1>Arbeit</h1>${tipsBlock(TIP_CATS.work, 2)}${rangeHtml()}
     <div class="ledger">${rows.join("")}</div>
-    <div class="cc"><div class="chd"><h3>Stunden</h3><span class="rd" id="rdWork"></span></div><div class="chart" id="cWork"></div>
+    ${ADV ? `<div class="cc"><div class="chd"><h3>Stunden</h3><span class="rd" id="rdWork"></span></div><div class="chart" id="cWork"></div>
       <div class="lkey"><span><i style="background:var(--c-kbz)"></i>KBZ</span><span><i style="background:var(--c-work2)"></i>andere Projekte</span>${z ? '<span><i class="lm"></i>Soll KBZ</span>' : ""}</div></div>
     <h2 class="sec">Nach Projekt</h2>
     ${pr.length ? pr.map(([p, v]) => `<div class="tbar"><span>${esc(p)}</span><div class="b"><i style="width:${(100 * v / mx).toFixed(1)}%${isKbz(p) ? ";background:var(--c-kbz)" : ""}"></i></div><span class="v">${fmt(v, 1)} h</span></div>`).join("") : '<p class="empty">Keine Einträge im Zeitraum.</p>'}
@@ -1174,7 +1206,8 @@ function renderWork() {
       <p>Das Soll fällt nur an Schultagen an, Montag bis Freitag ohne Schulferien und Feiertage. Das Schuljahr ${syName(y)} hat ${pd.n} Schultage: ${fmt(pd.h * pen, 1)} Stunden pro Schultag oder ${fmt(5 * pd.h * pen, 1)} pro volle Schulwoche. In den Ferien gibt es kein Soll; was du dort arbeitest, zählt voll für die Bilanz.</p>
       <p>Alle Projekte zusammen werden gleich gerechnet, aber gegen 100 %: ${fmt(5 * pd.h, 1)} Stunden pro volle Schulwoche.</p>
       <p>Im Soll heisst 90 bis 110 %. Der heutige Tag zählt erst ganz, wenn er vorbei ist. Die Bilanz zählt die KBZ-Stunden seit dem 1. August gegen das Soll bis heute.</p>
-      <p>Pensum und Schulferien stehen in arbeitszeit.json im Ordner speediance2garmin, eingetragen bis ${dLong(z.to, true)}. Zum KBZ zählen die Clockify-Projekte, ${(z.src.kbz_projekte || "^KBZ") === "^KBZ" ? "die mit KBZ beginnen" : "die dort unter kbz_projekte passen"}.</p></div></details>` : ""}`;
+      <p>Pensum und Schulferien stehen in arbeitszeit.json im Ordner speediance2garmin, eingetragen bis ${dLong(z.to, true)}. Zum KBZ zählen die Clockify-Projekte, ${(z.src.kbz_projekte || "^KBZ") === "^KBZ" ? "die mit KBZ beginnen" : "die dort unter kbz_projekte passen"}.</p></div></details>` : ""}` : ""}`;
+  if (!ADV) return;
   const tot = B.map(b => b.rows.length ? sum(b.rows.map(x => x.h)) : null), kbz = B.map(b => b.rows.length ? sum(b.rows.filter(x => isKbz(x.p)).map(x => x.h)) : null);
   const marks = z ? B.map(b => { const a = b.k < w.from ? w.from : b.k, e = RK === "y" ? addDays(b.k, 6) : b.k, s2 = soll(a, e < w.to ? e : w.to, dataDay(), false); return s2 && s2.k >= .25 ? s2.k : null; }) : null;
   chart("cWork", { type: "bar", labels: B.map(b => b.label), tips: B.map(b => b.tip), series: [{ v: tot, color: "var(--c-work2)" }, { v: kbz, color: "var(--c-kbz)" }], marks,
@@ -1318,6 +1351,19 @@ document.addEventListener("click", (ev) => {
 $("status").addEventListener("click", () => go("sync"));
 $("menuBtn").addEventListener("click", () => { const m = $("menu"); if (m.showModal) m.showModal(); else m.setAttribute("open", ""); });
 $("menuClose").addEventListener("click", () => $("menu").close());
+// Schalter „Erweitert“: umstellen, kurz zeigen, Menü schliessen, Ansicht neu aufbauen
+function setAdv(on, store = true) {
+  ADV = on;
+  if (store) on ? ls.set(ADV_KEY, "1") : ls.del(ADV_KEY);
+  if (!on) { OFF = 0; tipsAll = false; }   // schlank gibt es nur den aktuellen Zeitraum
+  $("advBtn").setAttribute("aria-checked", String(on));
+  if (DATA && TAB !== "help") render();
+}
+$("advBtn").setAttribute("aria-checked", String(ADV));
+$("advBtn").addEventListener("click", () => { setAdv(!ADV); setTimeout(() => { if ($("menu").open) $("menu").close(); }, 280); });
+// Im Tagebuch umgestellt (anderer Tab oder Zurück-Taste): übernehmen
+addEventListener("storage", (ev) => { if (ev.key === ADV_KEY && (ev.newValue === "1") !== ADV) setAdv(ev.newValue === "1", false); });
+addEventListener("pageshow", (ev) => { if (ev.persisted && (ls.get(ADV_KEY) === "1") !== ADV) setAdv(!ADV, false); });
 $("menu").addEventListener("click", (ev) => { if (ev.target === $("menu")) $("menu").close(); });
 $("lockBtn").addEventListener("click", () => { ls.del(KEY_STORE); location.reload(); });
 let resizeT, lastW = innerWidth;
