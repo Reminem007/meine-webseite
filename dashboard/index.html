@@ -122,6 +122,9 @@ h2.sec { font-size: 18px; margin: 40px 0 14px; }
 .row .v { font: 400 28px/1 var(--num); letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .row .v small { font: 600 14px/1 var(--ui); letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
 .row.sm .v { font-size: 22px; }
+/* Übersicht: Symbol vor dem Namen. Ohne Farbe, denn Farbe gehört der Bewertung im Balken */
+.row.wi { grid-template-columns: 24px minmax(0, 1fr) auto; }
+.row .ic { width: 24px; height: 24px; color: var(--ink-2); }
 @media (hover: hover) { a.row:hover .lab { text-decoration: underline; text-underline-offset: 3px; } }
 /* Bewertungsbalken wie bei Withings: gleich breite Segmente, das zutreffende farbig, Dreieck an der Stelle des Werts */
 .rbar { position: relative; display: flex; gap: 4px; width: 112px; height: 7px; margin-top: 12px; }
@@ -979,13 +982,26 @@ const ACT = { running: "Laufen", trail_running: "Trailrun", treadmill_running: "
   strength_training: "Kraft", indoor_rowing: "Rudern", rowing: "Rudern", indoor_skiing: "Skistock", cardio_training: "Cardio", cardio: "Cardio", elliptical: "Crosstrainer",
   stair_climbing: "Treppen", yoga: "Yoga", pilates: "Pilates", flexibility_training: "Mobilität" };
 const cardioActs = () => (DATA.activities || []).filter(a => CARDIO.has(a.type));
-// Eine Zeile: links Name und Bewertung (fett) mit Veränderung, rechts der Wert und darunter der Balken
+// Symbole der Übersicht im Stil der Leiste unten (Hantel und Mappe sind dieselben)
+const ICONS = {
+  sleep: '<path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a7.6 7.6 0 0 0 10.2 10.2z"/>',
+  steps: ["", ' transform="matrix(-1 0 0 1 24 4.1)"'].map(m => `<path${m} d="M5.3 16.3v-2.5c0-2.1-1.2-3.3-1.2-6 0-2.8 1.3-4.9 3.2-4.9s2.9 1.7 2.9 3.9c0 3-1.6 4.6-1.6 7v2.5a1.65 1.65 0 0 1-3.3 0zM5.3 13.6h3.3"/>`).join(""),
+  kraft: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  weight: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 11a4.3 4.3 0 0 1 8 0M12 11.5l1.5-2.3"/>',
+  work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+};
+// Stimmung: Das Gesicht folgt dem Feld im Balken (schlecht, okay, gut), sonst lächelt es neben „Sehr schlecht“
+["M8.4 16.2c.9-1.2 2.1-1.8 3.6-1.8s2.7.6 3.6 1.8", "M8.8 15.2h6.4", "M8.4 14.1c.9 1.3 2.1 2 3.6 2s2.7-.7 3.6-2"].forEach((mund, i) => {
+  ICONS["mood" + i] = `<circle cx="12" cy="12" r="8.7"/><path d="${mund}"/><path stroke-width="2.3" d="M9.1 9.7v.01M14.9 9.7v.01"/>`;
+});
+const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+// Eine Zeile: links Name und Bewertung (fett) mit Veränderung, rechts der Wert und darunter der Balken; mit ic ein Symbol davor
 function mrow(o) {
   const r = o.scale && o.v != null ? rate(o.v, o.scale) : null, word = o.word ?? (r ? r.seg[2] : "");
   const tag = o.href || o.goto ? "a" : "div", h = o.href ? ` href="${o.href}"` : o.goto ? ` href="#${o.goto}" data-goto="${o.goto}"` : "";
   // Schlank: Wort, Wert und Balken. Erweitert: dazu der Vergleich (zum Beispiel mit dem Zeitraum davor)
   const sub = word ? `<b class="vd">${esc(word)}</b>${o.delta && ADV ? `<span class="dl">${esc(o.delta)}</span>` : ""}` : `<span class="dl">${esc(o.sub || "keine Daten")}</span>`;
-  return `<${tag} class="row${o.sm ? " sm" : ""}"${h}><div class="l"><span class="lab">${esc(o.label)}</span><span class="sub">${sub}</span></div>
+  return `<${tag} class="row${o.sm ? " sm" : ""}${o.ic ? " wi" : ""}"${h}>${o.ic ? icon(o.ic) : ""}<div class="l"><span class="lab">${esc(o.label)}</span><span class="sub">${sub}</span></div>
     <div class="r"><div class="v">${o.val}${o.unit && o.val !== "–" ? `<small>${o.unit}</small>` : ""}</div>${r ? rangeBar(o.v, o.scale) : ""}</div></${tag}>`;
 }
 function renderOverview() {
@@ -993,29 +1009,29 @@ function renderOverview() {
   if ((D.health || []).length) {
     const hW = inW(D.health, w), hP = inP(D.health, w);
     const s = avg(hW.map(x => x.sleepH)), sp = avg(hP.map(x => x.sleepH));
-    rows.push(mrow({ goto: "health", label: "Schlaf pro Nacht", val: s != null ? hmTxt(s * 60) : "–", unit: "h", v: s, scale: RW.sleep,
+    rows.push(mrow({ ic: "sleep", goto: "health", label: "Schlaf pro Nacht", val: s != null ? hmTxt(s * 60) : "–", unit: "h", v: s, scale: RW.sleep,
       delta: s != null && sp != null ? signed((s - sp) * 60, m => `${Math.round(m)} Min.`, 2.5) : "" }));
     const st = avg(hW.map(x => x.steps)), stp = avg(hP.map(x => x.steps));
-    rows.push(mrow({ goto: "health", label: "Schritte pro Tag", val: fmt(st), v: st, scale: RW.steps, delta: st != null && stp != null ? signed(st - stp, v => fmt(v), 50) : "" }));
+    rows.push(mrow({ ic: "steps", goto: "health", label: "Schritte pro Tag", val: fmt(st), v: st, scale: RW.steps, delta: st != null && stp != null ? signed(st - stp, v => fmt(v), 50) : "" }));
   }
   if ((D.training || []).length) {
     const kW = inW(D.training, w), kP = inP(D.training, w);
-    rows.push(mrow({ goto: "kraft", label: "Krafttraining", val: fmt(kW.length), unit: kW.length === 1 ? "Mal" : "Mal", v: kW.length / weeks, scale: RW.kraft,
+    rows.push(mrow({ ic: "kraft", goto: "kraft", label: "Krafttraining", val: fmt(kW.length), unit: kW.length === 1 ? "Mal" : "Mal", v: kW.length / weeks, scale: RW.kraft,
       delta: signed(kW.length - kP.length, v => String(v)) }));
   }
   if ((D.body || []).length) {
     const B = D.body.filter(x => x.d <= w.to), last = B[B.length - 1], hm = heightM();
     if (last) {
       const bmi = hm ? last.w / (hm * hm) : null;
-      rows.push(mrow({ goto: "health", label: "Gewicht", val: fmt(last.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null,
+      rows.push(mrow({ ic: "weight", goto: "health", label: "Gewicht", val: fmt(last.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null,
         delta: bmi ? `BMI ${fmt(bmi, 1)}` : "", sub: `Messung ${ddShort(last.d)}` }));
     }
   }
   if ((D.work || []).length)
-    rows.push(mrow({ goto: "work", label: "Arbeit KBZ", ...sollProps(soll(w.from, w.to), "k", hoursIn(w.from, w.to).k) }));
+    rows.push(mrow({ ic: "work", goto: "work", label: "Arbeit KBZ", ...sollProps(soll(w.from, w.to), "k", hoursIn(w.from, w.to).k) }));
   if (D.tagebuch || (D.mood || []).length) {
     const mv = avg(inW(D.mood, w).map(x => x.m)), mp = avg(inP(D.mood, w).map(x => x.m));
-    rows.push(mrow({ href: "../tagebuch/#verlauf", label: "Stimmung", val: mv != null ? fmt(mv, 1) : "–", unit: "von 5", v: mv, scale: RW.mood,
+    rows.push(mrow({ ic: "mood" + (mv != null ? rate(mv, RW.mood).i : 1), href: "../tagebuch/#verlauf", label: "Stimmung", val: mv != null ? fmt(mv, 1) : "–", unit: "von 5", v: mv, scale: RW.mood,
       word: mv != null ? cap(MOOD_WORDS[Math.min(4, Math.max(0, Math.round(mv) - 1))]) : undefined, sub: "keine Einträge",
       delta: mv != null && mp != null ? signed(mv - mp, v => fmt(v, 1), 0.05) : "" }));
   }
