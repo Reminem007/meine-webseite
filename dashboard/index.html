@@ -32,6 +32,7 @@
   --c-weight: #39456b; --c-musc: #2f9e94; --c-fat: #8a76c4;
   --h1: #f8e3b8; --h2: #f5c26a; --h3: #f39c33; --h4: #cf6516; --idle: #dde1ea;
   --shadow: 0 1px 2px rgba(26,34,56,.06), 0 10px 30px rgba(26,34,56,.10);
+  --akz: #2f62d9; --gut: #2a7d52; --plus: #2a7d52; --z1: #c3d4fb; --z2: #6f96ee;
   --num: "Kalender", system-ui, sans-serif;
   --ui: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
 }
@@ -45,6 +46,7 @@
     --c-weight: #8d9bc4; --c-musc: #4cc2b6; --c-fat: #a593e0;
     --h1: #5a4526; --h2: #9a6a26; --h3: #e08a2a; --h4: #f6a645; --idle: #2e364c;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --akz: #3d6ce0; --gut: #2c8157; --plus: #5cc08a; --z1: #26428c; --z2: #5f8af0;
   }
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -184,8 +186,8 @@ h2.sec { font-size: 18px; margin: 40px 0 14px; }
 .bodywrap figure { margin: 0; text-align: center; }
 .bodywrap figcaption { color: var(--mute); font-size: 12.5px; }
 .bodysvg { width: 100%; height: auto; display: block; }
-.bodysvg .b { fill: var(--field); }
-.bodysvg [data-m] { stroke: var(--bg); stroke-width: 1; transition: fill .2s; }
+.bodysvg .haut { fill: var(--field); }
+.bodysvg [data-m] { stroke: var(--field); stroke-width: 1.4; transition: fill .2s; }
 .mapkey { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 13.5px; color: var(--ink-2); margin-top: 10px; }
 .mapkey i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
 .segrow { display: flex; justify-content: center; margin: 4px 0 12px; }
@@ -243,6 +245,113 @@ dl.facts dd .warn { color: var(--warn); } dl.facts dd .bad { color: var(--bad); 
 .md pre { overflow-x: auto; background: var(--field); padding: 10px; border-radius: 10px; font-size: 12.5px; }
 #helpFrame { width: 100%; border: 0; display: block; min-height: 70vh; background: var(--bg); border-radius: 14px; }
 
+/* Heute: eine Karte, was wieder dran ist, dann die anderen Trainingsarten, das Körperziel und kleine Werte */
+.pic { display: block; fill: none; stroke: currentColor; stroke-width: 6.4; stroke-linecap: round; stroke-linejoin: round; }
+.pic circle { fill: currentColor; stroke: none; }
+.pic .g { stroke-width: 3; opacity: .55; }
+.o { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--field); }
+.o.an { background: var(--akz); color: #fff; }
+.o .pic { width: 58%; height: 58%; }
+.voll { display: block; width: 100%; }
+h2.kl { font-size: 15px; font-weight: 650; color: var(--ink-2); margin: 32px 0 12px; }
+h2.kl.erst { margin: -6px 0 0; }
+h2.sec + .range { margin-top: 0; }
+.kacheln ~ .tips { margin-top: 22px; }
+.dran { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 136px; padding: 16px 20px 18px 24px; border-radius: 26px; text-decoration: none; background: var(--akz); color: #fff; }
+.dran .k { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.dran b { display: block; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -.025em; margin: 1px 0 3px; }
+.dran.lang b { font-size: 28px; margin: 4px 0 6px; }
+.dran .pic { width: 104px; height: 104px; }
+.dran.lang .pic { width: 92px; height: 92px; }
+.dran.gut { background: var(--gut); }
+.arten { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 20px 0 0; }
+.ar { display: grid; justify-items: center; align-content: start; text-align: center; border-radius: 16px; color: inherit; text-decoration: none; }
+.ar b { font-size: 14px; font-weight: 650; line-height: 1.25; margin: 8px -10px 0; white-space: nowrap; }
+.ar .h { font-size: 13px; line-height: 1.35; color: var(--ink-2); white-space: nowrap; }
+
+/* Letzte 7 Tage: Symbol, Balken, Wort */
+.kacheln { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
+.ka { display: grid; justify-items: center; align-content: start; gap: 9px; text-decoration: none; text-align: center; }
+.ka .ic { width: 27px; height: 27px; color: var(--ink-2); }
+.ka b { font-size: 15.5px; font-weight: 700; line-height: 1.2; }
+.ka .rbar { width: 62px; height: 6px; gap: 3px; margin: 0; }
+.ka .rbar b { display: none; }
+
+/* Training: die letzten 7 Tage je Trainingsart */
+.verl { --o: 46px; --t: 20px; margin-top: 12px; }
+.vz { display: grid; grid-template-columns: var(--o) minmax(0, 1fr) repeat(7, var(--t)); align-items: center; width: 100%; min-height: 76px; text-align: left; border-bottom: 1px solid var(--line); }
+.verl.weiter { --t: 18px; } .verl.weiter .vz { grid-template-columns: var(--o) minmax(0, 1fr) repeat(7, var(--t)) 18px; }
+.vz:last-child { border-bottom: 0; }
+.vz .o { width: var(--o); height: var(--o); }
+.vz > span:nth-child(2) { padding-left: 12px; }
+.vz b { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.vz small { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+.vz > i { justify-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--seg); }
+.vz > i.an { width: 14px; height: 14px; background: var(--plus); }
+.vz > svg { width: 16px; height: 16px; color: var(--mute); justify-self: end; margin-right: -4px; }
+.vz.tk { min-height: 22px; border: 0; }
+.vz.tk i { width: auto; height: auto; background: none; font: 600 13px/1 var(--ui); color: var(--ink-2); }
+.vz.tk i:first-child { grid-column: 3; }
+.vz.tk i:last-child { color: var(--ink); font-weight: 800; }
+
+/* Körper: links heute, rechts das Ziel, dazwischen der Weg */
+.figur { display: block; height: 100%; width: auto; overflow: visible; }
+.figur .haut { fill: var(--z1); }
+.figur .mu { fill: var(--z2); stroke: var(--z1); stroke-width: 1.3; }
+.paar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 20px; text-align: left; max-width: 440px; margin: 0 auto; }
+.paar .f { display: block; height: 122px; }
+.paar .m { display: grid; gap: 10px; }
+.paar .m > span, .paar .n { display: block; }
+.paar .n { font-size: 14.5px; line-height: 1.25; color: var(--ink-2); }
+.paar.klein { margin: 0; max-width: none; }
+.paar.klein .m { text-align: center; gap: 6px; }
+.paar.klein .m b { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.mz { display: grid; grid-template-columns: minmax(0, 1fr) 22px; align-items: center; gap: 12px; padding-left: 6px; }
+.mz > svg { width: 22px; height: 22px; color: var(--mute); }
+.paar.gross { text-align: center; column-gap: 16px; }
+.paar.gross .f { height: 226px; }
+.paar.gross .m { gap: 22px; }
+.paar.gross .m b { font: 400 27px/1 var(--num); letter-spacing: -.02em; white-space: nowrap; }
+.paar.gross .m b small { font: 600 14px/1 var(--ui); letter-spacing: 0; color: var(--ink-2); margin-left: 3px; }
+.paar.gross .m b.w { font: 700 19px/1.1 var(--ui); letter-spacing: -.01em; }
+.paar.von .m { gap: 26px; }
+.paar.von .m b { display: block; margin: 3px -8px 0; font: 700 17.5px/1.3 var(--ui); letter-spacing: -.01em; }
+.paar .u { font-size: 15.5px; font-weight: 650; margin: 9px -24px 0; }
+.seit { margin: 14px 0 0; text-align: center; font-size: 15.5px; font-weight: 600; color: var(--plus); text-wrap: balance; }
+.zfrage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px; width: 100%; margin-top: 30px; padding: 16px 18px; border-radius: 26px; background: var(--field); text-align: left; }
+.zfrage .f { display: flex; gap: 14px; height: 118px; padding: 0 4px; }
+.zfrage b { display: block; font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 7px; }
+.pille { display: inline-block; margin-top: 5px; padding: 7px 20px 8px; border-radius: 99px; background: var(--akz); color: #fff; font-size: 16px; font-weight: 750; line-height: 1.3; }
+h1 + .zfrage { margin-top: 0; }
+.wahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 18px 0 0; }
+.wahl button { border-radius: 18px; padding: 12px 0 10px; background: var(--field); }
+.wahl .f { display: grid; justify-content: center; height: 100px; }
+.wahl b { display: block; font-size: 14px; font-weight: 650; margin-top: 8px; color: var(--ink-2); }
+.wahl button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--akz); background: transparent; }
+.wahl button[aria-pressed="true"] b { color: var(--ink); }
+.satz { margin: 22px 0 14px; text-align: center; font-size: 16px; }
+.btn.blau { background: var(--akz); color: #fff; }
+.neben { display: flex; justify-content: center; gap: 28px; margin-top: 2px; }
+
+/* Fenster einer Trainingsart, nur unter «Erweitert» */
+#art .txtbtn { display: block; margin: 12px auto 0; }
+.ah { display: flex; align-items: center; gap: 14px; padding: 12px 0 8px; }
+.ah .o { width: 54px; height: 54px; }
+.ah h2 { font-size: 24px; line-height: 1.15; margin: 0; outline: none; }
+.ah p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.3; }
+.proW { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 6px; font-size: 16px; }
+.sheet .entry { grid-template-columns: 76px minmax(0, 1fr) auto; align-items: baseline; padding: 11px 0; font-size: 15.5px; }
+.sheet .entry span { color: var(--mute); white-space: nowrap; }
+.sheet .entry b { font-weight: 600; }
+@media (max-width: 350px) {
+  .dran { padding-left: 20px; padding-right: 14px; min-height: 124px; } .dran b { font-size: 36px; } .dran.lang b { font-size: 24px; } .dran .pic { width: 92px; height: 92px; } .dran.lang .pic { width: 80px; height: 80px; }
+  .ar .o { width: 54px; height: 54px; } .ar b { font-size: 12.5px; } .ar .h { font-size: 12px; }
+  .ka b { font-size: 14.5px; } .ka .rbar { width: 54px; } .paar { column-gap: 12px; } .paar.klein .m b { font-size: 15.5px; } .paar.gross .f { height: 210px; } .paar.von .m b { font-size: 15.5px; margin: 3px -10px 0; }
+  .wahl b { font-size: 12.5px; } .zfrage { padding: 14px; gap: 14px; } .zfrage .f { height: 100px; gap: 10px; } .zfrage b { font-size: 16.5px; }
+  .verl { --o: 40px; --t: 16px; } .verl.weiter { --t: 14px; } .vz > span:nth-child(2) { padding-left: 9px; } .vz b { font-size: 15px; } .vz small { font-size: 13px; } .vz > i.an { width: 12px; height: 12px; }
+}
+@media (min-width: 560px) { .ka .rbar { width: 90px; } .paar.gross .f { height: 300px; } .paar { column-gap: 30px; } .paar.klein { max-width: 440px; margin: 0 auto; } .verl, .verl.weiter { --t: 34px; } .paar.von .m b { font-size: 19px; } }
+
 /* Navigation: schwebende Leiste */
 #nav { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10;
   display: flex; gap: 2px; padding: 5px; border-radius: 22px; background: var(--veil); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
@@ -253,13 +362,21 @@ dl.facts dd .warn { color: var(--warn); } dl.facts dd .bad { color: var(--bad); 
 #nav .x { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 17px; color: var(--mute); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; margin-left: 4px; position: relative; }
 #nav .x::before { content: ""; position: absolute; left: -3px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
 #nav .x svg { width: 21px; height: 21px; flex: none; }
-@media (max-width: 560px) { #nav button, #nav .x { padding: 0 12px; } #nav button:not([aria-current="page"]) span, #nav .x span { display: none; } }
+/* Am Handy: feste Plätze, unter jedem Symbol ein Wort */
+@media (max-width: 560px) {
+  #nav { width: min(420px, calc(100vw - 24px)); gap: 0; }
+  #nav button, #nav .x { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 3px; height: 54px; padding: 0; margin: 0; font-size: 11.5px; line-height: 1.1; color: var(--ink-2); }
+  #nav button svg, #nav .x svg { width: 23px; height: 23px; }
+  #nav button[aria-current="page"] { color: var(--bg); }
+  #nav .x::before { left: 0; }
+}
 
 /* Menü */
 dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: 100vw; }
 dialog::backdrop { background: rgba(10,14,26,.32); }
 .sheet { width: min(420px, calc(100vw - 24px)); background: var(--bg); border-radius: 22px; padding: 10px 20px 18px; box-shadow: var(--shadow); }
 .sheet .mrow { display: flex; align-items: center; width: 100%; min-height: 54px; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); text-align: left; }
+@media (prefers-color-scheme: dark) { .sheet { --bg: #182033; --field: #26304a; --line: #2c3650; } }
 .sheet .fine { margin-top: 14px; }
 .sheet .txtbtn { margin-top: 6px; }
 /* Schalter „Erweitert“ im Menü: aus = schlanke Ansicht, an = alle Daten */
@@ -291,18 +408,18 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
 <div id="app" hidden>
   <main class="wrap">
     <div class="top"><button class="status" id="status" type="button"></button><button class="iconbtn" id="menuBtn" type="button" aria-label="Menü" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>
-    <section data-tab="ov" aria-label="Übersicht"></section>
+    <section data-tab="ov" aria-label="Heute"></section>
     <section data-tab="kraft" aria-label="Training" hidden></section>
-    <section data-tab="health" aria-label="Gesundheit" hidden></section>
+    <section data-tab="health" aria-label="Körper" hidden></section>
     <section data-tab="work" aria-label="Arbeit" hidden></section>
     <section data-tab="sync" aria-label="Abgleich" hidden></section>
     <section data-tab="help" aria-label="Info und Technik" hidden></section>
   </main>
 
   <nav id="nav" aria-label="Bereiche">
-    <button data-tab="ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="19" cy="6" r="1.2"/><circle cx="16" cy="18" r="1.2"/></svg><span>Übersicht</span></button>
+    <button data-tab="ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.2V19.5h12V9.2"/></svg><span>Heute</span></button>
     <button data-tab="kraft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Training</span></button>
-    <button data-tab="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Gesundheit</span></button>
+    <button data-tab="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1"/><path d="M5.5 10c2.2-.8 4.2-1.1 6.5-1.1s4.3.3 6.5 1.1M9.6 9.2v5.3l-1.1 6.5M14.4 9.2v5.3l1.1 6.5M9.6 14.5h4.8"/></svg><span>Körper</span></button>
     <button data-tab="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Arbeit</span></button>
     <a class="x" href="../tagebuch/" id="navTb" aria-label="Zum Tagebuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg><span>Tagebuch</span></a>
   </nav>
@@ -317,6 +434,10 @@ dialog::backdrop { background: rgba(10,14,26,.32); }
       <p class="fine" id="stand"></p>
       <button class="txtbtn" id="menuClose" type="button">Schliessen</button>
     </div>
+  </dialog>
+
+  <dialog id="art" aria-label="Trainingsart">
+    <div class="sheet"><div id="artIn"></div><button class="txtbtn" id="artZu" type="button">Schliessen</button></div>
   </dialog>
 </div>
 
@@ -637,37 +758,97 @@ const MUSCLES = {
   abs: "Bauch", obliques: "Seitl. Bauch", traps: "Trapez", upperback: "Oberer Rücken", lats: "Latissimus",
   lowerback: "Unterer Rücken", glutes: "Gesäss", quads: "Quadrizeps", hamstrings: "Beinbeuger", adductors: "Adduktoren", calves: "Waden",
 };
-const BODY_BASE = `<ellipse class="b" cx="60" cy="19" rx="12.5" ry="15"/><rect class="b" x="53" y="31" width="14" height="12" rx="4"/>
-  <path class="b" d="M33,45 Q60,37 87,45 Q93,52 91,64 Q88,92 83,112 L82,132 Q60,140 38,132 L37,112 Q32,92 29,64 Q27,52 33,45Z"/>`;
-const LIMBS = `<ellipse class="b" cx="26" cy="74" rx="8.5" ry="22" transform="rotate(12 26 74)"/><ellipse class="b" cx="19" cy="113" rx="6.8" ry="21" transform="rotate(8 19 113)"/>
-  <ellipse class="b" cx="15.5" cy="141" rx="5" ry="8"/><ellipse class="b" cx="48" cy="164" rx="12.5" ry="33" transform="rotate(3 48 164)"/>
-  <ellipse class="b" cx="46" cy="214" rx="8.5" ry="27"/><ellipse class="b" cx="45" cy="246" rx="7.5" ry="5"/>`;
-const FRONT_L = `<ellipse data-m="shoulders" cx="35" cy="53" rx="9" ry="8.5"/>
-  <path data-m="chest" d="M43,51 Q52,47 59.4,50 L59.4,67 Q50,73 40,66 Q38,57 43,51Z"/>
-  <ellipse data-m="biceps" cx="27.5" cy="75" rx="6" ry="14" transform="rotate(12 27.5 75)"/>
-  <ellipse data-m="forearms" cx="20" cy="111" rx="5.2" ry="16" transform="rotate(8 20 111)"/>
-  <path data-m="obliques" d="M41,75 L49,76 L49,110 L42,106 Q39,90 41,75Z"/>
-  <ellipse data-m="quads" cx="47.5" cy="166" rx="10" ry="27" transform="rotate(3 47.5 166)"/>
-  <ellipse data-m="adductors" cx="56.6" cy="150" rx="3.2" ry="13"/>
-  <ellipse data-m="calves" cx="44.5" cy="212" rx="5" ry="19"/>`;
-const FRONT_C = `<rect data-m="abs" x="51" y="73" width="18" height="40" rx="5"/>
-  <path d="M60,74V112M52,86H68M52,99H68" stroke="var(--bg)" stroke-width="1.4" fill="none"/>`;
-const BACK_L = `<ellipse data-m="shoulders" cx="35" cy="53" rx="9" ry="8.5"/>
-  <path data-m="lats" d="M40,60 L50,62 L50,86 L44,99 Q38,82 39,66Z"/>
-  <ellipse data-m="triceps" cx="27.5" cy="75" rx="6.3" ry="14" transform="rotate(12 27.5 75)"/>
-  <ellipse data-m="forearms" cx="20" cy="111" rx="5.2" ry="16" transform="rotate(8 20 111)"/>
-  <ellipse data-m="glutes" cx="50" cy="124" rx="10" ry="10.5"/>
-  <ellipse data-m="hamstrings" cx="48" cy="166" rx="9" ry="22" transform="rotate(3 48 166)"/>
-  <ellipse data-m="calves" cx="45.5" cy="209" rx="7" ry="17"/>`;
-const BACK_C = `<path data-m="traps" d="M47,41 Q60,35 73,41 L68,58 Q60,63 52,58Z"/>
-  <path data-m="upperback" d="M51,60 Q60,66 69,60 L70,78 Q60,83 50,78Z"/>
-  <rect data-m="lowerback" x="51" y="85" width="18" height="24" rx="5"/>`;
+// Eine halbe Silhouette aus Punkten, weich verbunden und gespiegelt. Muskeln (m) und Fett (f), je 0 bis 1, verschieben die Punkte.
+// Teile: K Kopf, N Hals, T Rumpf, A Arm, L Bein. Masse: 200 breit, 440 hoch, Mitte bei 100.
+const FIG = (() => {
+  const wert = (tab, y, k) => { let i = 0; while (i < tab.length - 2 && y > tab[i + 1][0]) i++; const a = tab[i], b = tab[i + 1], t = Math.max(0, Math.min(1, (y - a[0]) / (b[0] - a[0]))); return a[k] + (b[k] - a[k]) * t; };
+  // y, Muskeln, Fett: Zuschlag auf den Abstand von der Mitte
+  const RUMPF = [[60, .22, .10], [80, .24, .08], [96, .25, .03], [116, .28, .06], [134, .27, .12], [152, .17, .24], [172, .07, .36], [192, .04, .32], [208, .07, .20], [230, .10, .14]];
+  // y, Achse, Muskeln, Fett: Zuschlag auf die Dicke
+  const ARM = [[90, 42.5, .44, .12], [112, 45.4, .62, .18], [140, 49.4, .68, .26], [162, 54.2, .30, .16], [180, 58.2, .44, .16], [200, 62.6, .22, .10], [214, 65.6, .06, .05], [256, 69.6, .04, .04]];
+  const BEIN = [[200, 18.2, .16, .20], [240, 18.8, .28, .28], [280, 19.2, .27, .20], [318, 19.2, .08, .09], [346, 19.4, .30, .15], [384, 19.2, .14, .07], [404, 18.4, .02, .02], [432, 19.2, 0, 0]];
+  function move([x, y, r], m, f) {
+    if (r === "K") return [x * (1 + f * (y > 40 ? .16 : .05)), y];
+    if (r === "N") return [x * (1 + .20 * m + .14 * f), y];
+    if (r === "T") return [x * (1 + wert(RUMPF, y, 1) * m + wert(RUMPF, y, 2) * f), y - (y < 92 ? 2.6 * m : 0)];
+    if (r === "A") {
+      const ax = wert(ARM, y, 1), dick = 1 + wert(ARM, y, 2) * m + wert(ARM, y, 3) * f;
+      const weg = 43 * (.23 * m + .04 * f) + (4.6 * m + 4.4 * f) * Math.min(1, Math.max(0, (y - 96) / 44));
+      return [ax + weg + (x - ax) * dick, y - (y < 100 ? 1.6 * m : 0)];
+    }
+    const lx = wert(BEIN, y, 1), dick = 1 + wert(BEIN, y, 2) * m + wert(BEIN, y, 3) * f;
+    return [Math.max(.4, lx + (x - lx) * dick + 12.5 * (dick - 1)), y];
+  }
+  // weiche Kurve durch alle Punkte (Catmull-Rom als Bézier)
+  const n1 = (v) => v.toFixed(1);
+  function kurve(P) {
+    const n = P.length, at = (i) => P[(i + n) % n];
+    let d = `M${n1(P[0][0])},${n1(P[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+      d += `C${n1(b[0] + (c[0] - a[0]) / 6)},${n1(b[1] + (c[1] - a[1]) / 6)} ${n1(c[0] - (e[0] - b[0]) / 6)},${n1(c[1] - (e[1] - b[1]) / 6)} ${n1(c[0])},${n1(c[1])}`;
+    }
+    return d + "Z";
+  }
+  const seite = (P, s) => P.map(([x, y]) => [100 + s * x, y]);
+  const teil = (r, P) => P.map(([x, y]) => [x, y, r]);
+  const KOPF = teil("K", [[10, 11.6], [15.9, 20.5], [17.2, 32], [16, 45], [11.7, 55.6], [5.4, 62]]);
+  // Umriss, rechte Hälfte: Hals, Schulter, Arm aussen und innen, Rumpf, Bein aussen und innen
+  const UMRISS = [...teil("N", [[9.4, 50], [9.9, 62], [10.6, 71]]), ...teil("T", [[15.6, 78], [26, 82.8], [36, 86.2]]),
+    ...teil("A", [[44.8, 90.8], [50.8, 100.5], [52.6, 114], [53.4, 131], [56.2, 147], [59, 160], [62.8, 171], [66.4, 185], [68.6, 201], [69.6, 213],
+      [72.6, 222.5], [74.4, 235], [73.6, 246.5], [70.4, 253], [66.6, 248], [64.6, 236], [62.8, 224],
+      [61.2, 212], [57, 196], [52.2, 180], [49.6, 166], [48, 154], [45, 140], [41.6, 128]]),
+    ...teil("T", [[38.4, 121.5], [37.6, 129], [36.2, 141], [33.4, 155], [30.6, 168], [29.8, 180], [30.8, 193], [33, 207]]),
+    ...teil("L", [[35.2, 222], [35.8, 240], [34.6, 262], [31.8, 286], [28.8, 306], [27.8, 320], [28.6, 332], [30.2, 346], [29.2, 364], [26, 384], [23, 402],
+      [24.2, 413], [27.4, 423], [26.2, 430], [18.4, 431.6], [12.4, 429.4], [12, 418], [13, 404],
+      [11.8, 386], [9.4, 366], [8.2, 348], [9.4, 332], [10, 318], [8.2, 300], [5.4, 278], [2.8, 252], [1.4, 231]])];
+  const SCHRITT = [0, 219.5];
+  const UNTERARM = ["forearms", "A", [[52.2, 165], [58.2, 163], [62.8, 174], [65.8, 188], [66.8, 203], [64, 208], [59.2, 196], [54.4, 181]]];
+  // Muskeln, rechte Hälfte: [Name, Teil, Punkte]
+  const VORNE = [
+    ["traps", "T", [[10.8, 73.4], [16.4, 79.6], [31, 86], [25, 89.6], [14, 86.4]]],
+    ["chest", "T", [[1.4, 98], [13, 94.4], [25, 93], [34.6, 97.6], [39.4, 109], [37, 121], [28.4, 130], [15, 132.6], [4, 129.6], [1.4, 116]]],
+    ["shoulders", "A", [[34.6, 88.6], [42.4, 90.8], [48.6, 99.6], [50.6, 113], [49.4, 125], [46, 128], [42.8, 119], [39.4, 107], [34.4, 97.6]]],
+    ["biceps", "A", [[45.2, 129.5], [49.4, 129], [53.2, 139], [55.2, 150], [53.4, 158], [49.6, 153], [46.6, 141]]],
+    UNTERARM,
+    ["obliques", "T", [[35.8, 131.5], [34.4, 143], [31, 158], [28.6, 172], [28.6, 186], [30.2, 198], [25.8, 200.4], [20.6, 190], [19.4, 172], [20.2, 154], [25.4, 138.5]]],
+    ["abs", "T", [[1.3, 136.6], [9.6, 136.6], [16.4, 139], [17.4, 145.5], [16.2, 151.2], [8, 151.8], [1.3, 151.4]]],
+    ["abs", "T", [[1.3, 154.4], [9, 154.8], [16.2, 154.4], [17, 161.5], [16, 168], [8, 168.8], [1.3, 168.4]]],
+    ["abs", "T", [[1.3, 171.4], [9, 171.8], [16.2, 171.2], [16.6, 179], [15.6, 185.4], [8, 186.2], [1.3, 185.8]]],
+    ["abs", "T", [[1.3, 189], [9, 189.2], [15.6, 188.8], [15.2, 198], [11, 208], [5, 214.5], [1.3, 215.5]]],
+    ["quads", "L", [[27.2, 211], [33, 221], [34.2, 240], [33, 262], [30.2, 284], [27, 301], [24.8, 303], [24.6, 284], [24.8, 258], [23.8, 233]]],
+    ["quads", "L", [[15.4, 222.5], [21.4, 217], [22.8, 235], [22.8, 262], [22.2, 286], [19.6, 302], [16.4, 294], [13.4, 270], [12.8, 245]]],
+    ["quads", "L", [[9.8, 264], [12.2, 272], [15, 291], [17.2, 307], [14.6, 314], [11, 308], [9, 292], [8.2, 276]]],
+    ["adductors", "L", [[2.2, 229], [6.8, 226], [12.6, 220.5], [11, 243], [8.8, 259], [5.6, 268], [3.4, 250]]],
+    ["calves", "L", [[23.8, 328], [27.8, 336], [28.8, 349], [26.8, 367], [23, 385], [21.4, 379], [22.2, 355]]],
+    ["calves", "L", [[10.6, 334], [13.4, 332], [15, 348], [15, 368], [14, 385], [12, 379], [9.8, 362], [9.4, 346]]],
+  ];
+  const HINTEN = [
+    ["lats", "T", [[4, 146], [12.6, 125.4], [22, 130], [32, 129.4], [38, 124.5], [36.4, 141], [32.4, 156], [27, 169], [17.4, 183], [9.4, 172]]],
+    ["upperback", "T", [[13.2, 120.6], [20.4, 107], [29.4, 97], [34, 98.6], [38.6, 108], [39.2, 119], [32, 126.4], [22, 127]]],
+    ["traps", "T", [[.8, 64], [8.8, 69], [12.6, 77.4], [25, 84], [36, 88], [30.4, 94.4], [19.6, 104.6], [10.4, 122.4], [.8, 146]]],
+    ["shoulders", "A", [[35, 88.8], [42.6, 90.8], [48.8, 99.6], [51, 113], [49.8, 125], [46.2, 127], [43, 117], [39.6, 106], [34, 96.8]]],
+    ["triceps", "A", [[45.8, 129], [50.8, 127.6], [54.4, 139], [56.8, 151], [55.4, 159], [51.6, 156], [49, 146]]],
+    UNTERARM,
+    ["lowerback", "T", [[1.2, 153], [5.6, 172], [13.4, 187], [12.6, 198], [6, 204], [1.2, 206]]],
+    ["obliques", "T", [[28.8, 169.6], [28.6, 182], [29.6, 194], [22, 197.6], [15.8, 196.4], [16.8, 187], [23, 177.6]]],
+    ["glutes", "L", [[1.6, 211], [7.6, 204], [17.6, 201], [27.4, 202.4], [33, 211], [34.2, 226], [30, 240], [19.4, 245.6], [6.6, 243], [1.8, 234]]],
+    ["hamstrings", "L", [[19.8, 250], [30, 244.6], [33.6, 250], [32.8, 268], [29.8, 288], [26.4, 305], [23.8, 309], [22.4, 292], [20, 270]]],
+    ["hamstrings", "L", [[5, 249.6], [17, 250], [18.8, 270], [19, 292], [15.8, 304], [11.8, 310], [9.4, 296], [6.8, 274]]],
+    ["calves", "L", [[20, 324], [25.8, 326], [29, 338], [29.2, 352], [26, 367], [21.4, 370], [19.4, 352]]],
+    ["calves", "L", [[10.4, 326], [17.4, 323], [18, 350], [16.4, 372], [12.2, 370], [9.4, 356], [8.8, 342]]],
+  ];
+  const halb = (P, m, f) => P.map(p => move(p, m, f));
+  function umriss(m, f) { const R = halb(UMRISS, m, f); return kurve([...seite(R, 1), [100, SCHRITT[1] + 1.5 * f], ...seite(R, -1).reverse()]); }
+  function kopf(m, f) { const R = halb(KOPF, m, f); return kurve([[100, 9], ...seite(R, 1), [100, 63.6], ...seite(R, -1).reverse()]); }
+  function muskeln(m, f, hinten) {
+    return (hinten ? HINTEN : VORNE).flatMap(([k, r, P]) => { const Q = halb(teil(r, P), m, f); return [[k, kurve(seite(Q, 1))], [k, kurve(seite(Q, -1))]]; });
+  }
+  return { umriss, kopf, muskeln };
+})();
 function bodySvg(view, fills, titles) {
-  const left = view === "front" ? FRONT_L : BACK_L, center = view === "front" ? FRONT_C : BACK_C;
-  const s = `<svg class="bodysvg" viewBox="0 0 120 262" role="img" aria-label="${view === "front" ? "Vorderseite" : "Rückseite"}">${BODY_BASE}<g>${LIMBS}</g><g transform="translate(120,0) scale(-1,1)">${LIMBS}</g>
-    <g>${left}</g><g transform="translate(120,0) scale(-1,1)">${left}</g>${center}</svg>`;
-  return s.replace(/data-m="(\w+)"/g, (m, k) => `data-m="${k}" fill="${fills[k] || "var(--idle)"}"`)
-          .replace(/(<(?:ellipse|path|rect) data-m="(\w+)"[^>]*?)\/>/g, (m, a, k) => `${a}><title>${esc(titles[k] || MUSCLES[k])}</title></${m.slice(1).split(" ")[0]}>`);
+  return `<svg class="bodysvg" viewBox="22 6 156 428" role="img" aria-label="${view === "front" ? "Vorderseite" : "Rückseite"}"><g class="haut"><path d="${FIG.umriss(.5, .3)}"/><path d="${FIG.kopf(.5, .3)}"/></g>
+    ${FIG.muskeln(.5, .3, view === "back").map(([k, d]) => `<path data-m="${k}" fill="${fills[k] || "var(--idle)"}" d="${d}"><title>${esc(titles[k] || MUSCLES[k])}</title></path>`).join("")}</svg>`;
 }
 function muscleLoad(rows) { const load = {}; for (const t of rows) for (const [m, v] of Object.entries(t.mus || {})) load[m] = (load[m] || 0) + v; return load; }
 function heatFills(load) {
@@ -899,7 +1080,8 @@ function tipLife(t, end) {
   else { pct = 60; right = t.until.t; }
   return `<div class="life"><i style="width:${pct}%"></i></div><small>${left}, ${esc(right)}</small>`;
 }
-function tipsBlock(cats, max) {
+const ernst = (t) => t.cat === "Abgleich" || (t.tone === "--bad" && t.cat !== "Erholung");   // Erholung steckt schon in der Karte
+function tipsBlock(cats, max, nur) {
   if (!["health", "training", "work", "body", "mood"].some(k => (DATA[k] || []).length)) return "";
   const r = tipsWithHistory();
   let list = r.tips.slice();
@@ -913,9 +1095,10 @@ function tipsBlock(cats, max) {
       why: "In arbeitszeit.json im Ordner speediance2garmin die nächsten Schulferien eintragen (zg.ch/schulferien).", per: [todayIso(), todayIso()], since: todayIso(), until: { t: "bis zum Nachtrag" } });
   }
   if (cats || list.some(t => t.cat !== "Alles gut")) list = list.filter(t => t.cat !== "Alles gut");
+  if (nur) list = list.filter(nur);
   if (!list.length) return "";
   const shown = tipsAll && ADV ? list : list.slice(0, max);   // schlank: nur die wichtigsten, mit einem Satz
-  const stale = r.stale != null && r.stale >= 2 && !cats ? `<p class="fine">Neueste Garmin-Daten vom ${dd(addDays(todayIso(), -r.stale))}.</p>` : "";
+  const stale = r.stale != null && r.stale >= 2 && !cats && !nur ? `<p class="fine">Neueste Garmin-Daten vom ${dd(addDays(todayIso(), -r.stale))}.</p>` : "";
   return `<div class="tips"><ul>${shown.map(t => {
     const k = tipKey(t), open = tipOpen.has(k);
     const [a, b] = t.per, span = a === b ? ddShort(a) : `${ddShort(a)} – ${ddShort(b)}`;
@@ -923,8 +1106,183 @@ function tipsBlock(cats, max) {
   }).join("")}</ul>${ADV && list.length > max ? `<button class="txtbtn" type="button" data-tips="all">${tipsAll ? "Weniger anzeigen" : `Alle ${list.length} Hinweise`}</button>` : ""}${stale}</div>`;
 }
 
+// ================================================================ Was ist wieder dran? Fünf Trainingsarten
+// Gezählt wird nur, was Speediance und Garmin melden. Keine Übungen, keine Gewichte: die gibt Speediance vor (NiRe, 31.12.2026).
+// Symbole: Strichfiguren im Feld 64 × 64. Kopf als Punkt, Körper als dicke Linien, Stange und Boden dünn (Klasse g)
+const PIC = {
+  push: '<circle cx="53.6" cy="20.5" r="5.6"/><path d="M44.5 27.5L29 35L9.5 45.5"/><path d="M44 28.5L46.5 39.5L44.5 49"/><path class="g" d="M5 55.5h54"/>',
+  pull: '<circle cx="32" cy="18.6" r="5.6"/><path d="M15.5 9.5L18 23.5L27 29.5M48.5 9.5L46 23.5L37 29.5M32 31v13"/><path d="M29.5 44.5L27 58M34.5 44.5L37 58"/><path class="g" d="M6 7h52"/>',
+  legs: '<circle cx="32.5" cy="11.5" r="5.6"/><path d="M28 22L15.5 37.5L37 39.5L32 55.5H41"/><path d="M28.5 23.5L48.5 26.5"/>',
+  cardio: '<circle cx="41" cy="9.6" r="5.6"/><path d="M36 20L29.5 35L41 42L37.5 57"/><path d="M29.5 35L23 47L9 47.5"/><path d="M36 20.5L45 29.5L54.5 24.5M35.5 20.5L23.5 20L17.5 30"/>',
+  mobil: '<circle cx="21" cy="25.4" r="5.6"/><path d="M41 39.5L33 26"/><path d="M41 39.5L31.5 57M41 39.5L53.5 57"/><path d="M33 26C31.5 13.5 21 7.5 7.5 10.5"/>',
+};
+const pic = (k) => `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${PIC[k]}</svg>`;
+const HAKEN = '<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34L27 47L51 19"/></svg>';
+const WINKEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const ARTEN = { push: "Push", pull: "Pull", legs: "Beine", cardio: "Ausdauer", mobil: "Beweglichkeit" };
+const ART_MUS = { push: ["chest", "shoulders", "triceps"], pull: ["lats", "upperback", "traps", "biceps", "forearms"],
+  legs: ["quads", "hamstrings", "glutes", "calves", "adductors"], rumpf: ["abs", "obliques", "lowerback"] };
+const ART_TITEL = { push: /push|brust|chest|schulter|shoulder/i, pull: /pull|rücken|\bback\b/i, legs: /\bleg|bein|squat/i };
+const MOBIL = new Set(["yoga", "pilates", "flexibility_training", "mobility"]);
+// Eine Krafteinheit zählt für jede Gruppe, auf die mindestens 30 % ihrer Sätze fallen (Nebenmuskeln zählen halb, siehe dashboard.py).
+// Ohne Angaben zu den Muskeln («Free Lift»: Speediance liefert keine Übungen mit) entscheidet der Titel, sonst zählt sie für keine Gruppe.
+function artenVon(t) {
+  const s = (ks) => sum(ks.map(k => (t.mus || {})[k])), v = Object.entries(ART_MUS).map(([k, ks]) => [k, s(ks)]), alle = sum(v.map(x => x[1]));
+  if (!alle) return Object.keys(ART_TITEL).filter(k => ART_TITEL[k].test(t.title || ""));
+  return v.filter(([k, x]) => k !== "rumpf" && x >= 4 && x / alle >= .3).map(([k]) => k);
+}
+// Ziel pro Woche je Art, nur auf diesem Gerät gespeichert. Das Körperziel setzt es mit
+const TAKT_KEY = "app_takt";
+const lsJson = (k) => { try { return JSON.parse(ls.get(k)) || {}; } catch (e) { return {}; } };
+const taktVon = (k) => Math.max(1, Math.min(3, Math.round(+lsJson(TAKT_KEY)[k]) || 1));
+let EINH = null;
+function einheiten() {   // je Art alle Einheiten, die neueste zuletzt
+  if (EINH && EINH.data === DATA) return EINH.r;
+  const r = { push: [], pull: [], legs: [], cardio: [], mobil: [] };
+  for (const t of DATA.training || []) for (const k of artenVon(t)) r[k].push(t);
+  for (const a of DATA.activities || []) {   // Gehen zählt bei den Schritten, darum hier nicht
+    if (CARDIO.has(a.type) && a.type !== "walking" && a.min >= 15) r.cardio.push({ ...a, title: ACT[a.type] || a.name });
+    if (MOBIL.has(a.type) && a.min >= 8) r.mobil.push({ ...a, title: a.name || ACT[a.type] });
+  }
+  for (const k in r) r[k].sort((a, b) => (a.d + (a.t || "")).localeCompare(b.d + (b.t || "")));
+  EINH = { data: DATA, r };
+  return r;
+}
+// Rangliste: was am längsten her ist, zuerst. q = verstrichene Zeit gemessen am Ziel pro Woche (ab 1 ist es wieder dran)
+function rang() {
+  const E = einheiten(), t = todayIso();
+  return Object.keys(ARTEN).map((k, i) => {
+    const l = E[k][E[k].length - 1], days = l ? Math.max(0, daysBetween(l.d, t)) : null;
+    return { k, i, name: ARTEN[k], days, q: days == null ? 3 : days * taktVon(k) / 7 };
+  }).sort((a, b) => b.q - a.q || (b.days ?? 999) - (a.days ?? 999) || a.i - b.i);
+}
+// Blau hinterlegt = wieder dran. An einem müden Tag nur die Beweglichkeit, sonst widerspricht sich die Seite
+const muede = () => tipsWithHistory().tips.some(t => t.cat === "Erholung" && t.tone === "--bad");
+const faellig = (x) => muede() ? x.k === "mobil" && x.days !== 0 : x.days == null || x.q >= 1;
+const her = (n) => n == null ? "noch nie" : n === 0 ? "heute" : n === 1 ? "gestern" : `vor ${n} Tagen`;
+const undListe = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " und " + a[a.length - 1];
+// Die Karte: heute gemacht (grün), müde (lieber locker) oder was am längsten her ist
+function dran() {
+  const L = rang(), da = L.filter(x => x.days === 0), m = muede();
+  if (da.some(x => x.k !== "mobil") || (m && da.length)) { const A = da.sort((a, b) => a.i - b.i); return { cls: "gut", weg: A.map(x => x.k), kopf: "Heute gemacht", titel: undListe(A.map(x => x.name)), zeile: "" }; }
+  const x = m ? L.find(y => y.k === "mobil") : L[0];
+  return { cls: "", k: x.k, weg: [x.k], titel: x.name, kopf: m ? "Heute locker" : x.days == null ? "Zum ersten Mal" : faellig(x) ? "Wieder dran" : "Als Nächstes",
+    zeile: m ? "Ruhepuls hoch" : x.days == null ? "" : `zuletzt ${her(x.days)}` };
+}
+function dranHtml() {   // Heute: die Karte und die anderen Arten. Tippen führt zur Seite Training
+  if (![DATA.training, DATA.activities].some(a => (a || []).length)) return "";
+  const o = dran(), rest = rang().filter(x => !o.weg.includes(x.k)), hin = 'href="#kraft" data-goto="kraft"';
+  return `<a class="dran ${o.cls}${/\S{10}/.test(o.titel) || o.titel.length > 14 ? " lang" : ""}" ${hin}><span><span class="k">${o.kopf}</span><b>${o.titel}</b>${o.zeile ? `<span class="k">${o.zeile}</span>` : ""}</span>${o.cls ? HAKEN : pic(o.k)}</a>
+    <div class="arten" style="--n:${rest.length || 1}">${rest.map(x => `<a class="ar" ${hin}><span class="o${faellig(x) ? " an" : ""}">${pic(x.k)}</span><b>${x.name}</b><span class="h">${her(x.days)}</span></a>`).join("")}</div>`;
+}
+function verlaufHtml() {   // Training: die letzten 7 Tage je Art, rechts ist heute. Darüber: wie viele der Trainings pro Woche schon gemacht sind
+  const E = einheiten(), t = todayIso(), T = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6)), ks = Object.keys(ARTEN), soll = sum(ks.map(taktVon));
+  const ist = sum(ks.map(k => Math.min(taktVon(k), new Set(E[k].filter(e => e.d >= T[0]).map(e => e.d)).size))), [auf, zu] = ADV ? ['button type="button"', "button"] : ["div", "div"];
+  return `<h2 class="kl erst">Letzte 7 Tage: ${ist} von ${soll} Trainings</h2><div class="verl${ADV ? " weiter" : ""}"><div class="vz tk" aria-hidden="true">${T.map(d => `<i>${"SMDMDFS"[new Date(d + "T12:00").getDay()]}</i>`).join("")}</div>${rang().map(x => { const S = new Set(E[x.k].map(e => e.d));
+    return `<${auf} class="vz"${ADV ? ` data-art="${x.k}"` : ""}><span class="o${faellig(x) ? " an" : ""}">${pic(x.k)}</span><span><b>${x.name}</b><small>${her(x.days)}</small></span>${T.map(d => `<i${S.has(d) ? ' class="an"' : ""}></i>`).join("")}${ADV ? WINKEL : ""}</${zu}>`; }).join("")}</div>`;
+}
+// Fenster einer Trainingsart, nur unter «Erweitert»: Ziel pro Woche und die letzten Male
+let artK = null;
+function artFenster(k, fokus) {
+  artK = k;
+  const E = einheiten()[k], x = rang().find(y => y.k === k);
+  $("artIn").innerHTML = `<div class="ah"><span class="o${faellig(x) ? " an" : ""}">${pic(k)}</span><div><h2 tabindex="-1" autofocus>${x.name}</h2><p>${her(x.days)}</p></div></div>
+    <div class="proW"><span>Ziel pro Woche</span><div class="seg" role="group" aria-label="Ziel pro Woche">${[1, 2, 3].map(n => `<button type="button" data-takt="${n}" aria-pressed="${taktVon(k) === n}">${n} ×</button>`).join("")}</div></div>
+    ${E.length ? `<h3 class="sub3">Letzte Male</h3>${E.slice(-5).reverse().map(e => `<div class="entry"><span>${dLong(e.d)}</span><b>${esc(e.title)}</b><span>${e.min ? `${fmt(e.min)} Min.` : ""}</span></div>`).join("")}` : ""}`;
+  const d = $("art"); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  else if (fokus) { const b = $("artIn").querySelector(fokus); if (b) b.focus(); }
+}
+
+// ================================================================ Körperziel
+// Heute = Mittel der Messungen der letzten zwei Wochen (die Waage schwankt von Tag zu Tag um 1 bis 2 %).
+// ffmi = fettfreie Masse durch Grösse im Quadrat: so gelten die Ziele für jede Körpergrösse. Bei jungen Männern in der Schweiz liegt die Mitte bei 18,9 (Schutz 2002).
+const ZIEL_KEY = "app_ziel";
+const ZIELE = [
+  { id: "schlank", name: "Schlank", fp: 12, ffmi: 0, takt: { push: 1, pull: 1, legs: 1, cardio: 2, mobil: 1 } },
+  { id: "sportlich", name: "Sportlich", fp: 13, ffmi: 19.5, takt: { push: 1, pull: 1, legs: 1, cardio: 1, mobil: 1 } },
+  { id: "muskuloes", name: "Muskulös", fp: 12, ffmi: 21, takt: { push: 2, pull: 2, legs: 2, cardio: 1, mobil: 1 } },
+  { id: "kraeftig", name: "Kräftig", fp: 15, ffmi: 21.6, takt: { push: 2, pull: 2, legs: 2, cardio: 1, mobil: 1 } },
+];
+const klemm = (v, a, b) => Math.max(a, Math.min(b, v));
+function koerperHeute() {
+  const B = (DATA.body || []).filter(x => x.w && x.fp != null && x.mm != null); if (!B.length) return null;
+  const d = B[B.length - 1].d, L = B.filter(x => x.d >= addDays(d, -13)), m = (k) => avg(L.map(x => x[k])), h = heightM() || 1.78, w = m("w"), fp = m("fp"), fm = w * fp / 100;
+  return { d, h, w, fp, fm, mm: m("mm"), ffm: w - fm, ffmi: (w - fm) / (h * h) };
+}
+function zielWerte(z, j) {   // mehr Muskeln oder weniger Fett, nie umgekehrt und nie unter BMI 20
+  const ffm = Math.max(j.ffm, z.ffmi * j.h * j.h), fm = Math.min(j.fm, Math.max(ffm * z.fp / (100 - z.fp), 20 * j.h * j.h - ffm));
+  return { fm, fp: 100 * fm / (ffm + fm), mm: j.mm * ffm / j.ffm, ffmi: ffm / (j.h * j.h) };
+}
+const ziel = () => { const z = lsJson(ZIEL_KEY); return z.id && z.start ? z : null; };
+// Figur: Fettanteil und fettfreie Masse werden zu Fett (f), Muskeln (m) und Sichtbarkeit der Muskeln. Bewusst etwas übertrieben, damit man den Unterschied sieht
+function figur(fp, ffmi) {
+  const f = klemm((fp - 10.5) / 7, 0, 1.5), m = klemm((ffmi - 17.7) / 2.2, 0, 2.1), P = [[11, 1], [13, .84], [15.5, .44], [18, .16], [20, 0]];
+  let s = fp <= 11 ? 1 : 0; for (let i = 0; i < 4; i++) if (fp > P[i][0] && fp <= P[i + 1][0]) s = P[i][1] + (P[i + 1][1] - P[i][1]) * (fp - P[i][0]) / (P[i + 1][0] - P[i][0]);
+  s = Math.max(s * (.45 + .55 * Math.min(1, m / .9)), .85 * klemm(m - .9, 0, 1));
+  return `<svg class="figur" viewBox="22 6 156 428" aria-hidden="true"><g class="haut"><path d="${FIG.umriss(m, f)}"/><path d="${FIG.kopf(m, f)}"/></g><g class="mu" opacity="${s.toFixed(2)}">${FIG.muskeln(m, f).map(([, d]) => `<path d="${d}"/>`).join("")}</g></svg>`;
+}
+// Schätzung, eher vorsichtig: rund 3 kg Muskeln im Jahr mit regelmässigem Training, rund 1 kg Fett im Monat
+function dauer(j, w) {
+  const mon = Math.max((w.mm - j.mm) / .25, j.fm - w.fm);
+  return mon < 1.5 ? "1 Monat" : mon < 10 ? `${Math.round(mon)} Monate` : mon < 15 ? "1 Jahr" : mon < 21 ? "1–2 Jahre" : mon < 27 ? "2 Jahre" : mon < 33 ? "2–3 Jahre" : mon < 40 ? "3 Jahre" : "3–4 Jahre";
+}
+// Was sich ändern soll: [Name, Feld, Richtung]. Was gleich bleibt, steht nicht da
+const wegTeile = (a, z) => [["Muskeln", "mm", 1], ["Fett", "fm", -1]].filter(([, k]) => Math.abs(z[k] - a[k]) >= .5);
+const plusKg = (r, v) => `${r > 0 ? "+" : "−"}${fmt(Math.abs(v), 1)}`, diff = (a, b) => Math.round(a * 10) / 10 - Math.round(b * 10) / 10;   // Unterschied der gezeigten Zahlen, damit die Rechnung aufgeht
+// Links heute, rechts das Ziel, dazwischen der Weg
+const paar = (cls, j, w, mitte, namen = "") => `<span class="paar ${cls}"><span class="f">${figur(j.fp, j.ffmi)}</span><span class="m">${mitte}</span><span class="f zf">${figur(w.fp, w.ffmi)}</span>${namen}</span>`;
+const namen = (n) => `<span class="u">Heute</span><span></span><span class="u">${n}</span>`;
+function zielKarte() {   // auf der Seite Heute
+  const j = koerperHeute(), z = ziel(); if (!j) return "";
+  if (!z) return zielFrage(j);
+  const T = wegTeile(z.start, z).map(([n, k, r]) => [n, r, r * diff(z[k], j[k])]).filter(x => x[2] >= .05);   // nur, was noch fehlt
+  return `<h2 class="kl">Mein Ziel: ${z.name}</h2><button class="voll mz" type="button" data-goto="health">${paar("klein", j, z, T.length ? `<span class="n">Noch</span>${T.map(([n, r, rest]) => `<b>${plusKg(r, rest)} kg ${n}</b>`).join("")}` : "<b>Geschafft</b>")}${WINKEL}</button>`;
+}
+function zielFrage(j) {
+  return `<button class="zfrage" type="button" data-zwahl="auf"><span class="f">${[1, 2].map(i => { const w = zielWerte(ZIELE[i], j); return figur(w.fp, w.ffmi); }).join("")}</span><span><b>Welcher Körper ist dein Ziel?</b><span class="pille">Wählen</span></span></button>`;
+}
+function zielHtml(j) {   // auf der Seite Körper
+  const z = ziel(); if (!z) return zielFrage(j);
+  const T = wegTeile(z.start, z), gut = T.filter(([, k, r]) => r * diff(j[k], z.start[k]) >= .5);
+  return `${paar("gross von", j, z, T.map(([n, k]) => `<span><span class="n">${n}</span><b>${fmt(j[k], 1)} → ${fmt(z[k], 1)} kg</b></span>`).join(""), namen(`Ziel: ${z.name}`))}
+    ${gut.length ? `<p class="seit">Seit ${dLong(z.start.d)}: ${gut.map(([n, k, r]) => `${plusKg(r, diff(j[k], z.start[k]))} kg ${n}`).join(", ")}</p>` : ""}
+    <div class="neben"><button class="txtbtn" type="button" data-zwahl="auf">Ziel ändern</button></div>`;
+}
+let WAHL = null, WVON = "ov", FIGT = 0;   // WAHL: offene Auswahl, WVON: Seite, von der sie geöffnet wurde
+function wahlHtml(j) {
+  const z = ZIELE.find(x => x.id === WAHL) || ZIELE[1], w = zielWerte(z, j);
+  return `<h1>Dein Ziel?</h1>${paar("gross", j, w, wegTeile(j, w).map(([n, k, r]) => `<span><b>${plusKg(r, diff(w[k], j[k]))}<small>kg</small></b><span class="n">${n}</span></span>`).join("") + `<span><b class="w">${dauer(j, w)}</b><span class="n">ungefähr</span></span>`, namen(z.name))}
+    <div class="wahl" role="group" aria-label="Körper wählen">${ZIELE.map(x => { const y = zielWerte(x, j); return `<button type="button" data-zwahl="${x.id}" aria-pressed="${x === z}"><span class="f">${figur(y.fp, y.ffmi)}</span><b>${x.name}</b></button>`; }).join("")}</div>
+    <p class="satz">${sum(Object.values(z.takt))} Trainings pro Woche</p>
+    <button class="btn blau" type="button" data-zwahl="ok">Als Ziel nehmen</button>
+    <div class="neben"><button class="txtbtn" type="button" data-zwahl="zu">Zurück</button>${ziel() ? '<button class="txtbtn" type="button" data-zwahl="weg">Ziel entfernen</button>' : ""}</div>`;
+}
+function zielKlick(v) {
+  const j = koerperHeute(), alt = ZIELE.find(x => x.id === WAHL);
+  if (v === "auf") { WVON = TAB; WAHL = (ziel() || {}).id || "sportlich"; go("health"); return; }
+  if (v === "zu") { WAHL = null; go(WVON); return; }
+  if (v === "weg") { ls.del(ZIEL_KEY); ls.del(TAKT_KEY); WAHL = null; go(WVON); return; }
+  if (v === "ok") {
+    const w = zielWerte(alt, j), r = (x) => Math.round(x * 1e4) / 1e4;   // genau genug, damit hier und auf der Seite Körper dieselbe Zahl steht
+    ls.set(ZIEL_KEY, JSON.stringify({ id: alt.id, name: alt.name, fp: r(w.fp), fm: r(w.fm), mm: r(w.mm), ffmi: r(w.ffmi), start: { d: j.d, fm: r(j.fm), mm: r(j.mm) } }));
+    ls.set(TAKT_KEY, JSON.stringify(alt.takt)); WAHL = null; go(WVON); return;
+  }
+  const neu = ZIELE.find(x => x.id === v); if (!neu || neu === alt) return;
+  WAHL = v; render();
+  // Die Figur wächst weich von der alten zur neuen Form
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const a = zielWerte(alt, j), b = zielWerte(neu, j), t0 = performance.now(), nr = ++FIGT, F = sec("health").querySelector(".zf");
+  F.innerHTML = figur(a.fp, a.ffmi);
+  requestAnimationFrame(function s(t) {
+    if (nr !== FIGT || !F.isConnected) return;
+    const p = klemm((t - t0) / 420, 0, 1), e = 1 - (1 - p) ** 3;
+    F.innerHTML = figur(a.fp + (b.fp - a.fp) * e, a.ffmi + (b.ffmi - a.ffmi) * e);
+    if (p < 1) requestAnimationFrame(s);
+  });
+}
+
 // ================================================================ Darstellung
-const TABS = { ov: "Übersicht", kraft: "Training", health: "Gesundheit", work: "Arbeit", sync: "Abgleich", help: "Info und Technik" };
+const TABS = { ov: "Heute", kraft: "Training", health: "Körper", work: "Arbeit", sync: "Abgleich", help: "Info und Technik" };
 let TAB = (location.hash || "").slice(1);
 if (!TABS[TAB]) TAB = "ov";
 // Speediance-Einheiten aufteilen: Kraft bleibt "training", Rudern/Yoga usw. werden Aktivitäten
@@ -946,6 +1304,7 @@ function show() {
 }
 function go(t, keepScroll) {
   TAB = TABS[t] ? t : "ov";
+  if (TAB !== "health") WAHL = null;
   history.replaceState(null, "", "#" + TAB);
   for (const s of document.querySelectorAll("main section")) s.hidden = s.dataset.tab !== TAB;
   for (const b of $("nav").children) b.dataset.tab === TAB ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
@@ -962,7 +1321,7 @@ function syncState() {
   const real = (last.meldungen || []).filter(m => !m.includes("bremst"));
   const hrs = (Date.now() - new Date(last.start)) / 36e5;
   if (!last.ok && real.length) return { cls: "bad", chip: "Abgleich mit Fehler", head: "Fehler beim letzten Abgleich", msg: real[0], last };
-  if (hrs > 26) return { cls: "warn", chip: `Kein Abgleich seit ${Math.round(hrs / 24) || 1} Tag${Math.round(hrs / 24) > 1 ? "en" : ""}`, head: "Länger kein Abgleich", msg: "Läuft der Laptop? Der Abgleich läuft alle 3 Std., solange er an ist.", last };
+  if (hrs > 26) return { cls: "warn", chip: null, head: "Länger kein Abgleich", msg: "Läuft der Laptop? Der Abgleich läuft alle 3 Std., solange er an ist.", last };
   return { cls: "ok", chip: null, head: "In Ordnung", last };
 }
 function renderStatus() {
@@ -970,11 +1329,11 @@ function renderStatus() {
   const standTxt = up ? (iso(up) === todayIso() ? `Stand ${pad2(up.getHours())}:${pad2(up.getMinutes())}` : iso(up) === addDays(todayIso(), -1) ? "Stand gestern" : `Stand ${ddShort(iso(up))}`) : "";
   chip.textContent = st.chip || standTxt;
   chip.className = "status" + (st.cls !== "ok" ? " " + st.cls : "");
-  chip.hidden = !chip.textContent || TAB === "sync";
+  chip.hidden = !chip.textContent || TAB === "sync" || (!ADV && st.cls === "ok");   // Standard: nur melden, wenn etwas nicht stimmt
   $("stand").textContent = up ? `Daten vom ${up.toLocaleString("de-CH", { dateStyle: "long", timeStyle: "short" })}. Neue Daten kommen mit jedem Abgleich (alle 3 Std., solange der Laptop läuft).` : "";
 }
 
-// ---------------------------------------------------------------- Übersicht
+// ---------------------------------------------------------------- Heute (bis 31.12.2026 «Übersicht»)
 const CARDIO = new Set(["running", "trail_running", "treadmill_running", "cycling", "road_biking", "mountain_biking", "indoor_cycling", "e_bike_fitness",
   "hiking", "walking", "lap_swimming", "open_water_swimming", "indoor_rowing", "rowing", "indoor_skiing", "cardio_training", "cardio", "elliptical", "stair_climbing"]);
 const ACT = { running: "Laufen", trail_running: "Trailrun", treadmill_running: "Laufband", cycling: "Velo", road_biking: "Rennvelo", mountain_biking: "Mountainbike",
@@ -1004,8 +1363,23 @@ function mrow(o) {
   return `<${tag} class="row${o.sm ? " sm" : ""}${o.ic ? " wi" : ""}"${h}>${o.ic ? icon(o.ic) : ""}<div class="l"><span class="lab">${esc(o.label)}</span><span class="sub">${sub}</span></div>
     <div class="r"><div class="v">${o.val}${o.unit && o.val !== "–" ? `<small>${o.unit}</small>` : ""}</div>${r ? rangeBar(o.v, o.scale) : ""}</div></${tag}>`;
 }
+// Kleine Werte: Symbol, Balken, Wort. Die Zahl steht eine Ebene tiefer, Tippen führt hin. Was gerade nicht bewertet wird (Arbeit in den Ferien), fehlt
+function kachelnHtml() {
+  const D = DATA, w = win(), h = inW(D.health, w), K = [];
+  const ka = (ic, name, val, v, sc, link, wort) => { const r = v != null && sc ? rate(v, sc) : null; if (!r) return;
+    K.push(`<a class="ka" ${link.startsWith("#") ? `href="${link}" data-goto="${link.slice(1)}"` : `href="${link}"`} aria-label="${name}: ${wort || r.seg[2]}, ${val}">${icon(ic)}${rangeBar(v, sc)}<b>${wort || r.seg[2]}</b></a>`); };
+  const s = avg(h.map(x => x.sleepH)), st = avg(h.map(x => x.steps)), m = avg(inW(D.mood, w).map(x => x.m));
+  ka("sleep", "Schlaf pro Nacht", hmTxt((s || 0) * 60), s, RW.sleep, "#health");
+  ka("steps", "Schritte pro Tag", fmt(st), st, RW.steps, "#health");
+  if ((D.work || []).length) { const p = sollProps(soll(w.from, w.to), "k", hoursIn(w.from, w.to).k); ka("work", "Arbeit KBZ", `${p.val} h`, p.v, p.scale, "#work"); }
+  if (m != null) ka("mood" + rate(m, RW.mood).i, "Stimmung", fmt(m, 1), m, RW.mood, "../tagebuch/#verlauf", cap(MOOD_WORDS[Math.min(4, Math.max(0, Math.round(m) - 1))]));
+  const alt = tipsWithHistory().stale;
+  return K.length ? `<h2 class="kl">Letzte 7 Tage</h2><div class="kacheln" style="--n:${K.length}">${K.join("")}</div>${alt != null && alt >= 2 && syncState().cls === "ok" ? `<p class="fine" style="margin-top:14px;font-size:13.5px">Neueste Garmin-Daten vom ${dd(addDays(todayIso(), -alt))}.</p>` : ""}` : "";
+}
 function renderOverview() {
-  const D = DATA, w = win(), S = sec("ov"), rows = [], weeks = w.n / 7;
+  const D = DATA, w = win(), S = sec("ov"), rows = [], weeks = w.n / 7, haupt = dranHtml() + zielKarte(), kopf = `<h1>Heute</h1>${haupt}`;
+  // Standard: was wieder dran ist, das Ziel und kleine Werte. Erweitert: alle Zeilen mit Zeitraum und Vergleich, dazu die Hinweise
+  if (!ADV) { const K = kachelnHtml(); S.innerHTML = kopf + K + (haupt || K ? "" : '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>') + tipsBlock(null, 1, ernst); return; }
   if ((D.health || []).length) {
     const hW = inW(D.health, w), hP = inP(D.health, w);
     const s = avg(hW.map(x => x.sleepH)), sp = avg(hP.map(x => x.sleepH));
@@ -1035,9 +1409,13 @@ function renderOverview() {
       word: mv != null ? cap(MOOD_WORDS[Math.min(4, Math.max(0, Math.round(mv) - 1))]) : undefined, sub: "keine Einträge",
       delta: mv != null && mp != null ? signed(mv - mp, v => fmt(v, 1), 0.05) : "" }));
   }
-  S.innerHTML = `<h1>Übersicht</h1>${tipsBlock(null, 2)}${rangeHtml()}
+  const hinw = tipsBlock(null, 2);
+  S.innerHTML = `${kopf}<h2 class="sec">Alle Werte</h2>${rangeHtml()}
     <div class="ledger">${rows.join("") || '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>'}</div>
-    ${rows.length && ADV ? `<details class="more"><summary>So wird bewertet</summary><div class="md">
+    ${hinw ? `<h2 class="sec">Hinweise</h2>${hinw}` : ""}
+    ${rows.length ? `<details class="more"><summary>So wird bewertet</summary><div class="md">
+      <p><b>Wieder dran:</b> Zuoberst steht, was am längsten her ist, gemessen an deinem Ziel pro Woche. Blau hinterlegt ist, was nach diesem Ziel schon dran ist. Gezählt wird, was Speediance und Garmin melden. Eine Krafteinheit zählt für jede Gruppe, auf die mindestens 30 % ihrer Sätze fallen; «Free Lift» zählt nicht mit, weil Speediance dort keine Übungen mitliefert. Ausdauer zählt ab 15 Minuten, ohne Gehen; Beweglichkeit ab 8 Minuten. Ist dein Ruhepuls erhöht und die Body Battery tief, steht Beweglichkeit zuoberst. Einmal pro Woche und Muskelgruppe reicht als Minimum, wenn die Sätze stimmen (Iversen und andere, 2021: mindestens 4 pro Woche); mehr Umfang bringt mehr.</p>
+      <p><b>Körperziel:</b> Fettanteil und fettfreie Masse für deine Grösse, verglichen mit dem Mittel deiner Messungen der letzten zwei Wochen. Die Dauer ist eine vorsichtige Schätzung: rund 3 kg Muskeln im Jahr, rund 1 kg Fett im Monat. Die Figur ist ein Schema, kein Abbild.</p>
       <p>Plus und Minus: verglichen mit dem Zeitraum davor.</p>
       <p><b>Schlaf:</b> National Sleep Foundation (2015), für Erwachsene 7 bis 9 Stunden; unter 6 Stunden nicht empfohlen.</p>
       <p><b>Schritte:</b> Tudor-Locke und Bassett (2004): unter 5000 bewegungsarm, bis 7499 wenig aktiv, bis 9999 etwas aktiv, ab 10 000 aktiv.</p>
@@ -1046,7 +1424,7 @@ function renderOverview() {
       <p><b>Gewicht:</b> BMI nach WHO, 18,5 bis 24,9 normal. Die Grösse kommt von der Withings-Waage.</p>
       <p><b>Arbeit KBZ:</b> verglichen mit dem Soll deines Pensums. Soll gibt es nur an Schultagen, die Ferien haben keins. Wie gerechnet wird, steht im Bereich Arbeit.</p>
       <p><b>Stimmung:</b> die Wörter deiner Skala im Tagebuch.</p>
-      <p><b>Körper (Gesundheit):</b> Normalbereiche von Withings für Männer ${AGE < 40 ? "von 20 bis 39" : AGE < 60 ? "von 40 bis 59" : "ab 60"}: Fett ${ageG("8 bis 20", "11 bis 22", "13 bis 25")} %, Muskeln ${ageG("75 bis 89", "73 bis 86", "70 bis 84")} %, Wasser 50 bis 65 %, Knochen 3 bis 5 % des Gewichts, Viszeralfett-Index 0 bis 5.</p></div></details>` : ""}`;
+      <p><b>Körperwerte:</b> Normalbereiche von Withings für Männer ${AGE < 40 ? "von 20 bis 39" : AGE < 60 ? "von 40 bis 59" : "ab 60"}: Fett ${ageG("8 bis 20", "11 bis 22", "13 bis 25")} %, Muskeln ${ageG("75 bis 89", "73 bis 86", "70 bis 84")} %, Wasser 50 bis 65 %, Knochen 3 bis 5 % des Gewichts, Viszeralfett-Index 0 bis 5.</p></div></details>` : ""}`;
 }
 
 // ---------------------------------------------------------------- Training
@@ -1068,17 +1446,20 @@ function renderKraft() {
     list += `<div class="entry"><div class="d"><b>${+u.d.slice(8, 10)}</b><span>${wd(u.d)}</span></div><div class="t"><b>${esc(title)}</b><span>${meta.filter(Boolean).map(esc).join(", ")}</span></div></div>`;
   }
   const rk = Object.entries(REC), kP = inP(D.training, w), imW = imWeek(inW(D.health, w), w), imP = imWeek(inP(D.health, w), w);
-  // Schlank: Krafttraining und Intensitätsminuten mit Wort und Balken, dazu die Muskelkarte. Erweitert: Kennzahlen, Diagramme, Einheiten
+  // Standard: die fünf Trainingsarten mit den letzten 7 Tagen. Erweitert: Zeilen, Kennzahlen, Muskelkarte, Diagramme, Einheiten
   const rows = [mrow({ label: "Krafttraining", val: fmt(tr.length), unit: "Mal", v: tr.length / (w.n / 7), scale: RW.kraft, delta: signed(tr.length - kP.length, v => String(v)) })];
   if ((D.health || []).length) rows.push(mrow({ label: "Intensitätsminuten pro Woche", val: imW != null ? fmt(imW) : "–", unit: "Min.", v: imW, scale: RW.im,
     delta: imW != null && imP != null ? signed(imW - imP, v => `${fmt(v)} Min.`, 2.5) : "" }));
-  S.innerHTML = `<h1>Training</h1>${tipsBlock(TIP_CATS.kraft, 2)}${rangeHtml()}
+  const hinw = tipsBlock(TIP_CATS.kraft, 2);
+  S.innerHTML = `<h1>Training</h1>${verlaufHtml()}`;
+  if (!ADV) return;
+  S.innerHTML += `${hinw ? `<h2 class="sec">Hinweise</h2>${hinw}` : ""}<h2 class="sec">Alle Werte</h2>${rangeHtml()}
     <div class="ledger">${rows.join("")}</div>
-    ${ADV ? `<div class="avgs three">
+    <div class="avgs three">
       <div><b>${fmt1(sum(tr.map(t => t.min)) / 60)}<small>h</small></b><span>Trainingszeit</span></div>
       <div><b>${fmt1(sum(tr.map(t => t.vol)) / 1000)}<small>t</small></b><span>bewegt</span></div>
       <div><b>${fmt(sum(ca.map(a => a.min)))}<small>Min.</small></b><span>Ausdauer-Einheiten</span></div>
-    </div>` : ""}
+    </div>
     <h2 class="sec">Muskeln</h2>
     <div class="segrow"><div class="seg" id="mmode" role="group" aria-label="Ansicht">
       <button type="button" data-m="load" aria-pressed="${muscleMode === "load"}">Belastung</button><button type="button" data-m="rec" aria-pressed="${muscleMode === "rec"}">Erholung jetzt</button></div></div>
@@ -1086,12 +1467,11 @@ function renderKraft() {
     ${muscleMode === "load"
       ? `<div class="mapkey"><span>wenig</span>${[1, 2, 3, 4].map(i => `<span><i style="background:var(--h${i});margin:0"></i></span>`).join("")}<span>viel</span><span><i style="background:var(--idle)"></i>nicht trainiert</span></div>`
       : `<div class="mapkey">${rk.map(([k, [n, c]]) => `<span><i style="background:var(${c})"></i>${n} ${mm.counts[k]}</span>`).join("")}</div>`}
-    ${ADV ? `<div class="cc"><div class="chd"><h3>Bewegtes Gewicht</h3><span class="rd" id="rdVol"></span></div><div class="chart" id="cVol"></div></div>
+    <div class="cc"><div class="chd"><h3>Bewegtes Gewicht</h3><span class="rd" id="rdVol"></span></div><div class="chart" id="cVol"></div></div>
     ${names.length ? `<details class="more" id="exDet"${exOpen ? " open" : ""}><summary>Gewicht pro Übung</summary><div class="chd"><span></span><span class="rd" id="rdEx"></span></div>
       <select class="sel" id="exSel" aria-label="Übung">${names.map(n => `<option${n === exPick ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><p class="fine cap" id="exNote" style="margin:-2px 0 12px" hidden>Im Zeitraum zu wenige Trainings, darum die letzten 90 Tage.</p><div class="chart" id="cEx"></div></details>` : ""}
     <h2 class="sec">Einheiten</h2>
-    ${list || '<p class="empty">Keine Einheiten im Zeitraum.</p>'}` : ""}`;
-  if (!ADV) return;
+    ${list || '<p class="empty">Keine Einheiten im Zeitraum.</p>'}`;
   const vol = B.map(b => b.rows.length ? sum(b.rows.map(t => t.vol)) / 1000 : null);
   chart("cVol", { type: "bar", labels: B.map(b => b.label), tips: B.map(b => b.tip), series: [{ v: vol, color: "var(--c-train)" }], unit: "t", dec: 1,
     rd: "rdVol", def: RK === "y" ? "Tonnen pro Woche" : "Tonnen pro Tag", aria: "Bewegtes Gewicht" });
@@ -1118,23 +1498,28 @@ function imWeek(h, w) {
   return sum(d.map(x => (x.imM || 0) + 2 * (x.imV || 0))) / Math.max(1, Math.min(w.n, daysBetween(d[0].d, d[d.length - 1].d) + 1)) * 7;
 }
 
-// ---------------------------------------------------------------- Gesundheit
+// ---------------------------------------------------------------- Körper (bis 31.12.2026 «Gesundheit»)
 function renderHealth() {
   const D = DATA, w = win(), S = sec("health"), h = inW(D.health, w), B = buckets(D.health, w);
   const a = (k) => B.map(b => b.rows.length ? avg(b.rows.map(x => x[k])) : null);
   const L = B.map(b => b.label), TT = B.map(b => b.tip);
-  if (!(D.health || []).length && !(D.body || []).length) { S.innerHTML = `<h1>Gesundheit</h1><p class="empty">Noch keine Garmin- oder Waagen-Daten. Sie kommen mit dem nächsten Abgleich.</p>`; return; }
+  if (!(D.health || []).length && !(D.body || []).length) { S.innerHTML = `<h1>Körper</h1><p class="empty">Noch keine Garmin- oder Waagen-Daten. Sie kommen mit dem nächsten Abgleich.</p>`; return; }
   const toMin = (t) => { if (!t) return null; const [hh, mm] = t.split(":").map(Number); return hh * 60 + mm; };
   const bedAvg = avg(h.map(x => toMin(x.bed)).filter(x => x != null).map(m => m < 720 ? m + 1440 : m)), wakeAvg = avg(h.map(x => toMin(x.wake)).filter(x => x != null));
   const clock = (m) => m == null ? "–" : `${pad2(Math.floor(m / 60) % 24)}:${pad2(Math.round(m % 60) % 60)}`;
   const stepGoal = Math.round(avg(h.map(x => x.goal)) || 0) || null, hP = inP(D.health, w);
-  // Schlank: Schlaf und Schritte mit Wort und Balken, dazu der Körper. Erweitert: Ruhepuls, Stress, Schlafindex und die Diagramme
+  const j = koerperHeute();
+  if (WAHL && j) { S.innerHTML = wahlHtml(j); return; }
+  // Standard: das Körperziel, darunter Schlaf, Schritte und Gewicht. Erweitert: Zeitraum, Ruhepuls, Stress, Schlafindex, Diagramme, Körperwerte
   const s = avg(h.map(x => x.sleepH)), sp = avg(hP.map(x => x.sleepH)), st = avg(h.map(x => x.steps)), stp = avg(hP.map(x => x.steps));
   const rows = (D.health || []).length ? mrow({ label: "Schlaf pro Nacht", val: s != null ? hmTxt(s * 60) : "–", unit: "h", v: s, scale: RW.sleep,
       delta: s != null && sp != null ? signed((s - sp) * 60, m => `${Math.round(m)} Min.`, 2.5) : "" })
     + mrow({ label: "Schritte pro Tag", val: fmt(st), v: st, scale: RW.steps, delta: st != null && stp != null ? signed(st - stp, v => fmt(v), 50) : "" }) : "";
   const stress = avg(h.map(x => x.stress)), score = avg(h.map(x => x.sleepScore));
-  S.innerHTML = `<h1>Gesundheit</h1>${tipsBlock(TIP_CATS.health, 2)}${rangeHtml()}
+  const kopf = `<h1>Körper</h1>${j ? zielHtml(j) : ""}`;
+  if (!ADV) { S.innerHTML = `${kopf}<h2 class="kl">Letzte 7 Tage</h2><div class="ledger" style="margin-top:-6px">${rows}${(D.body || []).length ? gewichtZeile(w) : ""}</div>`; return; }
+  const hinw = tipsBlock(TIP_CATS.health, 2);
+  S.innerHTML = `${kopf}${hinw ? `<h2 class="sec">Hinweise</h2>${hinw}` : ""}<h2 class="sec">Alle Werte</h2>${rangeHtml()}
     ${rows ? `<div class="ledger">${rows}</div>` : ""}
     ${(D.health || []).length && ADV ? `
     <div class="avgs three">
@@ -1154,6 +1539,10 @@ function renderHealth() {
     chart("hSteps", { type: "bar", labels: L, tips: TT, series: [{ v: a("steps"), color: "var(--c-move)" }], goal: stepGoal, goalTxt: stepGoal ? `Ziel ${fmt(stepGoal)}` : "",
       rd: "rdSteps", def: RK === "y" ? "Ø pro Tag, je Woche" : "pro Tag", aria: "Schritte" });
   }
+}
+function gewichtZeile(w) {   // letzte Messung, bewertet nach dem BMI
+  const c = DATA.body.filter(x => x.d <= w.to).pop() || DATA.body[DATA.body.length - 1], hm = heightM(), bmi = hm && c.w ? c.w / (hm * hm) : null;
+  return mrow({ label: "Gewicht", val: fmt(c.w, 1), unit: "kg", v: bmi, scale: bmi ? RW.bmi : null, sub: `Messung ${ddShort(c.d)}` });
 }
 function bodyHtml(w) {
   const all = DATA.body, B = all.filter(x => x.d <= w.to), cur = B[B.length - 1] || all[all.length - 1];
@@ -1211,7 +1600,8 @@ function renderWork() {
   const proj = new Map(); for (const x of wk) proj.set(x.p, (proj.get(x.p) || 0) + x.h);
   const pr = [...proj.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12), mx = pr.length ? pr[0][1] : 1;
   const pd = z ? perDay(z, y) : null;
-  S.innerHTML = `<h1>Arbeit</h1>${tipsBlock(TIP_CATS.work, 2)}${rangeHtml()}
+  const hinw = ADV ? tipsBlock(TIP_CATS.work, 2) : "";
+  S.innerHTML = `<h1>Arbeit</h1>${ADV ? `${hinw}${rangeHtml()}` : '<h2 class="kl" style="margin:0">Letzte 7 Tage</h2>'}
     <div class="ledger">${rows.join("")}</div>
     ${ADV ? `<div class="cc"><div class="chd"><h3>Stunden</h3><span class="rd" id="rdWork"></span></div><div class="chart" id="cWork"></div>
       <div class="lkey"><span><i style="background:var(--c-kbz)"></i>KBZ</span><span><i style="background:var(--c-work2)"></i>andere Projekte</span>${z ? '<span><i class="lm"></i>Soll KBZ</span>' : ""}</div></div>
@@ -1349,8 +1739,11 @@ function techHtml() {
 }
 
 // ================================================================ Bedienung
-$("nav").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-tab]"); if (b) go(b.dataset.tab); });
+$("nav").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-tab]"); if (b) { WAHL = null; go(b.dataset.tab); } });
 document.addEventListener("click", (ev) => {
+  const ar = ev.target.closest("[data-art]"); if (ar) { artFenster(ar.dataset.art); return; }
+  const tk = ev.target.closest("[data-takt]"); if (tk) { ls.set(TAKT_KEY, JSON.stringify({ ...lsJson(TAKT_KEY), [artK]: +tk.dataset.takt })); artFenster(artK, `[data-takt="${tk.dataset.takt}"]`); render(); return; }
+  const zw = ev.target.closest("[data-zwahl]"); if (zw) { zielKlick(zw.dataset.zwahl); return; }
   const g = ev.target.closest("[data-goto]");
   if (g) { ev.preventDefault(); if ($("menu").open) $("menu").close(); go(g.dataset.goto); return; }
   const rk = ev.target.closest("[data-rk]");
@@ -1371,7 +1764,7 @@ $("menuClose").addEventListener("click", () => $("menu").close());
 function setAdv(on, store = true) {
   ADV = on;
   if (store) on ? ls.set(ADV_KEY, "1") : ls.del(ADV_KEY);
-  if (!on) { OFF = 0; tipsAll = false; }   // schlank gibt es nur den aktuellen Zeitraum
+  if (!on) { RK = "d7"; OFF = 0; tipsAll = false; }   // schlank gibt es nur den aktuellen Zeitraum
   $("advBtn").setAttribute("aria-checked", String(on));
   if (DATA && TAB !== "help") render();
 }
@@ -1381,9 +1774,23 @@ $("advBtn").addEventListener("click", () => { setAdv(!ADV); setTimeout(() => { i
 addEventListener("storage", (ev) => { if (ev.key === ADV_KEY && (ev.newValue === "1") !== ADV) setAdv(ev.newValue === "1", false); });
 addEventListener("pageshow", (ev) => { if (ev.persisted && (ls.get(ADV_KEY) === "1") !== ADV) setAdv(!ADV, false); });
 $("menu").addEventListener("click", (ev) => { if (ev.target === $("menu")) $("menu").close(); });
+$("artZu").addEventListener("click", () => $("art").close());
+$("art").addEventListener("click", (ev) => { if (ev.target === $("art")) $("art").close(); });
 $("lockBtn").addEventListener("click", () => { ls.del(KEY_STORE); location.reload(); });
 let resizeT, lastW = innerWidth;
 addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(resizeT); resizeT = setTimeout(() => { if (DATA && TAB !== "help") render(); }, 150); });
+
+// Die App lag im Hintergrund: neue Daten holen (höchstens alle 10 Minuten), damit «Heute» stimmt
+let GEHOLT = Date.now();
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || !DATA || Date.now() - GEHOLT < 6e5) return;
+  GEHOLT = Date.now();
+  try {
+    const raw = ls.get(KEY_STORE);
+    if (raw) { const neu = await decrypt(await crypto.subtle.importKey("raw", b64(raw), "AES-GCM", false, ["decrypt"]), await fetchEnc()); if (neu.updated !== DATA.updated) { DATA = neu; splitTraining(); } }
+  } catch (e) {}
+  if (TAB !== "help" && !WAHL) render();
+});
 
 unlockWithStoredKey();
 // Als App installierbar: Offline-Speicher anmelden (liegt eine Ebene höher, gilt für Dashboard und Tagebuch)
