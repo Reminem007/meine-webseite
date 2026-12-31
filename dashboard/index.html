@@ -1126,7 +1126,10 @@ const ART_TITEL = { push: /push|brust|chest|schulter|shoulder/i, pull: /pull|rü
 const MOBIL = new Set(["yoga", "pilates", "flexibility_training", "mobility"]);
 // Eine Krafteinheit zählt für jede Gruppe, auf die mindestens 30 % ihrer Sätze fallen (Nebenmuskeln zählen halb, siehe dashboard.py).
 // Ohne Angaben zu den Muskeln («Free Lift»: Speediance liefert keine Übungen mit) entscheidet der Titel, sonst zählt sie für keine Gruppe.
+// Reine Bauchprogramme zählen für keine Art. Das entscheidet der Übungsname, denn dashboard.py reiht einzelne Bauchübungen beim Rücken oder beim Trizeps ein.
+const BAUCH = /crunch|sit.?up|plank|leg raise|russian twist|\babdominal\b/i;
 function artenVon(t) {
+  if ((t.ex || []).length && t.ex.every(n => BAUCH.test(n))) return [];
   const s = (ks) => sum(ks.map(k => (t.mus || {})[k])), v = Object.entries(ART_MUS).map(([k, ks]) => [k, s(ks)]), alle = sum(v.map(x => x[1]));
   if (!alle) return Object.keys(ART_TITEL).filter(k => ART_TITEL[k].test(t.title || ""));
   return v.filter(([k, x]) => k !== "rumpf" && x >= 4 && x / alle >= .3).map(([k]) => k);
@@ -1414,7 +1417,7 @@ function renderOverview() {
     <div class="ledger">${rows.join("") || '<p class="empty">Noch keine Daten. Sie kommen mit dem nächsten Abgleich.</p>'}</div>
     ${hinw ? `<h2 class="sec">Hinweise</h2>${hinw}` : ""}
     ${rows.length ? `<details class="more"><summary>So wird bewertet</summary><div class="md">
-      <p><b>Wieder dran:</b> Zuoberst steht, was am längsten her ist, gemessen an deinem Ziel pro Woche. Blau hinterlegt ist, was nach diesem Ziel schon dran ist. Gezählt wird, was Speediance und Garmin melden. Eine Krafteinheit zählt für jede Gruppe, auf die mindestens 30 % ihrer Sätze fallen; «Free Lift» zählt nicht mit, weil Speediance dort keine Übungen mitliefert. Ausdauer zählt ab 15 Minuten, ohne Gehen; Beweglichkeit ab 8 Minuten. Ist dein Ruhepuls erhöht und die Body Battery tief, steht Beweglichkeit zuoberst. Einmal pro Woche und Muskelgruppe reicht als Minimum, wenn die Sätze stimmen (Iversen und andere, 2021: mindestens 4 pro Woche); mehr Umfang bringt mehr.</p>
+      <p><b>Wieder dran:</b> Zuoberst steht, was am längsten her ist, gemessen an deinem Ziel pro Woche. Blau hinterlegt ist, was nach diesem Ziel schon dran ist. Gezählt wird, was Speediance und Garmin melden. Eine Krafteinheit zählt für jede Gruppe, auf die mindestens 30 % ihrer Sätze fallen; «Free Lift» zählt nicht mit, weil Speediance dort keine Übungen mitliefert. Ein reines Bauchprogramm zählt für keine der fünf Arten. Ausdauer zählt ab 15 Minuten, ohne Gehen; Beweglichkeit ab 8 Minuten. Ist dein Ruhepuls erhöht und die Body Battery tief, steht Beweglichkeit zuoberst. Einmal pro Woche und Muskelgruppe reicht als Minimum, wenn die Sätze stimmen (Iversen und andere, 2021: mindestens 4 pro Woche); mehr Umfang bringt mehr.</p>
       <p><b>Körperziel:</b> Fettanteil und fettfreie Masse für deine Grösse, verglichen mit dem Mittel deiner Messungen der letzten zwei Wochen. Die Dauer ist eine vorsichtige Schätzung: rund 3 kg Muskeln im Jahr, rund 1 kg Fett im Monat. Die Figur ist ein Schema, kein Abbild.</p>
       <p>Plus und Minus: verglichen mit dem Zeitraum davor.</p>
       <p><b>Schlaf:</b> National Sleep Foundation (2015), für Erwachsene 7 bis 9 Stunden; unter 6 Stunden nicht empfohlen.</p>
